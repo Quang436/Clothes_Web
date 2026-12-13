@@ -15,6 +15,7 @@ dist/
 build/
 frontend/dist/
 frontend/dist-ssr/
+*.tsbuildinfo
 
 # Uploaded images (giu lai .gitkeep)
 backend/uploads/*
