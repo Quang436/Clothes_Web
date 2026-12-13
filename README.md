@@ -1,0 +1,45 @@
+# Clothes Web - Đồ Án Cuối Kì MERN Stack
+
+Website bán quần áo trực tuyến xây dựng bằng **MongoDB, Express, React (TypeScript), Node.js**.
+
+## Thành viên nhóm
+- **Quang (Trưởng nhóm):** Cấu trúc project, 5 models, Users API, Invoices API (COD & Stripe), middlewares, MyContext, phân quyền admin, quản lý hóa đơn & người dùng, review/merge PR, deploy.
+- **Trường:** Frontend khách hàng (Layout, Home, Shop, bộ lọc, ProductDetail, Auth UI, CartContext, Giỏ hàng, Thanh toán COD/Stripe, Hóa đơn của tôi, Hồ sơ, Yêu thích, Responsive).
+- **Dương:** API Danh mục, Sản phẩm, Options, Đánh giá, Yêu thích, Thống kê, upload ảnh (multer), `seed.js`, trang admin sản phẩm/danh mục/dashboard, `ReviewSection`, báo cáo & slide.
+
+## Cấu trúc thư mục
+```text
+Clothes_Web/
+├── backend/         # Node.js + Express + Mongoose (CommonJS)
+├── frontend/        # React + TypeScript + Vite (Ant Design + Bootstrap 5)
+├── csdl/            # File JSON xuất từ MongoDB (nộp kèm)
+└── Hướng dẫn.txt    # Hướng dẫn cài đặt, import CSDL và chạy dự án
+```
+
+## Chạy dự án ở máy cục bộ
+
+### 1. Backend
+```bash
+cd backend
+cp .env.example .env
+# Điền MONGO_URI, JWT_SECRET, STRIPE_SECRET_KEY vào backend/.env
+npm install
+npm run dev
+```
+
+### 2. Frontend
+```bash
+cd frontend
+cp .env.example .env
+# Điền VITE_API_URL và VITE_STRIPE_PUBLISHABLE_KEY vào frontend/.env
+npm install
+npm run dev
+```
+
+## Quy tắc Git của nhóm
+1. Không push trực tiếp lên `main` (chỉ Quang review & merge PR vào `main`).
+2. Mỗi thành viên làm việc trên nhánh riêng (ví dụ: `quang/users`, `truong/cart`, `duong/products`).
+3. Trước khi code luôn chạy `git pull origin main`.
+4. Trước khi tạo Pull Request ở frontend, chạy `npm run build` để đảm bảo không lỗi TypeScript.
+5. Không commit `.env` hoặc `node_modules/`.
+

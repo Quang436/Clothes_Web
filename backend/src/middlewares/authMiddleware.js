@@ -1,0 +1,41 @@
+const jwt = require("jsonwebtoken");
+const config = require("../config");
+const User = require("../models/User");
+
+const verifyToken = async (req, res, next) => {
+  try {
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return res.status(401).json({ error: "Không tìm thấy token xác thực" });
+    }
+
+    const token = authHeader.split(" ")[1];
+    const decoded = jwt.verify(token, config.JWT_SECRET);
+
+    const user = await User.findById(decoded.id || decoded._id).select("-password");
+    if (!user || user.isDeleted) {
+      return res.status(401).json({ error: "Tài khoản không tồn tại" });
+    }
+    if (user.isBlocked) {
+      return res.status(403).json({ error: "Tài khoản đã bị khóa" });
+    }
+
+    req.user = user;
+    next();
+  } catch (error) {
+    return res.status(401).json({ error: "Token không hợp lệ hoặc đã hết hạn" });
+  }
+};
+
+const isAdmin = (req, res, next) => {
+  if (!req.user || req.user.role !== "admin") {
+    return res.status(403).json({ error: "Bạn không có quyền quản trị viên" });
+  }
+  next();
+};
+
+module.exports = {
+  verifyToken,
+  isAdmin,
+};
+

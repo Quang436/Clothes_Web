@@ -1,0 +1,120 @@
+// File interface dùng chung cho cả nhóm (Quang, Trường, Dương)
+// Ai thay đổi cấu trúc dữ liệu cần cập nhật file này và báo nhóm.
+
+export type UserRole = "user" | "admin";
+
+export type InvoiceStatus =
+  | "pending"
+  | "paid"
+  | "shipped"
+  | "completed"
+  | "cancelled";
+
+export type PaymentMethod = "cod" | "stripe";
+
+export interface User {
+  _id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  phone?: string;
+  address?: string;
+  wishlist?: string[] | Product[];
+  isBlocked: boolean;
+  isDeleted: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface Category {
+  _id: string;
+  name: string;
+  slug: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface Product {
+  _id: string;
+  name: string;
+  brand: string;
+  price: number;
+  description: string;
+  image: string;
+  category: Category | string;
+  sizes: string[];
+  quantity: number;
+  averageRating: number;
+  numReviews: number;
+  isDeleted: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface InvoiceProductSnapshot {
+  id: string;
+  name: string;
+  price: number;
+  image?: string;
+}
+
+export interface InvoiceItem {
+  product: InvoiceProductSnapshot;
+  size: string;
+  quantity: number;
+}
+
+export interface Invoice {
+  _id: string;
+  user: {
+    id: string;
+    name: string;
+    email: string;
+  };
+  items: InvoiceItem[];
+  totalAmount: number;
+  status: InvoiceStatus;
+  paymentMethod: PaymentMethod;
+  address: string;
+  phoneNumber: string;
+  isDeleted: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface Review {
+  _id: string;
+  user: Pick<User, "_id" | "name" | "email"> | string;
+  product: string;
+  rating: number;
+  comment: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface CartItem {
+  product: Product;
+  size: string;
+  quantity: number;
+}
+
+export interface FilterOptions {
+  categories: Category[];
+  sizes: string[];
+  priceRange?: {
+    min: number;
+    max: number;
+  };
+}
+
+export interface AdminStats {
+  totalRevenue: number;
+  ordersByStatus: Record<InvoiceStatus, number>;
+  topProducts: Array<{
+    productId: string;
+    name: string;
+    totalSold: number;
+    revenue: number;
+  }>;
+}
+

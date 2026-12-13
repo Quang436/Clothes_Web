@@ -1,0 +1,47 @@
+HƯỚNG DẪN CÀI ĐẶT VÀ CHẠY DỰ ÁN CLOTHES WEB (MERN STACK)
+==========================================================
+
+1. Yêu cầu môi trường
+- Node.js >= 18
+- MongoDB (MongoDB Atlas hoặc MongoDB local)
+
+2. Import cơ sở dữ liệu mẫu (thư mục csdl/)
+- Dùng MongoDB Compass hoặc mongoimport để import các file JSON trong thư mục csdl/:
+  + users.json
+  + categories.json
+  + products.json
+  + invoices.json
+  + reviews.json
+- Hoặc chạy script seed sau khi cấu hình backend/.env:
+  cd backend
+  npm run seed
+
+3. Cấu hình biến môi trường
+- Backend: sao chép backend/.env.example thành backend/.env và điền:
+  PORT=8000
+  MONGO_URI=<chuỗi kết nối MongoDB Atlas hoặc local>
+  JWT_SECRET=<chuỗi bí mật JWT>
+  STRIPE_SECRET_KEY=<khóa bí mật Stripe chế độ test>
+  CLIENT_URL=http://localhost:5173
+
+- Frontend: sao chép frontend/.env.example thành frontend/.env và điền:
+  VITE_API_URL=http://localhost:8000/api
+  VITE_STRIPE_PUBLISHABLE_KEY=<khóa công khai Stripe chế độ test>
+
+4. Chạy Backend
+  cd backend
+  npm install
+  npm start        (hoặc npm run dev khi phát triển)
+  Server chạy tại: http://localhost:8000
+
+5. Chạy Frontend
+  cd frontend
+  npm install
+  npm run dev
+  Website chạy tại: http://localhost:5173
+
+6. Tài khoản mẫu (sẽ cập nhật chính thức sau khi chạy seed.js)
+- Admin (/admin/login):
+  Email: admin@clothesshop.com
+  Password: (cập nhật trong seed.js)
+
