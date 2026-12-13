@@ -1,0 +1,61 @@
+[
+  {
+    "_id": {
+      "$oid": "6b1ef4e0e2a4b445b33efd40"
+    },
+    "name": "Áo thun Basic Cotton",
+    "brand": "ClothesWeb",
+    "price": 250000,
+    "description": "Áo thun cotton 100% thoáng mát (dữ liệu test)",
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400",
+    "category": {
+      "$oid": "6b1ef4e0e2a4b445b33efd3d"
+    },
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "quantity": 20,
+    "averageRating": 0,
+    "numReviews": 0,
+    "isDeleted": false,
+    "createdAt": {
+      "$date": "2026-12-13T19:41:20.307Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-13T19:41:20.307Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b1ef4e0e2a4b445b33efd43"
+    },
+    "name": "Áo sơ mi Oxford Trắng",
+    "brand": "ClothesWeb",
+    "price": 390000,
+    "description": "Áo sơ mi dài tay form regular (dữ liệu test)",
+    "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400",
+    "category": {
+      "$oid": "6b1ef4e0e2a4b445b33efd3d"
+    },
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "quantity": 15,
+    "averageRating": 0,
+    "numReviews": 0,
+    "isDeleted": false,
+    "createdAt": {
+      "$date": "2026-12-13T19:41:20.312Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-13T19:41:20.312Z"
+    },
+    "__v": 0
+  }
+]

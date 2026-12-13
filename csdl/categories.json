@@ -1,0 +1,16 @@
+[
+  {
+    "_id": {
+      "$oid": "6b1ef4e0e2a4b445b33efd3d"
+    },
+    "name": "Áo thun",
+    "slug": "ao-thun",
+    "createdAt": {
+      "$date": "2026-12-13T19:41:20.299Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-13T19:41:20.299Z"
+    },
+    "__v": 0
+  }
+]
