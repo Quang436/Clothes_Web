@@ -19,10 +19,12 @@ Clothes_Web/
 ## Chạy dự án ở máy cục bộ
 
 ### 1. Backend
+> Yêu cầu đã cài và bật dịch vụ **MongoDB Community Server (local)** tại `mongodb://127.0.0.1:27017`.
+
 ```bash
 cd backend
 cp .env.example .env
-# Điền MONGO_URI, JWT_SECRET, STRIPE_SECRET_KEY vào backend/.env
+# Kiểm tra MONGO_URI (mặc định mongodb://127.0.0.1:27017/clothes_web), điền JWT_SECRET và STRIPE_SECRET_KEY vào backend/.env
 npm install
 npm run dev
 ```
