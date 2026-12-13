@@ -1,6 +1,6 @@
 import api from "../config/api";
 import { API_ENDPOINTS } from "../config/constant";
-import type { InvoiceStatus, PaymentMethod } from "../../types";
+import type { Invoice, InvoiceStatus, PaymentMethod } from "../../types";
 
 export interface CreateInvoicePayload {
   items: Array<{
@@ -13,21 +13,43 @@ export interface CreateInvoicePayload {
   paymentMethod: PaymentMethod;
 }
 
+export interface CreateInvoiceResponse {
+  message: string;
+  invoice: Invoice;
+  clientSecret?: string;
+}
+
+export interface InvoiceQueryParams {
+  status?: InvoiceStatus;
+  search?: string;
+}
+
 export const invoiceService = {
   create: (payload: CreateInvoicePayload) =>
-    api.post(API_ENDPOINTS.INVOICES, payload),
+    api.post<CreateInvoiceResponse>(API_ENDPOINTS.INVOICES, payload),
 
-  getMyInvoices: () => api.get(`${API_ENDPOINTS.INVOICES}/my`),
+  getMyInvoices: () =>
+    api.get<{ invoices: Invoice[] }>(`${API_ENDPOINTS.INVOICES}/my`),
 
-  markPaid: (id: string) => api.put(`${API_ENDPOINTS.INVOICES}/${id}/pay`),
+  markPaid: (id: string) =>
+    api.put<{ message: string; invoice: Invoice }>(
+      `${API_ENDPOINTS.INVOICES}/${id}/pay`
+    ),
 
-  cancel: (id: string) => api.put(`${API_ENDPOINTS.INVOICES}/${id}/cancel`),
+  cancel: (id: string) =>
+    api.put<{ message: string; invoice: Invoice }>(
+      `${API_ENDPOINTS.INVOICES}/${id}/cancel`
+    ),
 
-  getAll: () => api.get(API_ENDPOINTS.INVOICES),
+  getAll: (params?: InvoiceQueryParams) =>
+    api.get<{ invoices: Invoice[] }>(API_ENDPOINTS.INVOICES, { params }),
 
-  getById: (id: string) => api.get(`${API_ENDPOINTS.INVOICES}/${id}`),
+  getById: (id: string) =>
+    api.get<{ invoice: Invoice }>(`${API_ENDPOINTS.INVOICES}/${id}`),
 
   updateStatus: (id: string, status: InvoiceStatus) =>
-    api.put(`${API_ENDPOINTS.INVOICES}/${id}`, { status }),
+    api.put<{ message: string; invoice: Invoice }>(
+      `${API_ENDPOINTS.INVOICES}/${id}`,
+      { status }
+    ),
 };
-

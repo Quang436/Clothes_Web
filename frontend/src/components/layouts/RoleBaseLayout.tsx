@@ -1,5 +1,6 @@
 import React from "react";
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { Spin } from "antd";
 import type { UserRole } from "../../types";
 import { useAuth } from "../../core/hooks/useAuth";
 
@@ -14,17 +15,24 @@ const RoleBaseLayout: React.FC<RoleBaseLayoutProps> = ({
   redirectTo = "/login",
 }) => {
   const { user, loading } = useAuth();
+  const location = useLocation();
 
   if (loading) {
-    return <div className="p-4 text-center">Đang kiểm tra phiên đăng nhập...</div>;
+    return (
+      <div
+        className="d-flex justify-content-center align-items-center"
+        style={{ minHeight: "60vh" }}
+      >
+        <Spin size="large" tip="Đang kiểm tra phiên đăng nhập..." />
+      </div>
+    );
   }
 
   if (!user || !allowedRoles.includes(user.role)) {
-    return <Navigate to={redirectTo} replace />;
+    return <Navigate to={redirectTo} state={{ from: location }} replace />;
   }
 
   return <Outlet />;
 };
 
 export default RoleBaseLayout;
-

@@ -1,15 +1,458 @@
-// Phụ trách: Quang
-const notImplemented = (name) => (req, res) => {
-  res.status(501).json({ error: `Chức năng ${name} chưa được triển khai` });
+const mongoose = require("mongoose");
+const Stripe = require("stripe");
+const Invoice = require("../models/Invoice");
+const Product = require("../models/Product");
+const config = require("../config");
+
+const ALLOWED_STATUSES = ["pending", "paid", "shipped", "completed", "cancelled"];
+const ALLOWED_PAYMENT_METHODS = ["cod", "stripe"];
+
+const getStripeClient = () => {
+  const key = config.STRIPE_SECRET_KEY;
+  if (
+    !key ||
+    !key.startsWith("sk_") ||
+    key.includes("replace_me") ||
+    key.includes("your_stripe")
+  ) {
+    return null;
+  }
+  return new Stripe(key);
+};
+
+const restoreStock = async (deductedList) => {
+  for (const entry of deductedList) {
+    await Product.updateOne(
+      { _id: entry.productId },
+      { $inc: { quantity: entry.quantity } }
+    );
+  }
+};
+
+// POST /api/invoices (Đã đăng nhập)
+const createInvoice = async (req, res, next) => {
+  const deductedStock = [];
+
+  try {
+    const { items, address, phoneNumber, paymentMethod = "cod" } = req.body || {};
+
+    if (!Array.isArray(items) || items.length === 0) {
+      return res
+        .status(400)
+        .json({ error: "Giỏ hàng trống, vui lòng chọn ít nhất một sản phẩm" });
+    }
+    if (!address || !String(address).trim()) {
+      return res.status(400).json({ error: "Vui lòng nhập địa chỉ nhận hàng" });
+    }
+    if (!phoneNumber || !String(phoneNumber).trim()) {
+      return res.status(400).json({ error: "Vui lòng nhập số điện thoại nhận hàng" });
+    }
+    if (!ALLOWED_PAYMENT_METHODS.includes(paymentMethod)) {
+      return res
+        .status(400)
+        .json({ error: "Phương thức thanh toán không hợp lệ (cod hoặc stripe)" });
+    }
+
+    // Chuẩn hóa danh sách sản phẩm và kiểm tra dữ liệu đầu vào
+    const normalizedItems = [];
+    const neededByProduct = new Map();
+
+    for (const rawItem of items) {
+      const productId =
+        rawItem?.productId ||
+        (typeof rawItem?.product === "string"
+          ? rawItem.product
+          : rawItem?.product?._id || rawItem?.product?.id);
+
+      const size = String(rawItem?.size || "").trim();
+      const quantity = Number(rawItem?.quantity);
+
+      if (!productId || !mongoose.Types.ObjectId.isValid(productId)) {
+        return res.status(400).json({ error: "Mã sản phẩm không hợp lệ" });
+      }
+      if (!size) {
+        return res.status(400).json({ error: "Vui lòng chọn kích cỡ (size) cho sản phẩm" });
+      }
+      if (!Number.isInteger(quantity) || quantity <= 0) {
+        return res.status(400).json({ error: "Số lượng sản phẩm phải là số nguyên dương" });
+      }
+
+      const idStr = String(productId);
+      normalizedItems.push({ productId: idStr, size, quantity });
+      neededByProduct.set(idStr, (neededByProduct.get(idStr) || 0) + quantity);
+    }
+
+    // Lấy thông tin sản phẩm thật từ CSDL để tính lại giá (không tin giá từ client)
+    const productIds = Array.from(neededByProduct.keys());
+    const products = await Product.find({
+      _id: { $in: productIds },
+      isDeleted: false,
+    });
+
+    const productMap = new Map(products.map((p) => [String(p._id), p]));
+
+    for (const item of normalizedItems) {
+      const product = productMap.get(item.productId);
+      if (!product) {
+        return res
+          .status(404)
+          .json({ error: "Một số sản phẩm không tồn tại hoặc đã ngừng bán" });
+      }
+      if (
+        Array.isArray(product.sizes) &&
+        product.sizes.length > 0 &&
+        !product.sizes.includes(item.size)
+      ) {
+        return res.status(400).json({
+          error: `Sản phẩm "${product.name}" không hỗ trợ size "${item.size}"`,
+        });
+      }
+    }
+
+    // Trừ tồn kho an toàn (atomic) cho từng sản phẩm
+    for (const [productId, neededQty] of neededByProduct.entries()) {
+      const product = productMap.get(productId);
+      const updatedProduct = await Product.findOneAndUpdate(
+        {
+          _id: productId,
+          isDeleted: false,
+          quantity: { $gte: neededQty },
+        },
+        { $inc: { quantity: -neededQty } },
+        { new: true }
+      );
+
+      if (!updatedProduct) {
+        await restoreStock(deductedStock);
+        return res.status(400).json({
+          error: `Sản phẩm "${product.name}" không đủ tồn kho`,
+        });
+      }
+
+      deductedStock.push({ productId, quantity: neededQty });
+    }
+
+    // Xây dựng snapshot sản phẩm & tính lại tổng tiền từ giá CSDL
+    let totalAmount = 0;
+    const invoiceItems = normalizedItems.map((item) => {
+      const product = productMap.get(item.productId);
+      totalAmount += product.price * item.quantity;
+      return {
+        product: {
+          id: product._id,
+          name: product.name,
+          price: product.price,
+          image: product.image || "",
+        },
+        size: item.size,
+        quantity: item.quantity,
+      };
+    });
+
+    // Nếu thanh toán Stripe -> tạo PaymentIntent trước khi lưu hóa đơn
+    let clientSecret = null;
+    if (paymentMethod === "stripe") {
+      const stripe = getStripeClient();
+      if (!stripe) {
+        await restoreStock(deductedStock);
+        return res.status(500).json({
+          error:
+            "Thanh toán Stripe chưa được cấu hình (vui lòng thiết lập STRIPE_SECRET_KEY)",
+        });
+      }
+
+      const currency = (process.env.STRIPE_CURRENCY || "vnd").toLowerCase();
+      const amount =
+        currency === "vnd"
+          ? Math.round(totalAmount)
+          : Math.round(totalAmount * 100);
+
+      try {
+        const paymentIntent = await stripe.paymentIntents.create({
+          amount,
+          currency,
+          automatic_payment_methods: { enabled: true },
+          metadata: {
+            userId: String(req.user._id),
+            userEmail: req.user.email,
+          },
+        });
+        clientSecret = paymentIntent.client_secret;
+      } catch (stripeError) {
+        await restoreStock(deductedStock);
+        return res.status(400).json({
+          error: `Không thể khởi tạo thanh toán Stripe: ${stripeError.message}`,
+        });
+      }
+    }
+
+    // Lấy thông tin user trực tiếp từ token (req.user)
+    const invoice = await Invoice.create({
+      user: {
+        id: req.user._id,
+        name: req.user.name,
+        email: req.user.email,
+      },
+      items: invoiceItems,
+      totalAmount,
+      status: "pending",
+      paymentMethod,
+      address: String(address).trim(),
+      phoneNumber: String(phoneNumber).trim(),
+    });
+
+    const responsePayload = {
+      message: "Đặt hàng thành công",
+      invoice,
+    };
+    if (clientSecret) {
+      responsePayload.clientSecret = clientSecret;
+    }
+
+    return res.status(201).json(responsePayload);
+  } catch (error) {
+    if (deductedStock.length > 0) {
+      await restoreStock(deductedStock).catch(() => {});
+    }
+    return next(error);
+  }
+};
+
+// GET /api/invoices/my (Đã đăng nhập)
+const getMyInvoices = async (req, res, next) => {
+  try {
+    const invoices = await Invoice.find({
+      "user.id": req.user._id,
+      isDeleted: false,
+    }).sort({ createdAt: -1 });
+
+    return res.status(200).json({ invoices });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+// PUT /api/invoices/:id/pay (Đã đăng nhập - xác nhận Stripe thành công, chuyển sang paid)
+const markInvoicePaid = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ error: "ID hóa đơn không hợp lệ" });
+    }
+
+    const invoice = await Invoice.findOne({ _id: id, isDeleted: false });
+    if (!invoice) {
+      return res.status(404).json({ error: "Không tìm thấy hóa đơn" });
+    }
+
+    const isOwner = String(invoice.user.id) === String(req.user._id);
+    if (!isOwner && req.user.role !== "admin") {
+      return res
+        .status(403)
+        .json({ error: "Bạn không có quyền thao tác với hóa đơn này" });
+    }
+
+    if (invoice.status === "paid") {
+      return res
+        .status(200)
+        .json({ message: "Hóa đơn đã được thanh toán", invoice });
+    }
+    if (invoice.status !== "pending") {
+      return res.status(400).json({
+        error: "Chỉ có thể xác nhận thanh toán cho hóa đơn đang ở trạng thái pending",
+      });
+    }
+
+    invoice.status = "paid";
+    await invoice.save();
+
+    return res.status(200).json({
+      message: "Xác nhận thanh toán thành công",
+      invoice,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+// PUT /api/invoices/:id/cancel (Đã đăng nhập - hủy đơn pending, hoàn lại tồn kho)
+const cancelInvoice = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ error: "ID hóa đơn không hợp lệ" });
+    }
+
+    const existing = await Invoice.findOne({ _id: id, isDeleted: false });
+    if (!existing) {
+      return res.status(404).json({ error: "Không tìm thấy hóa đơn" });
+    }
+
+    const isOwner = String(existing.user.id) === String(req.user._id);
+    if (!isOwner && req.user.role !== "admin") {
+      return res.status(403).json({ error: "Bạn không có quyền hủy hóa đơn này" });
+    }
+
+    if (existing.status !== "pending") {
+      return res.status(400).json({
+        error: "Chỉ có thể hủy hóa đơn khi đang ở trạng thái chờ xác nhận (pending)",
+      });
+    }
+
+    // Chuyển trạng thái atomic để tránh trường hợp bấm hủy 2 lần làm hoàn tồn kho 2 lần
+    const updatedInvoice = await Invoice.findOneAndUpdate(
+      { _id: id, status: "pending", isDeleted: false },
+      { $set: { status: "cancelled" } },
+      { new: true }
+    );
+
+    if (!updatedInvoice) {
+      return res.status(400).json({
+        error: "Hóa đơn không còn ở trạng thái pending để hủy",
+      });
+    }
+
+    await restoreStock(
+      updatedInvoice.items.map((item) => ({
+        productId: item.product.id,
+        quantity: item.quantity,
+      }))
+    );
+
+    return res.status(200).json({
+      message: "Hủy hóa đơn thành công và đã hoàn lại tồn kho",
+      invoice: updatedInvoice,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+// GET /api/invoices (Admin - danh sách hóa đơn)
+const getInvoices = async (req, res, next) => {
+  try {
+    const { status, search } = req.query || {};
+    const filter = { isDeleted: false };
+
+    if (status && ALLOWED_STATUSES.includes(String(status))) {
+      filter.status = String(status);
+    }
+
+    if (search && String(search).trim()) {
+      const trimmed = String(search).trim();
+      const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(escaped, "i");
+      const orConditions = [
+        { "user.name": regex },
+        { "user.email": regex },
+        { phoneNumber: regex },
+        { address: regex },
+      ];
+      if (mongoose.Types.ObjectId.isValid(trimmed)) {
+        orConditions.push({ _id: new mongoose.Types.ObjectId(trimmed) });
+      }
+      filter.$or = orConditions;
+    }
+
+    const invoices = await Invoice.find(filter).sort({ createdAt: -1 });
+    return res.status(200).json({ invoices });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+// GET /api/invoices/:id (Admin - chi tiết hóa đơn)
+const getInvoiceById = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ error: "ID hóa đơn không hợp lệ" });
+    }
+
+    const invoice = await Invoice.findOne({ _id: id, isDeleted: false });
+    if (!invoice) {
+      return res.status(404).json({ error: "Không tìm thấy hóa đơn" });
+    }
+
+    return res.status(200).json({ invoice });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+// PUT /api/invoices/:id (Admin - đổi trạng thái hóa đơn)
+const updateInvoiceStatus = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body || {};
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ error: "ID hóa đơn không hợp lệ" });
+    }
+    if (!status || !ALLOWED_STATUSES.includes(status)) {
+      return res.status(400).json({
+        error: `Trạng thái không hợp lệ. Chỉ chấp nhận: ${ALLOWED_STATUSES.join(", ")}`,
+      });
+    }
+
+    const invoice = await Invoice.findOne({ _id: id, isDeleted: false });
+    if (!invoice) {
+      return res.status(404).json({ error: "Không tìm thấy hóa đơn" });
+    }
+
+    if (invoice.status === status) {
+      return res.status(200).json({
+        message: "Trạng thái hóa đơn không thay đổi",
+        invoice,
+      });
+    }
+
+    if (invoice.status === "cancelled") {
+      return res.status(400).json({
+        error: "Không thể thay đổi trạng thái của hóa đơn đã hủy",
+      });
+    }
+
+    // Nếu admin chuyển đơn sang cancelled -> hoàn lại tồn kho (atomic)
+    if (status === "cancelled") {
+      const cancelledInvoice = await Invoice.findOneAndUpdate(
+        { _id: id, status: { $ne: "cancelled" }, isDeleted: false },
+        { $set: { status: "cancelled" } },
+        { new: true }
+      );
+      if (!cancelledInvoice) {
+        return res.status(400).json({ error: "Hóa đơn đã được hủy trước đó" });
+      }
+      await restoreStock(
+        cancelledInvoice.items.map((item) => ({
+          productId: item.product.id,
+          quantity: item.quantity,
+        }))
+      );
+      return res.status(200).json({
+        message: "Đã hủy hóa đơn và hoàn lại tồn kho",
+        invoice: cancelledInvoice,
+      });
+    }
+
+    invoice.status = status;
+    await invoice.save();
+
+    return res.status(200).json({
+      message: "Cập nhật trạng thái hóa đơn thành công",
+      invoice,
+    });
+  } catch (error) {
+    return next(error);
+  }
 };
 
 module.exports = {
-  createInvoice: notImplemented("POST /api/invoices"),
-  getMyInvoices: notImplemented("GET /api/invoices/my"),
-  markInvoicePaid: notImplemented("PUT /api/invoices/:id/pay"),
-  cancelInvoice: notImplemented("PUT /api/invoices/:id/cancel"),
-  getInvoices: notImplemented("GET /api/invoices"),
-  getInvoiceById: notImplemented("GET /api/invoices/:id"),
-  updateInvoiceStatus: notImplemented("PUT /api/invoices/:id"),
+  createInvoice,
+  getMyInvoices,
+  markInvoicePaid,
+  cancelInvoice,
+  getInvoices,
+  getInvoiceById,
+  updateInvoiceStatus,
 };
-
