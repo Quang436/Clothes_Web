@@ -9,6 +9,12 @@ const verifyToken = async (req, res, next) => {
       return res.status(401).json({ error: "Không tìm thấy token xác thực" });
     }
 
+    if (!config.JWT_SECRET) {
+      return res
+        .status(500)
+        .json({ error: "Thiếu cấu hình JWT_SECRET trên máy chủ" });
+    }
+
     const token = authHeader.split(" ")[1];
     const decoded = jwt.verify(token, config.JWT_SECRET);
 
@@ -21,7 +27,7 @@ const verifyToken = async (req, res, next) => {
     }
 
     req.user = user;
-    next();
+    return next();
   } catch (error) {
     return res.status(401).json({ error: "Token không hợp lệ hoặc đã hết hạn" });
   }
@@ -31,11 +37,10 @@ const isAdmin = (req, res, next) => {
   if (!req.user || req.user.role !== "admin") {
     return res.status(403).json({ error: "Bạn không có quyền quản trị viên" });
   }
-  next();
+  return next();
 };
 
 module.exports = {
   verifyToken,
   isAdmin,
 };
-

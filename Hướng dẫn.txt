@@ -40,8 +40,11 @@ HƯỚNG DẪN CÀI ĐẶT VÀ CHẠY DỰ ÁN CLOTHES WEB (MERN STACK)
   npm run dev
   Website chạy tại: http://localhost:5173
 
-6. Tài khoản mẫu (sẽ cập nhật chính thức sau khi chạy seed.js)
+6. Tài khoản mẫu (có sẵn trong csdl/users.json)
 - Admin (/admin/login):
   Email: admin@clothesshop.com
-  Password: (cập nhật trong seed.js)
+  Password: admin123
+- Khách hàng test (/login):
+  Email: truong@clothesshop.com | Password: 123456
+  Email: duong@clothesshop.com  | Password: 123456
 

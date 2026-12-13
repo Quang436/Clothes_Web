@@ -1,0 +1,80 @@
+[
+  {
+    "_id": {
+      "$oid": "6b1ef4e0e2a4b445b33efd46"
+    },
+    "user": {
+      "id": {
+        "$oid": "6b1ef4e0e2a4b445b33efd37"
+      },
+      "name": "Nguyễn Văn Trường",
+      "email": "truong@clothesshop.com"
+    },
+    "items": [
+      {
+        "product": {
+          "id": {
+            "$oid": "6b1ef4e0e2a4b445b33efd40"
+          },
+          "name": "Áo thun Basic Cotton",
+          "price": 250000,
+          "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"
+        },
+        "size": "L",
+        "quantity": 2
+      }
+    ],
+    "totalAmount": 500000,
+    "status": "pending",
+    "paymentMethod": "cod",
+    "address": "123 Lê Lợi, Q.1, TP.HCM",
+    "phoneNumber": "0902000002",
+    "isDeleted": false,
+    "createdAt": {
+      "$date": "2026-12-13T19:41:20.349Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-13T19:41:20.349Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b1ef4e0e2a4b445b33efd47"
+    },
+    "user": {
+      "id": {
+        "$oid": "6b1ef4e0e2a4b445b33efd3a"
+      },
+      "name": "Trần Minh Dương",
+      "email": "duong@clothesshop.com"
+    },
+    "items": [
+      {
+        "product": {
+          "id": {
+            "$oid": "6b1ef4e0e2a4b445b33efd43"
+          },
+          "name": "Áo sơ mi Oxford Trắng",
+          "price": 390000,
+          "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400"
+        },
+        "size": "M",
+        "quantity": 1
+      }
+    ],
+    "totalAmount": 390000,
+    "status": "paid",
+    "paymentMethod": "stripe",
+    "address": "45 Nguyễn Huệ, Q.1, TP.HCM",
+    "phoneNumber": "0903000003",
+    "isDeleted": false,
+    "createdAt": {
+      "$date": "2026-12-13T19:41:20.349Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-13T19:41:20.349Z"
+    },
+    "__v": 0
+  }
+]
