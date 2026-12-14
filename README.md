@@ -11,7 +11,7 @@ Website bán quần áo trực tuyến xây dựng bằng **MongoDB, Express, Re
 ```text
 Clothes_Web/
 ├── backend/         # Node.js + Express + Mongoose (CommonJS)
-├── frontend/        # React + TypeScript + Vite (Ant Design + Bootstrap 5)
+├── frontend/        # React + TypeScript + Vite (Tailwind, shadcn/ui, Ant Design, Bootstrap 5)
 ├── csdl/            # File JSON xuất từ MongoDB (nộp kèm)
 └── Hướng dẫn.txt    # Hướng dẫn cài đặt, import CSDL và chạy dự án
 ```
@@ -37,6 +37,12 @@ cp .env.example .env
 npm install
 npm run dev
 ```
+
+## Giao diện khách hàng
+
+- Dùng Tailwind CSS 3 với tiền tố `tw-`, ví dụ `tw-grid tw-grid-cols-2 md:tw-grid-cols-4`. Bootstrap vẫn được nạp cho các trang cũ và Admin, nên cấu hình Tailwind tắt Preflight.
+- Alias `@/` trỏ đến `frontend/src/`. Import `Button` từ `@/components/ui/button` và các icon từ `lucide-react`.
+- Trong thư mục `frontend`, thêm component shadcn/ui khi cần bằng lệnh như `npx shadcn@4.24.1 add input`. CLI đọc cấu hình từ `components.json`.
 
 ## Quy tắc Git của nhóm
 1. Không push trực tiếp lên `main` (chỉ Quang review & merge PR vào `main`).
