@@ -6,7 +6,7 @@ import type { Product } from "@/types";
 export default function ProductImage({ product }: { product: Product }) {
   const [failedImage, setFailedImage] = useState<string>();
   return (
-    <AspectRatio ratio={3 / 4} className="tw-overflow-hidden tw-bg-secondary">
+    <AspectRatio ratio={3 / 4} className="tw-overflow-hidden tw-rounded-lg tw-bg-secondary">
       {product.image && product.image !== failedImage ? (
         <img
           src={product.image}

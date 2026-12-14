@@ -11,6 +11,8 @@ const buttonVariants = cva(
       variant: {
         default:
           "tw-bg-primary tw-text-primary-foreground tw-shadow hover:tw-bg-primary/90",
+        store:
+          "tw-bg-black tw-font-normal tw-text-white tw-shadow-[0_12px_22px_-10px_rgb(0_0_0/0.35)] hover:tw-bg-neutral-800 hover:tw-text-white",
         destructive:
           "tw-bg-destructive tw-text-destructive-foreground tw-shadow-sm hover:tw-bg-destructive/90",
         outline:

@@ -21,29 +21,31 @@ export default function ProductDetail() {
   }
 
   return (
-    <article className="tw-mx-auto tw-max-w-5xl">
+    <article className="tw-mx-auto tw-max-w-6xl">
       <Link
         to={{ pathname: state?.fromHome ? "/" : "/shop", search: state?.search }}
         className="store-link tw-mb-6 tw-inline-flex tw-items-center tw-gap-2 tw-text-sm"
       >
         <ArrowLeft size={16} aria-hidden="true" /> {state?.fromHome ? "Trang chủ" : "Cửa hàng"}
       </Link>
-      <div className="tw-grid tw-items-center tw-gap-6 md:tw-grid-cols-2 md:tw-gap-14">
+      <div className="tw-grid tw-items-start tw-gap-7 md:tw-grid-cols-2 md:tw-gap-12 lg:tw-gap-16">
         <ProductImage product={product} />
-        <div>
+        <div className="md:tw-pt-3">
           <p className="store-label tw-mb-3 tw-text-muted-foreground">{product.category.name}</p>
-          <h1 className="store-heading">{product.name}</h1>
-          <PriceDisplay amount={product.price} className="tw-mt-4 tw-block tw-text-lg" />
-          <p className="tw-my-6 tw-border-t tw-pt-6 tw-leading-7 tw-text-muted-foreground">{product.description}</p>
+          <h1 className="store-heading tw-text-[clamp(1.875rem,3vw,2.5rem)]">{product.name}</h1>
+          <PriceDisplay amount={product.price} className="tw-mt-5 tw-block tw-text-2xl tw-text-black" />
+          <p className="tw-my-7 tw-border-y tw-py-6 tw-leading-7 tw-text-muted-foreground">{product.description}</p>
           {product.quantity > 0 ? (
-            <div className="tw-flex tw-flex-wrap tw-items-center tw-gap-2">
-              <span className="tw-mr-2 tw-text-sm">Kích thước</span>
-              {product.sizes.map((size) => (
-                <Badge key={size} variant="outline" className="tw-rounded-sm tw-p-2">{size}</Badge>
-              ))}
+            <div>
+              <h2 className="store-subheading tw-mb-4">Kích thước</h2>
+              <div className="tw-flex tw-flex-wrap tw-gap-3">
+                {product.sizes.map((size) => (
+                  <Badge key={size} variant="outline" className="tw-size-11 tw-justify-center tw-text-sm tw-font-normal">{size}</Badge>
+                ))}
+              </div>
             </div>
           ) : <Badge>Hết hàng</Badge>}
-          <Button asChild className="tw-mt-8 tw-h-12 tw-gap-4 tw-px-6">
+          <Button asChild variant="store" className="tw-mt-9 tw-h-12 tw-w-full tw-gap-4">
             <Link to="/shop">Xem thêm sản phẩm <ArrowRight aria-hidden="true" /></Link>
           </Button>
         </div>

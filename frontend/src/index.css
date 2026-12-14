@@ -3,6 +3,8 @@
 @import "@fontsource/be-vietnam-pro/600.css";
 @import "@fontsource/be-vietnam-pro/700.css";
 
+@import "@fontsource/playfair-display/500.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -10,14 +12,14 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 0 0% 8%;
+    --foreground: 0 0% 20%;
     --card: var(--background);
     --card-foreground: var(--foreground);
     --popover: var(--background);
     --popover-foreground: var(--foreground);
-    --primary: var(--foreground);
+    --primary: 0 0% 0%;
     --primary-foreground: var(--background);
-    --secondary: 45 22% 96%;
+    --secondary: 0 0% 97%;
     --secondary-foreground: var(--foreground);
     --muted: 0 0% 96%;
     --muted-foreground: 0 0% 40%;
@@ -59,23 +61,39 @@ body {
 
 @layer components {
   .store-container {
-    width: min(100% - 2 * clamp(1.25rem, 5vw, 6rem), 92rem);
+    width: min(100% - 2 * clamp(1rem, 5vw, 5rem), 78rem);
     margin-inline: auto;
   }
 
+  .store-wordmark,
+  .store-heading,
+  .store-subheading {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    color: #484848;
+  }
+
   .store-wordmark {
-    @apply tw-inline-block tw-whitespace-nowrap tw-font-bold tw-uppercase tw-leading-none tw-text-foreground tw-no-underline;
-    font-size: clamp(1.05rem, 2vw, 1.875rem);
-    letter-spacing: -0.055em;
+    @apply tw-inline-block tw-whitespace-nowrap tw-uppercase tw-leading-none tw-no-underline;
+    font-size: clamp(1.375rem, 3.2vw, 2.875rem);
+  }
+
+  footer .store-wordmark {
+    font-size: clamp(1.375rem, 2.5vw, 2.125rem);
   }
 
   .store-label {
-    @apply tw-text-[0.6875rem] tw-font-semibold tw-uppercase tw-leading-5 tw-tracking-[0.18em];
+    @apply tw-text-xs tw-font-medium tw-uppercase tw-tracking-widest;
   }
 
   .store-heading {
-    @apply tw-m-0 tw-font-medium tw-leading-tight tw-tracking-tight;
-    font-size: clamp(1.375rem, 2.5vw, 2.25rem);
+    @apply tw-m-0 tw-leading-tight;
+    font-size: clamp(2rem, 3.6vw, 2.875rem);
+  }
+
+  .store-subheading {
+    @apply tw-m-0 tw-text-xl;
   }
 
   .store-link {
@@ -98,45 +116,99 @@ body {
   .store-wordmark:hover,
   .store-link:hover,
   .store-icon:hover {
-    @apply tw-text-foreground;
+    @apply tw-text-black;
   }
 
   .store-icon:hover {
     @apply tw-opacity-65;
   }
 
-  .store-display {
-    font: 400 clamp(2.875rem, 7.6vw, 8rem)/1.02 Georgia, "Times New Roman", serif;
+  .store-hero {
+    @apply tw-grid tw-grid-cols-2 tw-gap-3;
+  }
+
+  .store-hero img {
+    @apply tw-block tw-w-full tw-rounded-lg tw-bg-muted tw-object-cover;
+  }
+
+  .store-portrait {
+    aspect-ratio: 657 / 1196;
+    align-self: stretch;
+  }
+
+  .store-campaign {
+    @apply tw-col-span-2 tw-row-start-2 tw-flex tw-flex-col tw-justify-between;
+    container-type: inline-size;
+  }
+
+  .store-campaign img {
+    aspect-ratio: 3 / 1;
+  }
+
+  .store-campaign img:first-child {
+    display: none;
+  }
+
+  .store-campaign-copy {
+    @apply tw-flex tw-flex-col tw-items-center tw-text-center tw-uppercase;
+    padding-block: 6cqw;
+    color: #484848;
+  }
+
+  .store-campaign-copy h1 {
+    margin: 0;
+    font-size: 22cqw;
+    line-height: 1;
+    font-weight: 500;
     letter-spacing: -0.055em;
   }
 
-  .store-hero {
-    @apply tw-relative tw-isolate tw-flex tw-items-end tw-bg-stone-800 tw-text-white md:tw-items-center;
-    min-height: clamp(30rem, 75svh, 44rem);
+  .store-campaign-copy h1 span {
+    display: block;
+    color: transparent;
+    font-size: 41cqw;
+    letter-spacing: 0.015em;
+    -webkit-text-stroke: max(1px, 0.35cqw) #484848;
   }
 
-  .store-hero-image {
-    @apply tw-absolute tw-inset-0 -tw-z-20 tw-size-full tw-object-cover;
-    object-position: 79% top;
+  .store-campaign-copy p {
+    margin: 1cqw 0 4cqw;
+    font-size: clamp(0.75rem, 5cqw, 1.25rem);
+    letter-spacing: 0.08em;
   }
 
-  .store-hero::before {
-    content: "";
-    @apply tw-absolute tw-inset-0 -tw-z-10;
-    background: linear-gradient(transparent 35%, rgb(0 0 0 / 72%));
+  .store-campaign-copy a {
+    height: clamp(2.5rem, 13cqw, 3.5rem);
+    padding-inline: 10cqw;
+    font-size: clamp(0.75rem, 4cqw, 1rem);
   }
 
-  @media (min-width: 768px) {
+  @media (max-width: 559px) {
+    .store-campaign-copy h1 {
+      font-size: min(17cqw, 4rem);
+    }
+
+    .store-campaign-copy h1 span {
+      font-size: min(32cqw, 7.5rem);
+    }
+  }
+
+  @media (min-width: 560px) {
     .store-hero {
-      min-height: clamp(28rem, 43vw, 54rem);
+      grid-template-columns: 1fr 1.06fr 1fr;
+      gap: min(2vw, 1.75rem);
     }
 
-    .store-hero-image {
-      object-position: 72% top;
+    .store-campaign {
+      grid-area: 1 / 2;
     }
 
-    .store-hero::before {
-      background: linear-gradient(90deg, rgb(0 0 0 / 30%), transparent 64%);
+    .store-campaign img:first-child {
+      display: block;
+    }
+
+    .store-campaign-copy {
+      padding-block: 3cqw;
     }
   }
 }

@@ -5,37 +5,34 @@ import { accountLinks, shopLinks } from "./storeNavigation";
 
 export default function Footer() {
   const { user, loading } = useAuth();
-  const columns = [
-    { title: "Mua sắm", links: [...shopLinks, { to: "/cart", label: "Giỏ hàng" }] },
-    { title: "Tài khoản", links: loading ? [] : accountLinks(Boolean(user)) },
+  const links = [
+    ...shopLinks,
+    { to: "/cart", label: "Giỏ hàng" },
+    ...(loading ? [] : accountLinks(Boolean(user))),
   ];
 
   return (
-    <footer className="tw-bg-secondary">
-      <div className="store-container">
-        <div className="tw-relative tw-grid tw-grid-cols-2 tw-gap-y-9 tw-py-10 md:tw-grid-cols-[2fr_1fr_1fr_auto] md:tw-py-14">
-          <div className="tw-col-span-2 md:tw-col-span-1">
+    <footer className="tw-border-t tw-bg-background">
+      <div className="store-container tw-py-8 md:tw-pt-12">
+        <div className="tw-grid tw-grid-cols-[1fr_auto] tw-items-center tw-gap-6 lg:tw-grid-cols-[auto_1fr_auto]">
+          <div>
             <Link className="store-wordmark" to="/">Clothes Web</Link>
-            <p className="tw-mb-0 tw-mt-3 tw-text-sm tw-text-muted-foreground">
+            <p className="tw-mb-0 tw-mt-2 tw-text-xs tw-text-muted-foreground">
               Trang phục tối giản cho mỗi ngày.
             </p>
           </div>
-          {columns.map(({ title, links }) => (
-            <nav key={title} aria-label={title} className="tw-flex tw-flex-col tw-items-start tw-text-sm">
-              <h2 className="store-label tw-mb-3">{title}</h2>
-              {links.map(({ to, label }) => (
-                <Link key={to} to={to} className="store-link tw-py-1.5">{label}</Link>
-              ))}
-            </nav>
-          ))}
-          <a href="#store-top" aria-label="Về đầu trang" className="store-icon tw-absolute tw-right-0 tw-top-8 tw-rounded-full tw-border tw-border-foreground/25 md:tw-static">
+          <nav aria-label="Chân trang" className="tw-col-span-2 tw-grid tw-grid-cols-2 tw-gap-x-6 tw-text-sm sm:tw-flex sm:tw-flex-wrap lg:tw-col-span-1 lg:tw-justify-end">
+            {links.map(({ to, label }) => (
+              <Link key={to} to={to} className="store-link tw-py-2">{label}</Link>
+            ))}
+          </nav>
+          <a href="#store-top" aria-label="Về đầu trang" className="store-icon tw-col-start-2 tw-row-start-1 tw-rounded-full tw-border tw-border-foreground lg:tw-col-start-3">
             <ArrowUp />
           </a>
         </div>
-        <div className="tw-flex tw-flex-wrap tw-justify-between tw-gap-2 tw-border-t tw-py-5 tw-text-xs tw-text-muted-foreground">
-          <span>© {new Date().getFullYear()} Clothes Web</span>
-          <span>Đồ án MERN Stack · Quang, Trường, Dương</span>
-        </div>
+        <p className="tw-mb-0 tw-mt-8 tw-text-balance tw-text-center tw-text-xs tw-leading-6 tw-text-muted-foreground">
+          © {new Date().getFullYear()} Clothes Web · Đồ án MERN Stack · Quang, Trường, Dương
+        </p>
       </div>
     </footer>
   );

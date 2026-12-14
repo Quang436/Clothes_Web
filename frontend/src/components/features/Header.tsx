@@ -1,6 +1,7 @@
 import { Heart, LogOut, Menu, ShoppingBag, UserRound } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
+import { Button } from "@/components/ui/button";
 import { useAuth } from "@/core/hooks/useAuth";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { accountLinks, shopLinks } from "./storeNavigation";
@@ -17,12 +18,12 @@ function StoreMenu({ mobile = false }: { mobile?: boolean }) {
     <Sheet>
       <SheetTrigger
         aria-label={title}
-        className={mobile ? "store-icon md:tw-hidden" : "store-icon tw-hidden md:tw-inline-flex"}
+        className={mobile ? "store-icon lg:tw-hidden" : "store-icon tw-hidden lg:tw-inline-flex"}
       >
         {mobile ? <Menu /> : <UserRound />}
       </SheetTrigger>
       <SheetContent
-        side={mobile ? "left" : "right"}
+        side="right"
         aria-describedby={undefined}
         className="tw-overflow-y-auto tw-font-sans tw-text-foreground"
       >
@@ -51,23 +52,30 @@ function StoreMenu({ mobile = false }: { mobile?: boolean }) {
 
 export default function Header() {
   const { totalQuantity } = useCart();
+  const { user, loading } = useAuth();
 
   return (
-    <header className="tw-sticky tw-top-0 tw-z-40 tw-border-b tw-bg-background">
-      <div className="store-container tw-grid tw-h-16 tw-grid-cols-[1fr_auto_1fr] tw-items-center md:tw-h-20">
-        <div className="tw-flex -tw-ml-2 md:tw-ml-0">
-          <StoreMenu mobile />
-          <nav aria-label="Điều hướng chính" className="tw-hidden tw-gap-8 tw-text-sm md:tw-flex">
-            {shopLinks.map(({ to, label }) => (
-              <NavLink key={to} to={to} className="store-link tw-py-2">
-                {label}
-              </NavLink>
-            ))}
-          </nav>
-        </div>
+    <header className="tw-sticky tw-top-0 tw-z-40 tw-bg-background">
+      <div className="store-container tw-flex tw-min-h-20 tw-items-center tw-justify-between lg:tw-min-h-28">
         <Link to="/" className="store-wordmark">Clothes Web</Link>
-        <div className="-tw-mr-2 tw-flex tw-items-center tw-justify-end md:tw-gap-1">
-          <StoreMenu />
+        <nav aria-label="Điều hướng chính" className="tw-hidden tw-items-center tw-gap-12 lg:tw-flex">
+          {shopLinks.map(({ to, label }) => (
+            <NavLink key={to} to={to} className="store-link tw-py-2">
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="-tw-mr-2 tw-flex tw-items-center">
+          {user || loading ? (
+            <StoreMenu />
+          ) : (
+            <div className="tw-mr-5 tw-hidden tw-items-center tw-gap-8 lg:tw-flex">
+              <NavLink to="/login" className="store-link">Đăng nhập</NavLink>
+              <Button asChild variant="store" size="lg">
+                <Link to="/signup">Đăng ký</Link>
+              </Button>
+            </div>
+          )}
           <NavLink to="/wishlist" aria-label="Yêu thích" className="store-icon">
             <Heart />
           </NavLink>
@@ -79,6 +87,7 @@ export default function Header() {
               </span>
             )}
           </NavLink>
+          <StoreMenu mobile />
         </div>
       </div>
     </header>

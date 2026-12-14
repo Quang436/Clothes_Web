@@ -20,7 +20,7 @@ export default function MainLayout() {
       <main
         id="content"
         tabIndex={-1}
-        className={cn("tw-flex-1 tw-scroll-mt-20", pathname === "/" ? "tw-grid" : "store-container tw-py-10")}
+        className={cn("tw-flex-1 tw-scroll-mt-28", pathname !== "/" && "store-container tw-pt-5 tw-pb-14 md:tw-pt-10 md:tw-pb-20")}
       >
         <Outlet />
       </main>

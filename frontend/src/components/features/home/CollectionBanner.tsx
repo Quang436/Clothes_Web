@@ -1,26 +1,26 @@
-import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import autumnEdit from "@/assets/autumn-edit.webp";
+import leftPortrait from "@/assets/collection/left.webp";
+import rightPortrait from "@/assets/collection/right.webp";
+import topStrip from "@/assets/collection/top.webp";
+import bottomStrip from "@/assets/collection/bottom.webp";
 
 export default function CollectionBanner() {
   return (
-    <section className="store-hero" aria-labelledby="collection">
-      <img className="store-hero-image" src={autumnEdit} width={1921} height={819} alt="" />
-      <div className="store-container tw-relative tw-pb-12 md:tw-pb-0">
-        <p className="store-label tw-mb-4 tw-flex tw-items-center tw-gap-4">
-          <span className="tw-h-px tw-w-10 tw-bg-current" />
-          Bộ sưu tập mới
-        </p>
-        <h1 id="collection" className="store-display tw-mb-8">
-          Autumn <em>Edit</em>
-        </h1>
-        <Button asChild className="tw-h-12 tw-gap-6 tw-rounded-sm tw-bg-background tw-px-6 tw-text-foreground tw-shadow-none hover:tw-bg-secondary">
-          <Link to="/shop">
-            Khám phá ngay <ArrowRight aria-hidden="true" />
-          </Link>
-        </Button>
+    <section className="store-container store-hero" aria-labelledby="collection">
+      <img className="store-portrait" src={leftPortrait} alt="" />
+      <div className="store-campaign">
+        <img src={topStrip} alt="" />
+        <div className="store-campaign-copy">
+          <h1 id="collection">Autumn <span>Edit</span></h1>
+          <p>Bộ sưu tập mới</p>
+          <Button asChild variant="store" size="lg" className="tw-uppercase">
+            <Link to="/shop">Khám phá ngay</Link>
+          </Button>
+        </div>
+        <img src={bottomStrip} alt="" />
       </div>
+      <img className="store-portrait" src={rightPortrait} alt="" />
     </section>
   );
 }
