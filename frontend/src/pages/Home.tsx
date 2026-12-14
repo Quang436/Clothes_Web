@@ -1,27 +1,35 @@
 import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import autumnEdit from "@/assets/autumn-edit.webp";
+import { Link, useSearchParams } from "react-router-dom";
+import CollectionBanner from "@/components/features/home/CollectionBanner";
+import CategoryFilter from "@/components/features/product/CategoryFilter";
+import ProductGrid from "@/components/features/product/ProductGrid";
+import { catalogCategories, getProducts } from "@/data/catalog";
 
 export default function Home() {
+  const [params, setParams] = useSearchParams();
+  const category = params.get("category") ?? "";
+  const arrivals = getProducts({ category }).slice(0, 4);
+
   return (
-    <section className="store-hero" aria-labelledby="collection">
-      <img className="store-hero-image" src={autumnEdit} width={1921} height={819} alt="" />
-      <div className="store-container tw-relative tw-pb-12 md:tw-pb-0">
-        <p className="store-label tw-mb-4 tw-flex tw-items-center tw-gap-4">
-          <span className="tw-h-px tw-w-10 tw-bg-current" />
-          Bộ sưu tập mới
-        </p>
-        <h1 id="collection" className="store-display tw-mb-8">
-          Autumn <em>Edit</em>
-        </h1>
-        <Button asChild className="tw-h-12 tw-gap-6 tw-rounded-sm tw-bg-background tw-px-6 tw-text-foreground tw-shadow-none hover:tw-bg-secondary">
-          <Link to="/shop">
-            Khám phá ngay <ArrowRight aria-hidden="true" />
+    <>
+      <CollectionBanner />
+      <section className="store-container tw-py-10 md:tw-py-16" aria-labelledby="arrivals">
+        <div className="tw-mb-6 tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-x-6 tw-gap-y-3">
+          <h2 id="arrivals" className="store-heading">Sản phẩm mới</h2>
+          <div className="tw-order-last tw-w-full lg:tw-order-none lg:tw-w-auto">
+            <CategoryFilter
+              categories={catalogCategories}
+              value={category}
+              onChange={(slug) => setParams(slug ? { category: slug } : {}, { replace: true })}
+            />
+          </div>
+          <Link className="store-link tw-inline-flex tw-items-center tw-gap-2 tw-py-2 tw-text-sm" to="/shop">
+            Xem tất cả <ArrowRight size={16} aria-hidden="true" />
           </Link>
-        </Button>
-      </div>
-    </section>
+        </div>
+        <ProductGrid products={arrivals} />
+      </section>
+    </>
   );
 }
 

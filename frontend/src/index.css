@@ -73,6 +73,11 @@ body {
     @apply tw-text-[0.6875rem] tw-font-semibold tw-uppercase tw-leading-5 tw-tracking-[0.18em];
   }
 
+  .store-heading {
+    @apply tw-m-0 tw-font-medium tw-leading-tight tw-tracking-tight;
+    font-size: clamp(1.375rem, 2.5vw, 2.25rem);
+  }
+
   .store-link {
     @apply tw-text-foreground tw-no-underline tw-underline-offset-[6px];
   }
