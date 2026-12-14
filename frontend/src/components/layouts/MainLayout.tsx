@@ -5,7 +5,7 @@ import Footer from "../features/Footer";
 
 const MainLayout: React.FC = () => {
   return (
-    <div className="min-vh-100 d-flex flex-column">
+    <div className="min-vh-100 d-flex flex-column tw-font-sans">
       <Header />
       <main className="flex-grow-1 py-4">
         <div className="container">
