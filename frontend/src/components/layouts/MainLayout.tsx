@@ -1,21 +1,31 @@
-import React from "react";
-import { Outlet } from "react-router-dom";
+import { useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import { cn } from "@/lib/utils";
 import Header from "../features/Header";
 import Footer from "../features/Footer";
 
-const MainLayout: React.FC = () => {
+export default function MainLayout() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
-    <div className="min-vh-100 d-flex flex-column tw-font-sans">
+    <div id="store-top" className="tw-flex tw-min-h-dvh tw-flex-col tw-bg-background tw-font-sans tw-text-foreground">
+      <a href="#content" className="tw-sr-only focus:tw-not-sr-only focus:tw-p-3 focus:tw-text-foreground">
+        Đến nội dung chính
+      </a>
       <Header />
-      <main className="flex-grow-1 py-4">
-        <div className="container">
-          <Outlet />
-        </div>
+      <main
+        id="content"
+        tabIndex={-1}
+        className={cn("tw-flex-1 tw-scroll-mt-20", pathname === "/" ? "tw-grid" : "store-container tw-py-10")}
+      >
+        <Outlet />
       </main>
       <Footer />
     </div>
   );
-};
-
-export default MainLayout;
+}
 
