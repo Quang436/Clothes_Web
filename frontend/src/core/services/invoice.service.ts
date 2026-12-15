@@ -35,8 +35,8 @@ export const invoiceService = {
   create: (payload: CreateInvoicePayload) =>
     api.post<CreateInvoiceResponse>(API_ENDPOINTS.INVOICES, payload),
 
-  getMyInvoices: () =>
-    api.get<{ invoices: Invoice[] }>(`${API_ENDPOINTS.INVOICES}/my`),
+  getMyInvoices: (signal?: AbortSignal) =>
+    api.get<{ invoices: Invoice[] }>(`${API_ENDPOINTS.INVOICES}/my`, { signal }),
 
   syncPayment: (id: string, signal?: AbortSignal) =>
     api.put<{ invoice: Invoice; clientSecret?: string }>(
