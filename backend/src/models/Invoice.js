@@ -76,6 +76,8 @@ const invoiceSchema = new mongoose.Schema(
       enum: ["cod", "stripe"],
       required: true,
     },
+    recipientName: { type: String, trim: true },
+    stripePaymentIntentId: { type: String, unique: true, sparse: true },
     address: {
       type: String,
       required: true,

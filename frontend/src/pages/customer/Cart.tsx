@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCartValidation } from "@/core/hooks/useCartValidation";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import { Link } from "react-router-dom";
 import CartRow from "@/components/features/cart/CartRow";
@@ -6,29 +6,10 @@ import PriceDisplay from "@/components/shared/PriceDisplay";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useCart } from "@/context/CartContext";
-import type { CartItem } from "@/types";
-
-function stockIssue({ product, size, quantity }: CartItem, max: number) {
-  if (product.isDeleted) return "Sản phẩm đã ngừng bán. Hãy xóa sản phẩm khỏi giỏ hàng.";
-  if (product.quantity <= 0) return "Sản phẩm đã hết hàng.";
-  if (!product.sizes.includes(size)) return `Cỡ ${size} không còn được bán. Hãy chọn lại kích thước.`;
-  if (quantity > max) return `Chỉ còn ${product.quantity} sản phẩm cho tất cả kích thước. Hãy giảm số lượng.`;
-}
 
 export default function Cart() {
-  const { items, totalQuantity, totalAmount, quantityFor, refreshCart } = useCart();
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    setStatus("loading");
-    refreshCart(controller.signal).then(
-      () => { if (!controller.signal.aborted) setStatus("ready"); },
-      () => { if (!controller.signal.aborted) setStatus("error"); }
-    );
-    return () => controller.abort();
-  }, [refreshCart, attempt]);
+  const { items, totalQuantity, totalAmount } = useCart();
+  const { rows, status, canCheckout, retry } = useCartValidation();
 
   if (!items.length) {
     return (
@@ -42,13 +23,6 @@ export default function Cart() {
       </section>
     );
   }
-
-  const rows = items.map((item) => {
-    const max = item.product.quantity - quantityFor(item.product._id) + item.quantity;
-    return { item, max, issue: stockIssue(item, max) };
-  });
-  const hasIssue = rows.some((row) => row.issue);
-  const canCheckout = status === "ready" && !hasIssue;
 
   return (
     <>
@@ -83,7 +57,7 @@ export default function Cart() {
             {status === "error" && (
               <div role="alert" className="tw-mb-4 tw-text-sm tw-text-destructive">
                 Không thể kiểm tra giá và tồn kho.{" "}
-                <Button variant="link" className="tw-px-0 tw-underline" onClick={() => setAttempt(attempt + 1)}>Thử lại</Button>
+                <Button variant="link" className="tw-px-0 tw-underline" onClick={retry}>Thử lại</Button>
               </div>
             )}
             {canCheckout ? (

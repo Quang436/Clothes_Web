@@ -22,11 +22,20 @@ HƯỚNG DẪN CÀI ĐẶT VÀ CHẠY DỰ ÁN CLOTHES WEB (MERN STACK)
   MONGO_URI=mongodb://127.0.0.1:27017/clothes_web
   JWT_SECRET=<chuỗi bí mật JWT>
   STRIPE_SECRET_KEY=<khóa bí mật Stripe chế độ test>
+  STRIPE_WEBHOOK_SECRET=<khóa ký webhook từ Stripe>
   CLIENT_URL=http://localhost:5173
 
 - Frontend: sao chép frontend/.env.example thành frontend/.env và điền:
   VITE_API_URL=http://localhost:8000/api
   VITE_STRIPE_PUBLISHABLE_KEY=<khóa công khai Stripe chế độ test>
+
+COD hoạt động khi chưa cấu hình Stripe. Để thử thanh toán thẻ, dùng cặp khóa
+test của cùng tài khoản và khởi động lại cả backend lẫn frontend.
+Để cập nhật đơn ngay cả khi khách đã đóng trang, chuyển sự kiện
+payment_intent.succeeded đến POST /api/invoices/stripe-webhook.
+Khi chạy cục bộ, dùng Stripe CLI với lệnh
+  stripe listen --events payment_intent.succeeded --forward-to localhost:8000/api/invoices/stripe-webhook
+Điền khóa ký whsec_ do lệnh trên cung cấp vào STRIPE_WEBHOOK_SECRET ở backend.
 
 4. Chạy Backend
   cd backend
