@@ -122,12 +122,20 @@ export interface FilterOptions {
 
 export interface AdminStats {
   totalRevenue: number;
+  totalOrders?: number;
+  totalProducts?: number;
+  totalUsers?: number;
   ordersByStatus: Record<InvoiceStatus, number>;
   topProducts: Array<{
     productId: string;
     name: string;
     totalSold: number;
     revenue: number;
+  }>;
+  revenueByDate?: Array<{
+    date: string;
+    revenue: number;
+    orders: number;
   }>;
 }
 

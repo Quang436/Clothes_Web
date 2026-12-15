@@ -1,12 +1,18 @@
 import api from "../config/api";
 import { API_ENDPOINTS } from "../config/constant";
+import type { Product } from "../../types";
+
+export interface WishlistResponse {
+  message?: string;
+  wishlist: Product[];
+}
 
 export const wishlistService = {
-  getAll: () => api.get(API_ENDPOINTS.WISHLIST),
+  getAll: () => api.get<WishlistResponse>(API_ENDPOINTS.WISHLIST),
 
-  add: (productId: string) => api.post(`${API_ENDPOINTS.WISHLIST}/${productId}`),
+  add: (productId: string) =>
+    api.post<WishlistResponse>(`${API_ENDPOINTS.WISHLIST}/${productId}`),
 
   remove: (productId: string) =>
-    api.delete(`${API_ENDPOINTS.WISHLIST}/${productId}`),
+    api.delete<WishlistResponse>(`${API_ENDPOINTS.WISHLIST}/${productId}`),
 };
-
