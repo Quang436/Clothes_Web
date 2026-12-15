@@ -15,9 +15,8 @@ import { Pencil, Plus, RefreshCw, Star, Trash2 } from "lucide-react";
 import type { Category, Product } from "../../types";
 import { productService } from "../../core/services/product.service";
 import { categoryService } from "../../core/services/category.service";
-import ModalFormProduct, {
-  resolveImageUrl,
-} from "../../components/features/ModalFormProduct";
+import ModalFormProduct from "../../components/features/ModalFormProduct";
+import { resolveImageUrl } from "../../core/config/api";
 
 const formatCurrency = (amount: number) =>
   `${Number(amount || 0).toLocaleString("vi-VN")} ₫`;

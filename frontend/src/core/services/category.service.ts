@@ -3,7 +3,7 @@ import { API_ENDPOINTS } from "../config/constant";
 import type { Category } from "../../types";
 
 export const categoryService = {
-  getAll: () => api.get<Category[]>(API_ENDPOINTS.CATEGORIES),
+  getAll: (signal?: AbortSignal) => api.get<Category[]>(API_ENDPOINTS.CATEGORIES, { signal }),
 
   create: (payload: { name: string; slug?: string }) =>
     api.post<Category>(API_ENDPOINTS.CATEGORIES, payload),

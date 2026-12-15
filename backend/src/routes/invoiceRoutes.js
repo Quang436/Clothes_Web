@@ -7,6 +7,7 @@ const router = express.Router();
 // Đã đăng nhập (khai báo /my trước /:id)
 router.post("/", verifyToken, invoiceController.createInvoice);
 router.get("/my", verifyToken, invoiceController.getMyInvoices);
+router.get("/payment-options", verifyToken, invoiceController.getPaymentOptions);
 router.put("/:id/pay", verifyToken, invoiceController.markInvoicePaid);
 router.put("/:id/cancel", verifyToken, invoiceController.cancelInvoice);
 

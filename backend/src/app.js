@@ -9,6 +9,7 @@ const categoryRoutes = require("./routes/categoryRoutes");
 const productRoutes = require("./routes/productRoutes");
 const optionsRouter = require("./routes/optionsRouter");
 const invoiceRoutes = require("./routes/invoiceRoutes");
+const { stripeWebhook } = require("./controllers/invoiceController");
 const reviewRoutes = require("./routes/reviewRoutes");
 const wishlistRoutes = require("./routes/wishlistRoutes");
 const statsRoutes = require("./routes/statsRoutes");
@@ -32,6 +33,8 @@ app.use(
 
 // Middlewares
 app.use(morgan("dev"));
+// Stripe xác minh chữ ký trên nội dung gốc, trước khi Express phân tích JSON.
+app.post("/api/invoices/stripe-webhook", express.raw({ type: "application/json" }), stripeWebhook);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

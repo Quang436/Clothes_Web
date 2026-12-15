@@ -3,6 +3,8 @@ import { API_ENDPOINTS } from "../config/constant";
 import type { Invoice, InvoiceStatus, PaymentMethod } from "../../types";
 
 export interface CreateInvoicePayload {
+  recipientName: string;
+  expectedTotal: number;
   items: Array<{
     productId: string;
     size: string;
@@ -25,15 +27,20 @@ export interface InvoiceQueryParams {
 }
 
 export const invoiceService = {
+  getPaymentOptions: (signal?: AbortSignal) =>
+    api.get<{ stripeMode: "test" | "live" | null }>(
+      `${API_ENDPOINTS.INVOICES}/payment-options`, { signal }
+    ),
+
   create: (payload: CreateInvoicePayload) =>
     api.post<CreateInvoiceResponse>(API_ENDPOINTS.INVOICES, payload),
 
-  getMyInvoices: () =>
-    api.get<{ invoices: Invoice[] }>(`${API_ENDPOINTS.INVOICES}/my`),
+  getMyInvoices: (signal?: AbortSignal) =>
+    api.get<{ invoices: Invoice[] }>(`${API_ENDPOINTS.INVOICES}/my`, { signal }),
 
-  markPaid: (id: string) =>
-    api.put<{ message: string; invoice: Invoice }>(
-      `${API_ENDPOINTS.INVOICES}/${id}/pay`
+  syncPayment: (id: string, signal?: AbortSignal) =>
+    api.put<{ invoice: Invoice; clientSecret?: string }>(
+      `${API_ENDPOINTS.INVOICES}/${encodeURIComponent(id)}/pay`, {}, { signal }
     ),
 
   cancel: (id: string) =>

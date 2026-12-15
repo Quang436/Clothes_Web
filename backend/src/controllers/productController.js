@@ -3,6 +3,24 @@ const Product = require("../models/Product");
 const Category = require("../models/Category");
 const Review = require("../models/Review");
 
+// Giữ tìm kiếm tiếng Việt không dấu ngay trong truy vấn, trước khi phân trang.
+const vietnameseLetters = {
+  a: "[aàáảãạăằắẳẵặâầấẩẫậ]",
+  d: "[dđ]",
+  e: "[eèéẻẽẹêềếểễệ]",
+  i: "[iìíỉĩị]",
+  o: "[oòóỏõọôồốổỗộơờớởỡợ]",
+  u: "[uùúủũụưừứửữự]",
+  y: "[yỳýỷỹỵ]",
+};
+
+const productNamePattern = (name) =>
+  name.trim().toLowerCase().normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/đ/g, "d")
+    .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    .replace(/[adeiouy]/g, (letter) => vietnameseLetters[letter]);
+
 const parseSizes = (rawSizes) => {
   if (Array.isArray(rawSizes)) {
     return rawSizes.map((s) => String(s).trim()).filter(Boolean);
@@ -44,12 +62,8 @@ const getProducts = async (req, res) => {
 
     const filter = { isDeleted: false };
 
-    // Tìm kiếm theo tên sản phẩm (escape ký tự regex đặc biệt để tránh lỗi 500)
-    if (name && name.trim()) {
-      const escapedName = name
-        .trim()
-        .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      filter.name = { $regex: escapedName, $options: "i" };
+    if (typeof name === "string" && name.trim()) {
+      filter.name = { $regex: productNamePattern(name), $options: "i" };
     }
 
     // Lọc theo danh mục (hỗ trợ cả ObjectId lẫn slug)

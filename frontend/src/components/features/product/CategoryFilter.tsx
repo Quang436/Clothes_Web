@@ -14,14 +14,14 @@ export default function CategoryFilter({ categories, value, onChange, sidebar }:
     <ToggleGroup
       type="single"
       aria-label="Danh mục sản phẩm"
-      value={value || "all"}
-      onValueChange={(slug) => onChange(slug === "all" ? "" : slug)}
+      value={value || "__all__"}
+      onValueChange={(slug) => onChange(slug === "__all__" ? "" : slug)}
       className={cn(
         "tw-flex-wrap tw-gap-1 sm:tw-gap-2",
         sidebar ? "tw-justify-start lg:tw-flex-col lg:tw-items-stretch" : "md:tw-gap-4"
       )}
     >
-      {[{ slug: "all", name: "Tất cả" }, ...categories].map(({ slug, name }) => (
+      {[{ slug: "__all__", name: "Tất cả" }, ...categories].map(({ slug, name }) => (
         <ToggleGroupItem
           key={slug}
           value={slug}

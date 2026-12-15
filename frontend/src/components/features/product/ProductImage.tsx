@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { ImageOff } from "lucide-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import type { Product } from "@/types";
+import { resolveImageUrl } from "@/core/config/api";
 
-export default function ProductImage({ product }: { product: Product }) {
+export default function ProductImage({ product }: { product: { image?: string } }) {
   const [failedImage, setFailedImage] = useState<string>();
   return (
     <AspectRatio ratio={3 / 4} className="tw-overflow-hidden tw-rounded-lg tw-bg-secondary">
       {product.image && product.image !== failedImage ? (
         <img
-          src={product.image}
+          src={resolveImageUrl(product.image)}
           alt=""
           loading="lazy"
           onError={() => setFailedImage(product.image)}

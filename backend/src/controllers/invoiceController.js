@@ -11,13 +11,18 @@ const getStripeClient = () => {
   const key = config.STRIPE_SECRET_KEY;
   if (
     !key ||
-    !key.startsWith("sk_") ||
+    !/^sk_(test|live)_[a-zA-Z0-9]{20,}$/.test(key) ||
     key.includes("replace_me") ||
     key.includes("your_stripe")
   ) {
     return null;
   }
   return new Stripe(key);
+};
+
+const getPaymentOptions = (_req, res) => {
+  const stripeMode = getStripeClient() ? config.STRIPE_SECRET_KEY.split("_")[1] : null;
+  res.json({ stripeMode });
 };
 
 const restoreStock = async (deductedList) => {
@@ -34,7 +39,7 @@ const createInvoice = async (req, res, next) => {
   const deductedStock = [];
 
   try {
-    const { items, address, phoneNumber, paymentMethod = "cod" } = req.body || {};
+    const { items, address, phoneNumber, recipientName, expectedTotal, paymentMethod = "cod" } = req.body || {};
 
     if (!Array.isArray(items) || items.length === 0) {
       return res
@@ -109,12 +114,20 @@ const createInvoice = async (req, res, next) => {
       }
     }
 
+    const totalAmount = normalizedItems.reduce(
+      (sum, item) => sum + productMap.get(item.productId).price * item.quantity, 0
+    );
+    if (expectedTotal !== undefined && totalAmount !== expectedTotal) {
+      return res.status(409).json({ error: "Giá đã thay đổi. Vui lòng kiểm tra lại giỏ hàng." });
+    }
+
     // Trừ tồn kho an toàn (atomic) cho từng sản phẩm
     for (const [productId, neededQty] of neededByProduct.entries()) {
       const product = productMap.get(productId);
       const updatedProduct = await Product.findOneAndUpdate(
         {
           _id: productId,
+          price: productMap.get(productId).price,
           isDeleted: false,
           quantity: { $gte: neededQty },
         },
@@ -133,10 +146,8 @@ const createInvoice = async (req, res, next) => {
     }
 
     // Xây dựng snapshot sản phẩm & tính lại tổng tiền từ giá CSDL
-    let totalAmount = 0;
     const invoiceItems = normalizedItems.map((item) => {
       const product = productMap.get(item.productId);
-      totalAmount += product.price * item.quantity;
       return {
         product: {
           id: product._id,
@@ -150,38 +161,28 @@ const createInvoice = async (req, res, next) => {
     });
 
     // Nếu thanh toán Stripe -> tạo PaymentIntent trước khi lưu hóa đơn
-    let clientSecret = null;
+    let paymentIntent;
     if (paymentMethod === "stripe") {
       const stripe = getStripeClient();
       if (!stripe) {
         await restoreStock(deductedStock);
-        return res.status(500).json({
-          error:
-            "Thanh toán Stripe chưa được cấu hình (vui lòng thiết lập STRIPE_SECRET_KEY)",
-        });
+        return res.status(503).json({ error: "Thanh toán thẻ tạm thời không khả dụng." });
       }
 
-      const currency = (process.env.STRIPE_CURRENCY || "vnd").toLowerCase();
-      const amount =
-        currency === "vnd"
-          ? Math.round(totalAmount)
-          : Math.round(totalAmount * 100);
-
       try {
-        const paymentIntent = await stripe.paymentIntents.create({
-          amount,
-          currency,
-          automatic_payment_methods: { enabled: true },
+        paymentIntent = await stripe.paymentIntents.create({
+          amount: Math.round(totalAmount),
+          currency: "vnd",
+          payment_method_types: ["card"],
           metadata: {
             userId: String(req.user._id),
             userEmail: req.user.email,
           },
         });
-        clientSecret = paymentIntent.client_secret;
-      } catch (stripeError) {
+      } catch {
         await restoreStock(deductedStock);
         return res.status(400).json({
-          error: `Không thể khởi tạo thanh toán Stripe: ${stripeError.message}`,
+          error: "Không thể khởi tạo thanh toán thẻ. Vui lòng thử lại.",
         });
       }
     }
@@ -197,6 +198,8 @@ const createInvoice = async (req, res, next) => {
       totalAmount,
       status: "pending",
       paymentMethod,
+      recipientName: String(recipientName || "").trim() || req.user.name,
+      stripePaymentIntentId: paymentIntent?.id,
       address: String(address).trim(),
       phoneNumber: String(phoneNumber).trim(),
     });
@@ -205,8 +208,8 @@ const createInvoice = async (req, res, next) => {
       message: "Đặt hàng thành công",
       invoice,
     };
-    if (clientSecret) {
-      responsePayload.clientSecret = clientSecret;
+    if (paymentIntent) {
+      responsePayload.clientSecret = paymentIntent.client_secret;
     }
 
     return res.status(201).json(responsePayload);
@@ -232,48 +235,89 @@ const getMyInvoices = async (req, res, next) => {
   }
 };
 
-// PUT /api/invoices/:id/pay (Đã đăng nhập - xác nhận Stripe thành công, chuyển sang paid)
-const markInvoicePaid = async (req, res, next) => {
+// Chỉ ghi nhận tiền khi Stripe xác nhận đúng giao dịch, chủ đơn và số tiền.
+async function recordPayment(intent) {
+  if (intent.status !== "succeeded" || intent.currency !== "vnd" || !intent.metadata?.userId) return null;
+  const filter = {
+    stripePaymentIntentId: intent.id,
+    paymentMethod: "stripe",
+    totalAmount: intent.amount_received,
+    "user.id": intent.metadata.userId,
+    isDeleted: false,
+  };
+  const paid = await Invoice.findOneAndUpdate(
+    { ...filter, status: "pending" }, { $set: { status: "paid" } }, { new: true }
+  );
+  // Webhook và trình duyệt có thể xác nhận cùng lúc.
+  return paid || Invoice.findOne({ ...filter, status: { $in: ["paid", "shipped", "completed"] } });
+}
+
+const stripeWebhook = async (req, res, next) => {
+  const stripe = getStripeClient();
+  if (!stripe || !config.STRIPE_WEBHOOK_SECRET) return res.sendStatus(503);
+  let event;
   try {
-    const { id } = req.params;
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({ error: "ID hóa đơn không hợp lệ" });
-    }
-
-    const invoice = await Invoice.findOne({ _id: id, isDeleted: false });
-    if (!invoice) {
-      return res.status(404).json({ error: "Không tìm thấy hóa đơn" });
-    }
-
-    const isOwner = String(invoice.user.id) === String(req.user._id);
-    if (!isOwner && req.user.role !== "admin") {
-      return res
-        .status(403)
-        .json({ error: "Bạn không có quyền thao tác với hóa đơn này" });
-    }
-
-    if (invoice.status === "paid") {
-      return res
-        .status(200)
-        .json({ message: "Hóa đơn đã được thanh toán", invoice });
-    }
-    if (invoice.status !== "pending") {
-      return res.status(400).json({
-        error: "Chỉ có thể xác nhận thanh toán cho hóa đơn đang ở trạng thái pending",
-      });
-    }
-
-    invoice.status = "paid";
-    await invoice.save();
-
-    return res.status(200).json({
-      message: "Xác nhận thanh toán thành công",
-      invoice,
-    });
+    event = stripe.webhooks.constructEvent(
+      req.body, req.headers["stripe-signature"], config.STRIPE_WEBHOOK_SECRET
+    );
+  } catch {
+    return res.sendStatus(400);
+  }
+  try {
+    if (event.type === "payment_intent.succeeded") await recordPayment(event.data.object);
+    return res.sendStatus(200);
   } catch (error) {
     return next(error);
   }
 };
+
+// PUT /api/invoices/:id/pay — đồng bộ trạng thái hoặc tiếp tục thanh toán cùng một đơn.
+const markInvoicePaid = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ error: "Mã đơn hàng không hợp lệ." });
+    }
+    const invoice = await Invoice.findOne({ _id: id, "user.id": req.user._id, isDeleted: false });
+    if (!invoice) return res.status(404).json({ error: "Không tìm thấy đơn hàng." });
+    if (invoice.paymentMethod !== "stripe" || invoice.status === "cancelled") {
+      return res.status(409).json({ error: "Đơn hàng này không thể thanh toán bằng thẻ." });
+    }
+    if (invoice.status !== "pending") return res.json({ invoice });
+
+    const stripe = getStripeClient();
+    if (!stripe || !invoice.stripePaymentIntentId) {
+      return res.status(503).json({ error: "Chưa thể xác minh giao dịch này." });
+    }
+    const intent = await stripe.paymentIntents.retrieve(invoice.stripePaymentIntentId);
+    if (intent.status === "succeeded") {
+      const paid = await recordPayment(intent);
+      if (!paid) return res.status(409).json({ error: "Thông tin thanh toán không khớp." });
+      return res.json({ invoice: paid });
+    }
+    if (["requires_payment_method", "requires_action", "requires_confirmation"].includes(intent.status)) {
+      return res.json({ invoice, clientSecret: intent.client_secret });
+    }
+    return res.json({ invoice });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+async function cancelPendingPayment(invoice) {
+  if (invoice.paymentMethod !== "stripe" || !invoice.stripePaymentIntentId) return true;
+  const stripe = getStripeClient();
+  if (!stripe) return false;
+  const intent = await stripe.paymentIntents.retrieve(invoice.stripePaymentIntentId);
+  if (intent.status === "canceled") return true;
+  if (intent.status === "succeeded") {
+    await recordPayment(intent);
+    return false;
+  }
+  if (intent.status === "processing") return false;
+  const cancelled = await stripe.paymentIntents.cancel(intent.id);
+  return cancelled.status === "canceled";
+}
 
 // PUT /api/invoices/:id/cancel (Đã đăng nhập - hủy đơn pending, hoàn lại tồn kho)
 const cancelInvoice = async (req, res, next) => {
@@ -299,6 +343,9 @@ const cancelInvoice = async (req, res, next) => {
       });
     }
 
+    if (!(await cancelPendingPayment(existing))) {
+      return res.status(409).json({ error: "Giao dịch chưa thể hủy. Vui lòng kiểm tra lại trạng thái đơn hàng." });
+    }
     // Chuyển trạng thái atomic để tránh trường hợp bấm hủy 2 lần làm hoàn tồn kho 2 lần
     const updatedInvoice = await Invoice.findOneAndUpdate(
       { _id: id, status: "pending", isDeleted: false },
@@ -413,6 +460,15 @@ const updateInvoiceStatus = async (req, res, next) => {
       });
     }
 
+    if (invoice.paymentMethod === "stripe" && invoice.stripePaymentIntentId) {
+      if (status === "pending" || (invoice.status === "pending" && status !== "cancelled")) {
+        return res.status(409).json({ error: "Trạng thái thanh toán phải được xác minh qua Stripe." });
+      }
+      if (status === "cancelled" && !(await cancelPendingPayment(invoice))) {
+        return res.status(409).json({ error: "Không thể hủy giao dịch thẻ đang xử lý hoặc đã thanh toán." });
+      }
+    }
+
     // Nếu admin chuyển đơn sang cancelled -> hoàn lại tồn kho (atomic)
     if (status === "cancelled") {
       const cancelledInvoice = await Invoice.findOneAndUpdate(
@@ -448,6 +504,8 @@ const updateInvoiceStatus = async (req, res, next) => {
 };
 
 module.exports = {
+  getPaymentOptions,
+  stripeWebhook,
   createInvoice,
   getMyInvoices,
   markInvoicePaid,

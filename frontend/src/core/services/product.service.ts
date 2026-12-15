@@ -19,12 +19,13 @@ export interface ProductQueryParams {
 }
 
 export const productService = {
-  getAll: (params?: ProductQueryParams) =>
-    api.get<ProductListResponse>(API_ENDPOINTS.PRODUCTS, { params }),
+  getAll: (params?: ProductQueryParams, signal?: AbortSignal) =>
+    api.get<ProductListResponse>(API_ENDPOINTS.PRODUCTS, { params, signal }),
 
-  getById: (id: string) => api.get<Product>(`${API_ENDPOINTS.PRODUCTS}/${id}`),
+  getById: (id: string, signal?: AbortSignal) =>
+    api.get<Product>(`${API_ENDPOINTS.PRODUCTS}/${encodeURIComponent(id)}`, { signal }),
 
-  getOptions: () => api.get<FilterOptions>(API_ENDPOINTS.OPTIONS),
+  getOptions: (signal?: AbortSignal) => api.get<FilterOptions>(API_ENDPOINTS.OPTIONS, { signal }),
 
   create: (formData: FormData) =>
     api.post<Product>(API_ENDPOINTS.PRODUCTS, formData, {

@@ -75,6 +75,7 @@ export interface Invoice {
   totalAmount: number;
   status: InvoiceStatus;
   paymentMethod: PaymentMethod;
+  recipientName?: string;
   address: string;
   phoneNumber: string;
   isDeleted: boolean;

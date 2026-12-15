@@ -20,7 +20,7 @@ import {
   PAYMENT_METHOD_LABELS,
 } from "../../core/config/constant";
 import { invoiceService } from "../../core/services/invoice.service";
-import { resolveImageUrl } from "../../components/features/ModalFormProduct";
+import { resolveImageUrl } from "../../core/config/api";
 
 const { Text } = Typography;
 

@@ -14,6 +14,7 @@ import type { AxiosError } from "axios";
 import { Upload as UploadIcon } from "lucide-react";
 import type { Category, Product } from "../../types";
 import { productService } from "../../core/services/product.service";
+import { resolveImageUrl } from "../../core/config/api";
 
 interface ModalFormProductProps {
   open: boolean;
@@ -47,16 +48,6 @@ const DEFAULT_SIZE_OPTIONS = [
   "32",
   "34",
 ];
-
-const API_ORIGIN = (
-  import.meta.env.VITE_API_URL || "http://localhost:8000/api"
-).replace(/\/api\/?$/, "");
-
-export const resolveImageUrl = (img?: string) => {
-  if (!img) return "";
-  if (/^https?:\/\//i.test(img)) return img;
-  return `${API_ORIGIN}${img.startsWith("/") ? "" : "/"}${img}`;
-};
 
 // Phụ trách: Dương (đồng bộ phong cách tối giản FASCO)
 const ModalFormProduct: React.FC<ModalFormProductProps> = ({
