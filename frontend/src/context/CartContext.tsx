@@ -1,110 +1,125 @@
-import React, { createContext, useContext, useState } from "react";
-import type { CartItem, Product } from "../types";
-import { CART_STORAGE_KEY } from "../core/config/constant";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { isAxiosError } from "axios";
+import { CART_STORAGE_KEY } from "@/core/config/constant";
+import { productService } from "@/core/services/product.service";
+import type { CartItem, Product } from "@/types";
 
 export interface CartContextValue {
   items: CartItem[];
   totalQuantity: number;
   totalAmount: number;
+  quantityFor: (productId: string) => number;
   addToCart: (product: Product, size: string, quantity?: number) => void;
   updateQuantity: (productId: string, size: string, quantity: number) => void;
   removeFromCart: (productId: string, size: string) => void;
   clearCart: () => void;
+  refreshCart: (signal: AbortSignal) => Promise<void>;
 }
 
-const CartContext = createContext<CartContextValue>({
-  items: [],
-  totalQuantity: 0,
-  totalAmount: 0,
-  addToCart: () => {},
-  updateQuantity: () => {},
-  removeFromCart: () => {},
-  clearCart: () => {},
-});
+const CartContext = createContext<CartContextValue | null>(null);
 
-const loadInitialCart = (): CartItem[] => {
+function loadInitialCart(): CartItem[] {
   try {
-    const raw = localStorage.getItem(CART_STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as CartItem[]) : [];
+    const stored = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) ?? "[]");
+    if (!Array.isArray(stored)) return [];
+    return stored.filter((item) =>
+      typeof item?.product?._id === "string" && item.product._id && typeof item.product.name === "string" &&
+      typeof item.product.image === "string" && Number.isFinite(item.product.quantity) &&
+      Number.isFinite(item.product.price) && Array.isArray(item.product.sizes) &&
+      typeof item.size === "string" && Number.isSafeInteger(item.quantity) && item.quantity > 0
+    );
   } catch {
     return [];
   }
-};
+}
 
-export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [items, setItems] = useState<CartItem[]>(loadInitialCart);
+// Tồn kho được tính chung cho tất cả kích thước của cùng một sản phẩm.
+function countProduct(items: CartItem[], id: string) {
+  return items.reduce((sum, item) => sum + (item.product._id === id ? item.quantity : 0), 0);
+}
 
-  const persist = (nextItems: CartItem[]) => {
-    setItems(nextItems);
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(nextItems));
-  };
+export function CartProvider({ children }: { children: ReactNode }) {
+  const [items, setItems] = useState(loadInitialCart);
 
-  const addToCart = (product: Product, size: string, quantity = 1) => {
-    const existing = items.find(
-      (item) => item.product._id === product._id && item.size === size
-    );
-    if (existing) {
-      persist(
-        items.map((item) =>
-          item.product._id === product._id && item.size === size
-            ? { ...item, quantity: item.quantity + quantity }
-            : item
-        )
+  useEffect(() => {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // Giữ giỏ hàng trong bộ nhớ nếu trình duyệt không cho phép lưu.
+    }
+  }, [items]);
+
+  const productIds = [...new Set(items.map((item) => item.product._id))].join(",");
+  const refreshCart = useCallback(async (signal: AbortSignal) => {
+    if (!productIds) return;
+    const products = new Map<string, Product>();
+    await Promise.all(productIds.split(",").map(async (id) => {
+      try {
+        const { data } = await productService.getById(id, signal);
+        products.set(id, data);
+      } catch (error) {
+        const status = isAxiosError(error) ? error.response?.status : undefined;
+        if (status !== 400 && status !== 404) throw error;
+      }
+    }));
+    if (signal.aborted) return;
+    setItems((current) => current.map((item) => ({
+      ...item,
+      product: products.get(item.product._id) ?? { ...item.product, isDeleted: true, quantity: 0 },
+    })));
+  }, [productIds]);
+
+  function addToCart(product: Product, size: string, quantity = 1) {
+    if (product.isDeleted || !product.sizes.includes(size) || !Number.isSafeInteger(quantity) || quantity < 1) return;
+    setItems((current) => {
+      if (countProduct(current, product._id) + quantity > product.quantity) return current;
+      const existing = current.find((item) => item.product._id === product._id && item.size === size);
+      const next = current.map((item) => item.product._id === product._id
+        ? { ...item, product, quantity: item.quantity + (item === existing ? quantity : 0) }
+        : item
       );
-    } else {
-      persist([...items, { product, size, quantity }]);
-    }
-  };
+      return existing ? next : [...next, { product, size, quantity }];
+    });
+  }
 
-  const updateQuantity = (productId: string, size: string, quantity: number) => {
-    if (quantity <= 0) {
-      removeFromCart(productId, size);
-      return;
-    }
-    persist(
-      items.map((item) =>
-        item.product._id === productId && item.size === size
-          ? { ...item, quantity }
-          : item
-      )
-    );
-  };
+  function removeFromCart(productId: string, size: string) {
+    setItems((current) => current.filter((item) => item.product._id !== productId || item.size !== size));
+  }
 
-  const removeFromCart = (productId: string, size: string) => {
-    persist(
-      items.filter(
-        (item) => !(item.product._id === productId && item.size === size)
-      )
-    );
-  };
-
-  const clearCart = () => {
-    persist([]);
-  };
-
-  const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
-  const totalAmount = items.reduce(
-    (sum, item) => sum + item.product.price * item.quantity,
-    0
-  );
+  function updateQuantity(productId: string, size: string, quantity: number) {
+    if (!Number.isSafeInteger(quantity)) return;
+    if (quantity <= 0) return removeFromCart(productId, size);
+    setItems((current) => {
+      const total = countProduct(current, productId);
+      return current.map((item) => {
+        if (item.product._id !== productId || item.size !== size) return item;
+        if (quantity > item.quantity && total - item.quantity + quantity > item.product.quantity) return item;
+        return { ...item, quantity };
+      });
+    });
+  }
 
   return (
-    <CartContext.Provider
-      value={{
-        items,
-        totalQuantity,
-        totalAmount,
-        addToCart,
-        updateQuantity,
-        removeFromCart,
-        clearCart,
-      }}
-    >
+    <CartContext.Provider value={{
+      items,
+      totalQuantity: items.reduce((sum, item) => sum + item.quantity, 0),
+      totalAmount: items.reduce((sum, item) => sum + item.product.price * item.quantity, 0),
+      quantityFor: (id) => countProduct(items, id),
+      addToCart,
+      updateQuantity,
+      removeFromCart,
+      clearCart: () => setItems([]),
+      refreshCart,
+    }}>
       {children}
     </CartContext.Provider>
   );
-};
+}
 
-export const useCart = () => useContext(CartContext);
+export function useCart() {
+  const cart = useContext(CartContext);
+  if (!cart) throw new Error("useCart cần được sử dụng trong CartProvider");
+  return cart;
+}
 export default CartContext;
 

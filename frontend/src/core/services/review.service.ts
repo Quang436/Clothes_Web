@@ -10,9 +10,10 @@ export interface ReviewMutationResponse {
 }
 
 export const reviewService = {
-  getByProduct: (productId: string) =>
+  getByProduct: (productId: string, signal?: AbortSignal) =>
     api.get<{ reviews: Review[] }>(
-      `${API_ENDPOINTS.PRODUCTS}/${productId}/reviews`
+      `${API_ENDPOINTS.PRODUCTS}/${productId}/reviews`,
+      { signal }
     ),
 
   create: (productId: string, payload: { rating: number; comment: string }) =>
