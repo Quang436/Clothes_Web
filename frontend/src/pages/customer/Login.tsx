@@ -1,13 +1,6 @@
-import React from "react";
+import CustomerAuth from "@/components/features/auth/CustomerAuth";
 
-// Phụ trách: Trường
-const Login: React.FC = () => {
-  return (
-    <div>
-      <h2>Đăng nhập</h2>
-    </div>
-  );
-};
-
-export default Login;
+export default function Login() {
+  return <CustomerAuth mode="login" />;
+}
 
