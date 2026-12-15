@@ -11,6 +11,7 @@ import {
 } from "antd";
 import type { UploadFile } from "antd/es/upload/interface";
 import type { AxiosError } from "axios";
+import { Upload as UploadIcon } from "lucide-react";
 import type { Category, Product } from "../../types";
 import { productService } from "../../core/services/product.service";
 
@@ -57,7 +58,7 @@ export const resolveImageUrl = (img?: string) => {
   return `${API_ORIGIN}${img.startsWith("/") ? "" : "/"}${img}`;
 };
 
-// Phụ trách: Dương
+// Phụ trách: Dương (đồng bộ phong cách tối giản FASCO)
 const ModalFormProduct: React.FC<ModalFormProductProps> = ({
   open,
   editingProduct,
@@ -154,18 +155,27 @@ const ModalFormProduct: React.FC<ModalFormProductProps> = ({
   return (
     <Modal
       open={open}
-      title={editingProduct ? "Cập nhật sản phẩm" : "Thêm sản phẩm mới"}
+      title={
+        <div>
+          <span className="store-label tw-block tw-text-muted-foreground">
+            Kho sản phẩm
+          </span>
+          <span className="store-subheading tw-text-xl">
+            {editingProduct ? "Cập nhật sản phẩm" : "Thêm sản phẩm mới"}
+          </span>
+        </div>
+      }
       onCancel={onClose}
       onOk={handleSubmit}
       okText={editingProduct ? "Lưu thay đổi" : "Tạo sản phẩm"}
       cancelText="Hủy"
       confirmLoading={submitting}
       destroyOnClose
-      width={660}
+      width={680}
     >
-      <Form<ProductFormValues> form={form} layout="vertical">
-        <div className="row g-3">
-          <div className="col-md-7">
+      <Form<ProductFormValues> form={form} layout="vertical" className="tw-mt-4">
+        <div className="tw-grid tw-gap-x-4 md:tw-grid-cols-12">
+          <div className="md:tw-col-span-7">
             <Form.Item
               label="Tên sản phẩm"
               name="name"
@@ -175,7 +185,7 @@ const ModalFormProduct: React.FC<ModalFormProductProps> = ({
             </Form.Item>
           </div>
 
-          <div className="col-md-5">
+          <div className="md:tw-col-span-5">
             <Form.Item
               label="Thương hiệu"
               name="brand"
@@ -185,7 +195,7 @@ const ModalFormProduct: React.FC<ModalFormProductProps> = ({
             </Form.Item>
           </div>
 
-          <div className="col-md-4">
+          <div className="md:tw-col-span-4">
             <Form.Item
               label="Danh mục"
               name="category"
@@ -201,7 +211,7 @@ const ModalFormProduct: React.FC<ModalFormProductProps> = ({
             </Form.Item>
           </div>
 
-          <div className="col-md-4">
+          <div className="md:tw-col-span-4">
             <Form.Item
               label="Giá bán (VNĐ)"
               name="price"
@@ -223,7 +233,7 @@ const ModalFormProduct: React.FC<ModalFormProductProps> = ({
             </Form.Item>
           </div>
 
-          <div className="col-md-4">
+          <div className="md:tw-col-span-4">
             <Form.Item
               label="Tồn kho"
               name="quantity"
@@ -260,63 +270,60 @@ const ModalFormProduct: React.FC<ModalFormProductProps> = ({
           />
         </Form.Item>
 
-        <div className="row g-3 align-items-start">
-          <div className="col-md-6">
-            <Form.Item label="Tải ảnh lên (Multipart)">
-              <Upload
-                accept="image/*"
-                maxCount={1}
-                fileList={fileList}
-                beforeUpload={(file) => {
-                  const objectUrl = URL.createObjectURL(file);
-                  setPreviewUrl(objectUrl);
-                  return false;
-                }}
-                onChange={({ fileList: nextList }) => {
-                  setFileList(nextList);
-                  if (nextList.length === 0) {
-                    const url = form.getFieldValue("imageUrl");
-                    setPreviewUrl(resolveImageUrl(url));
-                  }
-                }}
-              >
-                <Button>Chọn file ảnh từ máy</Button>
-              </Upload>
-            </Form.Item>
-          </div>
-
-          <div className="col-md-6">
-            <Form.Item
-              label="Hoặc dán URL ảnh"
-              name="imageUrl"
-              extra="Nếu chọn file từ máy sẽ ưu tiên ảnh tải lên"
+        <div className="tw-grid tw-items-start tw-gap-x-4 md:tw-grid-cols-2">
+          <Form.Item label="Tải ảnh lên (Multipart)">
+            <Upload
+              accept="image/*"
+              maxCount={1}
+              fileList={fileList}
+              beforeUpload={(file) => {
+                const objectUrl = URL.createObjectURL(file);
+                setPreviewUrl(objectUrl);
+                return false;
+              }}
+              onChange={({ fileList: nextList }) => {
+                setFileList(nextList);
+                if (nextList.length === 0) {
+                  const url = form.getFieldValue("imageUrl");
+                  setPreviewUrl(resolveImageUrl(url));
+                }
+              }}
             >
-              <Input
-                placeholder="https://images.unsplash.com/..."
-                onChange={(e) => {
-                  if (fileList.length === 0) {
-                    setPreviewUrl(resolveImageUrl(e.target.value));
-                  }
-                }}
-              />
-            </Form.Item>
-          </div>
+              <Button icon={<UploadIcon size={14} strokeWidth={1.6} />}>
+                Chọn file ảnh từ máy
+              </Button>
+            </Upload>
+          </Form.Item>
+
+          <Form.Item
+            label="Hoặc dán URL ảnh"
+            name="imageUrl"
+            extra="Ưu tiên ảnh tải từ máy nếu chọn cả hai"
+          >
+            <Input
+              placeholder="https://images.unsplash.com/..."
+              onChange={(e) => {
+                if (fileList.length === 0) {
+                  setPreviewUrl(resolveImageUrl(e.target.value));
+                }
+              }}
+            />
+          </Form.Item>
         </div>
 
         {previewUrl && (
-          <div className="mb-2">
-            <div className="small text-muted mb-1">Xem trước ảnh:</div>
+          <div className="tw-mt-1 tw-flex tw-items-center tw-gap-3 tw-rounded-md tw-border tw-border-border tw-bg-secondary tw-p-3">
             <img
               src={previewUrl}
               alt="Xem trước sản phẩm"
-              style={{
-                width: 110,
-                height: 110,
-                objectFit: "cover",
-                borderRadius: 6,
-                border: "1px solid #f0f0f0",
-              }}
+              className="tw-size-20 tw-rounded tw-border tw-border-border tw-bg-white tw-object-cover"
             />
+            <div className="tw-text-xs tw-text-muted-foreground">
+              <p className="tw-mb-0.5 tw-font-medium tw-text-foreground">
+                Ảnh xem trước
+              </p>
+              <p className="tw-mb-0">Tỷ lệ đề xuất 4:5 hoặc 1:1 cho thẻ sản phẩm.</p>
+            </div>
           </div>
         )}
       </Form>

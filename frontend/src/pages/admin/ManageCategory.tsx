@@ -8,15 +8,13 @@ import {
   Space,
   Table,
   Tag,
-  Typography,
   message,
 } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import type { AxiosError } from "axios";
+import { Pencil, Plus, RefreshCw, Trash2 } from "lucide-react";
 import type { Category } from "../../types";
 import { categoryService } from "../../core/services/category.service";
-
-const { Title } = Typography;
 
 interface CategoryFormValues {
   name: string;
@@ -39,7 +37,7 @@ const formatDateTime = (iso?: string) => {
   return new Date(iso).toLocaleString("vi-VN");
 };
 
-// Phụ trách: Dương
+// Phụ trách: Dương (đồng bộ phong cách tối giản FASCO)
 const ManageCategory: React.FC = () => {
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(false);
@@ -136,39 +134,58 @@ const ManageCategory: React.FC = () => {
       title: "Tên danh mục",
       dataIndex: "name",
       key: "name",
-      render: (name: string) => <span className="fw-semibold">{name}</span>,
+      render: (name: string) => (
+        <span className="tw-font-medium tw-text-foreground">{name}</span>
+      ),
     },
     {
       title: "Slug",
       dataIndex: "slug",
       key: "slug",
-      render: (slug: string) => <Tag color="geekblue">{slug}</Tag>,
+      render: (slug: string) => (
+        <Tag bordered={false} className="tw-bg-secondary tw-font-mono tw-text-xs tw-text-foreground">
+          /{slug}
+        </Tag>
+      ),
     },
     {
       title: "Ngày tạo",
       dataIndex: "createdAt",
       key: "createdAt",
-      width: 180,
-      render: (val?: string) => formatDateTime(val),
+      width: 190,
+      render: (val?: string) => (
+        <span className="tw-text-sm tw-text-muted-foreground">
+          {formatDateTime(val)}
+        </span>
+      ),
     },
     {
       title: "Thao tác",
       key: "actions",
-      width: 160,
+      width: 165,
       render: (_, record) => (
-        <Space>
-          <Button size="small" onClick={() => handleOpenEdit(record)}>
+        <Space size="small">
+          <Button
+            size="small"
+            icon={<Pencil size={13} strokeWidth={1.6} />}
+            onClick={() => handleOpenEdit(record)}
+          >
             Sửa
           </Button>
           <Popconfirm
             title="Xóa danh mục này?"
-            description="Chỉ xóa được danh mục khi không còn sản phẩm hoạt động thuộc danh mục này."
+            description="Chỉ xóa được khi không còn sản phẩm hoạt động thuộc danh mục này."
             okText="Xóa"
             cancelText="Hủy"
             okButtonProps={{ danger: true }}
             onConfirm={() => handleDelete(record._id)}
           >
-            <Button size="small" danger loading={deletingId === record._id}>
+            <Button
+              size="small"
+              danger
+              icon={<Trash2 size={13} strokeWidth={1.6} />}
+              loading={deletingId === record._id}
+            >
               Xóa
             </Button>
           </Popconfirm>
@@ -178,32 +195,59 @@ const ManageCategory: React.FC = () => {
   ];
 
   return (
-    <div>
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <Title level={4} style={{ margin: 0 }}>
-          Quản lý danh mục
-        </Title>
+    <div className="tw-space-y-6">
+      <div className="tw-flex tw-flex-wrap tw-items-end tw-justify-between tw-gap-4">
+        <div>
+          <p className="store-label tw-mb-1.5 tw-text-muted-foreground">
+            Phân loại · {categories.length} danh mục
+          </p>
+          <h1
+            className="store-heading"
+            style={{ fontSize: "clamp(1.65rem, 2.4vw, 2.15rem)" }}
+          >
+            Quản lý danh mục
+          </h1>
+        </div>
         <Space>
-          <Button onClick={fetchCategories} loading={loading}>
+          <Button
+            icon={<RefreshCw size={14} strokeWidth={1.6} />}
+            onClick={fetchCategories}
+            loading={loading}
+          >
             Làm mới
           </Button>
-          <Button type="primary" onClick={handleOpenCreate}>
-            + Thêm danh mục
+          <Button
+            type="primary"
+            icon={<Plus size={15} strokeWidth={1.8} />}
+            onClick={handleOpenCreate}
+          >
+            Thêm danh mục
           </Button>
         </Space>
       </div>
 
-      <Table<Category>
-        rowKey="_id"
-        columns={columns}
-        dataSource={categories}
-        loading={loading}
-        pagination={{ pageSize: 10, showSizeChanger: false }}
-      />
+      <div className="tw-rounded-md tw-border tw-border-border tw-bg-background tw-p-5">
+        <Table<Category>
+          rowKey="_id"
+          columns={columns}
+          dataSource={categories}
+          loading={loading}
+          pagination={{ pageSize: 10, showSizeChanger: false }}
+        />
+      </div>
 
       <Modal
         open={modalOpen}
-        title={editingCategory ? "Cập nhật danh mục" : "Thêm danh mục mới"}
+        title={
+          <div>
+            <span className="store-label tw-block tw-text-muted-foreground">
+              Phân loại sản phẩm
+            </span>
+            <span className="store-subheading tw-text-xl">
+              {editingCategory ? "Cập nhật danh mục" : "Thêm danh mục mới"}
+            </span>
+          </div>
+        }
         onCancel={() => setModalOpen(false)}
         onOk={handleSubmit}
         okText={editingCategory ? "Lưu thay đổi" : "Tạo danh mục"}
@@ -211,7 +255,7 @@ const ManageCategory: React.FC = () => {
         confirmLoading={submitting}
         destroyOnClose
       >
-        <Form<CategoryFormValues> form={form} layout="vertical">
+        <Form<CategoryFormValues> form={form} layout="vertical" className="tw-mt-4">
           <Form.Item
             label="Tên danh mục"
             name="name"

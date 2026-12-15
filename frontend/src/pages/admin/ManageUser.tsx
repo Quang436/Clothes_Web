@@ -8,23 +8,21 @@ import {
   Table,
   Tag,
   Tooltip,
-  Typography,
   message,
 } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import type { AxiosError } from "axios";
+import { Lock, RefreshCw, Trash2, Unlock } from "lucide-react";
 import type { User, UserRole } from "../../types";
 import { userService } from "../../core/services/user.service";
 import { useAuth } from "../../core/hooks/useAuth";
-
-const { Title, Text } = Typography;
 
 const formatDateTime = (iso?: string) => {
   if (!iso) return "-";
   return new Date(iso).toLocaleString("vi-VN");
 };
 
-// Phụ trách: Quang
+// Phụ trách: Quang (đồng bộ phong cách tối giản FASCO)
 const ManageUser: React.FC = () => {
   const { user: currentUser } = useAuth();
   const [users, setUsers] = useState<User[]>([]);
@@ -99,10 +97,10 @@ const ManageUser: React.FC = () => {
       dataIndex: "name",
       key: "name",
       render: (name: string, record) => (
-        <div>
-          <span className="fw-semibold">{name}</span>
+        <div className="tw-flex tw-items-center tw-gap-2">
+          <span className="tw-font-medium tw-text-foreground">{name}</span>
           {currentUser?._id === record._id && (
-            <Tag color="geekblue" style={{ marginLeft: 8 }}>
+            <Tag bordered={false} className="tw-bg-black tw-text-white">
               Bạn
             </Tag>
           )}
@@ -113,20 +111,34 @@ const ManageUser: React.FC = () => {
       title: "Email",
       dataIndex: "email",
       key: "email",
+      render: (email: string) => (
+        <span className="tw-text-sm tw-text-muted-foreground">{email}</span>
+      ),
     },
     {
       title: "Số điện thoại",
       dataIndex: "phone",
       key: "phone",
-      render: (phone?: string) => phone || <Text type="secondary">-</Text>,
+      render: (phone?: string) => (
+        <span className="tw-text-sm tw-text-foreground">
+          {phone || <span className="tw-text-muted-foreground">-</span>}
+        </span>
+      ),
     },
     {
       title: "Vai trò",
       dataIndex: "role",
       key: "role",
-      width: 110,
+      width: 120,
       render: (role: UserRole) => (
-        <Tag color={role === "admin" ? "volcano" : "blue"}>
+        <Tag
+          bordered={false}
+          className={
+            role === "admin"
+              ? "tw-bg-black tw-text-white"
+              : "tw-bg-secondary tw-text-foreground"
+          }
+        >
           {role === "admin" ? "Admin" : "Khách hàng"}
         </Tag>
       ),
@@ -137,7 +149,7 @@ const ManageUser: React.FC = () => {
       key: "isBlocked",
       width: 120,
       render: (isBlocked: boolean) => (
-        <Tag color={isBlocked ? "red" : "green"}>
+        <Tag bordered={false} color={isBlocked ? "red" : "green"}>
           {isBlocked ? "Đã khóa" : "Hoạt động"}
         </Tag>
       ),
@@ -147,12 +159,16 @@ const ManageUser: React.FC = () => {
       dataIndex: "createdAt",
       key: "createdAt",
       width: 165,
-      render: (val?: string) => formatDateTime(val),
+      render: (val?: string) => (
+        <span className="tw-text-xs tw-text-muted-foreground">
+          {formatDateTime(val)}
+        </span>
+      ),
     },
     {
       title: "Thao tác",
       key: "actions",
-      width: 200,
+      width: 215,
       render: (_, record) => {
         const isSelf = currentUser?._id === record._id;
         const busy = actionUserId === record._id;
@@ -160,13 +176,15 @@ const ManageUser: React.FC = () => {
         if (isSelf) {
           return (
             <Tooltip title="Không thể tự khóa hoặc xóa tài khoản đang đăng nhập">
-              <Text type="secondary">Tài khoản hiện tại</Text>
+              <span className="tw-text-xs tw-text-muted-foreground">
+                Tài khoản hiện tại
+              </span>
             </Tooltip>
           );
         }
 
         return (
-          <Space>
+          <Space size="small">
             <Popconfirm
               title={
                 record.isBlocked
@@ -185,6 +203,13 @@ const ManageUser: React.FC = () => {
               <Button
                 size="small"
                 type={record.isBlocked ? "primary" : "default"}
+                icon={
+                  record.isBlocked ? (
+                    <Unlock size={13} strokeWidth={1.6} />
+                  ) : (
+                    <Lock size={13} strokeWidth={1.6} />
+                  )
+                }
                 loading={busy}
               >
                 {record.isBlocked ? "Mở khóa" : "Khóa"}
@@ -199,7 +224,12 @@ const ManageUser: React.FC = () => {
               okButtonProps={{ danger: true }}
               onConfirm={() => handleSoftDelete(record)}
             >
-              <Button size="small" danger loading={busy}>
+              <Button
+                size="small"
+                danger
+                icon={<Trash2 size={13} strokeWidth={1.6} />}
+                loading={busy}
+              >
                 Xóa
               </Button>
             </Popconfirm>
@@ -210,16 +240,35 @@ const ManageUser: React.FC = () => {
   ];
 
   return (
-    <div>
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <Title level={4} style={{ margin: 0 }}>
-          Quản lý người dùng
-        </Title>
-        <Space wrap>
+    <div className="tw-space-y-6">
+      <div className="tw-flex tw-flex-wrap tw-items-end tw-justify-between tw-gap-4">
+        <div>
+          <p className="store-label tw-mb-1.5 tw-text-muted-foreground">
+            Tài khoản · {users.length} người dùng
+          </p>
+          <h1
+            className="store-heading"
+            style={{ fontSize: "clamp(1.65rem, 2.4vw, 2.15rem)" }}
+          >
+            Quản lý người dùng
+          </h1>
+        </div>
+
+        <Button
+          icon={<RefreshCw size={14} strokeWidth={1.6} />}
+          onClick={fetchUsers}
+          loading={loading}
+        >
+          Làm mới
+        </Button>
+      </div>
+
+      <div className="tw-rounded-md tw-border tw-border-border tw-bg-background tw-p-5">
+        <div className="tw-mb-5 tw-flex tw-flex-wrap tw-items-center tw-gap-3">
           <Input.Search
             placeholder="Tìm theo tên, email, SĐT..."
             allowClear
-            style={{ width: 250 }}
+            style={{ width: 280 }}
             onSearch={(val) => setSearchText(val)}
             onChange={(e) => {
               if (!e.target.value) setSearchText("");
@@ -227,8 +276,8 @@ const ManageUser: React.FC = () => {
           />
           <Select<UserRole>
             allowClear
-            placeholder="Lọc vai trò"
-            style={{ width: 150 }}
+            placeholder="Lọc theo vai trò"
+            style={{ width: 170 }}
             value={roleFilter}
             onChange={(val) => setRoleFilter(val)}
             options={[
@@ -236,20 +285,17 @@ const ManageUser: React.FC = () => {
               { value: "admin", label: "Admin" },
             ]}
           />
-          <Button onClick={fetchUsers} loading={loading}>
-            Làm mới
-          </Button>
-        </Space>
-      </div>
+        </div>
 
-      <Table<User>
-        rowKey="_id"
-        columns={columns}
-        dataSource={users}
-        loading={loading}
-        scroll={{ x: 900 }}
-        pagination={{ pageSize: 10, showSizeChanger: false }}
-      />
+        <Table<User>
+          rowKey="_id"
+          columns={columns}
+          dataSource={users}
+          loading={loading}
+          scroll={{ x: 900 }}
+          pagination={{ pageSize: 10, showSizeChanger: false }}
+        />
+      </div>
     </div>
   );
 };

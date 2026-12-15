@@ -1,18 +1,14 @@
 import React, { useCallback, useEffect, useState } from "react";
-import {
-  Button,
-  Card,
-  Col,
-  Empty,
-  Row,
-  Spin,
-  Statistic,
-  Table,
-  Typography,
-  message,
-} from "antd";
+import { Button, Empty, Spin, Table, Typography, message } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import type { AxiosError } from "axios";
+import {
+  Package,
+  RefreshCw,
+  ShoppingBag,
+  Users,
+  Wallet,
+} from "lucide-react";
 import {
   Bar,
   BarChart,
@@ -29,14 +25,15 @@ import type { AdminStats, InvoiceStatus } from "../../types";
 import { INVOICE_STATUS_LABELS } from "../../core/config/constant";
 import { statsService } from "../../core/services/stats.service";
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
+// Bảng màu trầm tối giản đồng bộ với phong cách FASCO
 const STATUS_COLORS: Record<InvoiceStatus, string> = {
-  pending: "#faad14",
-  paid: "#1677ff",
-  shipped: "#13c2c2",
-  completed: "#52c41a",
-  cancelled: "#ff4d4f",
+  pending: "#b45309",
+  paid: "#171717",
+  shipped: "#525252",
+  completed: "#15803d",
+  cancelled: "#b91c1c",
 };
 
 const ALL_STATUSES: InvoiceStatus[] = [
@@ -48,9 +45,9 @@ const ALL_STATUSES: InvoiceStatus[] = [
 ];
 
 const formatCurrency = (amount: number) =>
-  `${Number(amount || 0).toLocaleString("vi-VN")} đ`;
+  `${Number(amount || 0).toLocaleString("vi-VN")} ₫`;
 
-// Phụ trách: Dương
+// Phụ trách: Dương (đồng bộ phong cách tối giản FASCO)
 const Dashboard: React.FC = () => {
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [loading, setLoading] = useState(false);
@@ -88,111 +85,183 @@ const Dashboard: React.FC = () => {
     stats?.totalOrders ??
     statusChartData.reduce((sum, item) => sum + item.count, 0);
 
+  const kpiCards = [
+    {
+      label: "Tổng doanh thu",
+      sub: "Đơn đã thanh toán / hoàn thành",
+      value: formatCurrency(stats?.totalRevenue ?? 0),
+      icon: Wallet,
+    },
+    {
+      label: "Tổng đơn hàng",
+      sub: "Tất cả đơn trong hệ thống",
+      value: String(totalOrders),
+      icon: ShoppingBag,
+    },
+    {
+      label: "Sản phẩm đang bán",
+      sub: "Chưa tính sản phẩm đã ẩn",
+      value: String(stats?.totalProducts ?? 0),
+      icon: Package,
+    },
+    {
+      label: "Khách hàng",
+      sub: "Tài khoản đang hoạt động",
+      value: String(stats?.totalUsers ?? 0),
+      icon: Users,
+    },
+  ];
+
   const topProductColumns: ColumnsType<AdminStats["topProducts"][number]> = [
     {
       title: "#",
       key: "rank",
-      width: 56,
-      render: (_, __, idx) => <Text strong>{idx + 1}</Text>,
+      width: 52,
+      render: (_, __, idx) => (
+        <span className="tw-inline-flex tw-size-6 tw-items-center tw-justify-center tw-rounded tw-bg-secondary tw-text-xs tw-font-medium tw-text-foreground">
+          {idx + 1}
+        </span>
+      ),
     },
     {
-      title: "Tên sản phẩm",
+      title: "Sản phẩm",
       dataIndex: "name",
       key: "name",
+      render: (name: string) => (
+        <span className="tw-font-medium tw-text-foreground">{name}</span>
+      ),
     },
     {
       title: "Đã bán",
       dataIndex: "totalSold",
       key: "totalSold",
-      width: 110,
+      width: 100,
       render: (val: number) => <Text strong>{val}</Text>,
     },
     {
       title: "Doanh thu",
       dataIndex: "revenue",
       key: "revenue",
-      width: 160,
-      render: (val: number) => <Text strong>{formatCurrency(val)}</Text>,
+      width: 150,
+      render: (val: number) => (
+        <span className="tw-font-medium tw-text-black">
+          {formatCurrency(val)}
+        </span>
+      ),
     },
   ];
 
   return (
-    <div>
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <Title level={4} style={{ margin: 0 }}>
-          Dashboard thống kê
-        </Title>
-        <Button onClick={fetchStats} loading={loading}>
+    <div className="tw-space-y-8">
+      {/* Header */}
+      <div className="tw-flex tw-flex-wrap tw-items-end tw-justify-between tw-gap-4">
+        <div>
+          <p className="store-label tw-mb-1.5 tw-text-muted-foreground">
+            Tổng quan kinh doanh
+          </p>
+          <h1
+            className="store-heading"
+            style={{ fontSize: "clamp(1.65rem, 2.4vw, 2.15rem)" }}
+          >
+            Dashboard thống kê
+          </h1>
+        </div>
+        <Button
+          onClick={fetchStats}
+          loading={loading}
+          icon={<RefreshCw size={14} strokeWidth={1.6} />}
+        >
           Làm mới
         </Button>
       </div>
 
       {loading && !stats ? (
-        <div className="text-center py-5">
+        <div className="tw-flex tw-items-center tw-justify-center tw-rounded-md tw-border tw-border-border tw-bg-background tw-py-24">
           <Spin size="large" tip="Đang tải thống kê..." />
         </div>
       ) : (
         <>
-          <Row gutter={[16, 16]} className="mb-4">
-            <Col xs={24} sm={12} lg={6}>
-              <Card>
-                <Statistic
-                  title="Tổng doanh thu (đã thanh toán)"
-                  value={stats?.totalRevenue ?? 0}
-                  formatter={(v) => formatCurrency(Number(v))}
-                />
-              </Card>
-            </Col>
-            <Col xs={24} sm={12} lg={6}>
-              <Card>
-                <Statistic title="Tổng số đơn hàng" value={totalOrders} />
-              </Card>
-            </Col>
-            <Col xs={24} sm={12} lg={6}>
-              <Card>
-                <Statistic
-                  title="Sản phẩm đang bán"
-                  value={stats?.totalProducts ?? 0}
-                />
-              </Card>
-            </Col>
-            <Col xs={24} sm={12} lg={6}>
-              <Card>
-                <Statistic
-                  title="Khách hàng"
-                  value={stats?.totalUsers ?? 0}
-                />
-              </Card>
-            </Col>
-          </Row>
-
-          <Row gutter={[16, 16]} className="mb-4">
-            <Col xs={24} lg={14}>
-              <Card title="Số đơn hàng theo trạng thái">
-                <div style={{ width: "100%", height: 300 }}>
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={statusChartData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="name" />
-                      <YAxis allowDecimals={false} />
-                      <Tooltip />
-                      <Bar dataKey="count" name="Số đơn" radius={[4, 4, 0, 0]}>
-                        {statusChartData.map((entry) => (
-                          <Cell key={entry.status} fill={entry.color} />
-                        ))}
-                      </Bar>
-                    </BarChart>
-                  </ResponsiveContainer>
+          {/* 4 KPI Cards */}
+          <div className="tw-grid tw-gap-4 sm:tw-grid-cols-2 xl:tw-grid-cols-4">
+            {kpiCards.map(({ label, sub, value, icon: Icon }) => (
+              <div
+                key={label}
+                className="tw-rounded-md tw-border tw-border-border tw-bg-background tw-p-5 tw-transition-colors hover:tw-border-neutral-400"
+              >
+                <div className="tw-mb-4 tw-flex tw-items-center tw-justify-between">
+                  <span className="store-label tw-text-muted-foreground">
+                    {label}
+                  </span>
+                  <span className="tw-inline-flex tw-size-9 tw-items-center tw-justify-center tw-rounded-md tw-bg-secondary tw-text-foreground">
+                    <Icon size={17} strokeWidth={1.6} aria-hidden="true" />
+                  </span>
                 </div>
-              </Card>
-            </Col>
+                <p className="tw-mb-1 tw-text-2xl tw-font-semibold tw-tracking-tight tw-text-black">
+                  {value}
+                </p>
+                <p className="tw-mb-0 tw-text-xs tw-text-muted-foreground">
+                  {sub}
+                </p>
+              </div>
+            ))}
+          </div>
 
-            <Col xs={24} lg={10}>
-              <Card title="Tỷ lệ trạng thái đơn hàng">
-                {pieData.length === 0 ? (
+          {/* Charts Row */}
+          <div className="tw-grid tw-gap-6 lg:tw-grid-cols-12">
+            <div className="tw-rounded-md tw-border tw-border-border tw-bg-background tw-p-6 lg:tw-col-span-7">
+              <div className="tw-mb-5">
+                <p className="store-label tw-mb-1 tw-text-muted-foreground">
+                  Phân bố trạng thái
+                </p>
+                <h2 className="store-subheading">Số đơn hàng theo trạng thái</h2>
+              </div>
+              <div style={{ width: "100%", height: 290 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={statusChartData}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#efefef" />
+                    <XAxis
+                      dataKey="name"
+                      tick={{ fontSize: 12, fill: "#525252" }}
+                      axisLine={{ stroke: "#e5e5e5" }}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      allowDecimals={false}
+                      tick={{ fontSize: 12, fill: "#525252" }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        borderRadius: 6,
+                        border: "1px solid #e5e5e5",
+                        fontSize: 13,
+                      }}
+                    />
+                    <Bar dataKey="count" name="Số đơn" radius={[4, 4, 0, 0]} maxBarSize={44}>
+                      {statusChartData.map((entry) => (
+                        <Cell key={entry.status} fill={entry.color} />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="tw-rounded-md tw-border tw-border-border tw-bg-background tw-p-6 lg:tw-col-span-5">
+              <div className="tw-mb-5">
+                <p className="store-label tw-mb-1 tw-text-muted-foreground">
+                  Cơ cấu đơn hàng
+                </p>
+                <h2 className="store-subheading">Tỷ lệ trạng thái</h2>
+              </div>
+              {pieData.length === 0 ? (
+                <div className="tw-py-12">
                   <Empty description="Chưa có dữ liệu đơn hàng" />
-                ) : (
-                  <div style={{ width: "100%", height: 300 }}>
+                </div>
+              ) : (
+                <>
+                  <div style={{ width: "100%", height: 230 }}>
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie
@@ -201,51 +270,97 @@ const Dashboard: React.FC = () => {
                           nameKey="name"
                           cx="50%"
                           cy="50%"
-                          outerRadius={95}
-                          label
+                          innerRadius={52}
+                          outerRadius={88}
+                          paddingAngle={2}
                         >
                           {pieData.map((entry) => (
                             <Cell key={entry.status} fill={entry.color} />
                           ))}
                         </Pie>
-                        <Tooltip />
+                        <Tooltip
+                          contentStyle={{
+                            borderRadius: 6,
+                            border: "1px solid #e5e5e5",
+                            fontSize: 13,
+                          }}
+                        />
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
-                )}
-              </Card>
-            </Col>
-          </Row>
-
-          <Card title="Top 5 sản phẩm bán chạy">
-            {topProducts.length === 0 ? (
-              <Empty description="Chưa có sản phẩm nào được bán" />
-            ) : (
-              <Row gutter={[16, 16]}>
-                <Col xs={24} lg={12}>
-                  <div style={{ width: "100%", height: 280 }}>
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={topProducts} layout="vertical">
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis type="number" allowDecimals={false} />
-                        <YAxis
-                          type="category"
-                          dataKey="name"
-                          width={150}
-                          tick={{ fontSize: 12 }}
+                  <div className="tw-mt-3 tw-flex tw-flex-wrap tw-justify-center tw-gap-x-4 tw-gap-y-2">
+                    {pieData.map((entry) => (
+                      <div
+                        key={entry.status}
+                        className="tw-inline-flex tw-items-center tw-gap-1.5 tw-text-xs tw-text-muted-foreground"
+                      >
+                        <span
+                          className="tw-inline-block tw-size-2.5 tw-rounded-full"
+                          style={{ backgroundColor: entry.color }}
                         />
-                        <Tooltip />
-                        <Bar
-                          dataKey="totalSold"
-                          name="Số lượng đã bán"
-                          fill="#1677ff"
-                          radius={[0, 4, 4, 0]}
-                        />
-                      </BarChart>
-                    </ResponsiveContainer>
+                        <span>
+                          {entry.name} ({entry.count})
+                        </span>
+                      </div>
+                    ))}
                   </div>
-                </Col>
-                <Col xs={24} lg={12}>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Top Products */}
+          <div className="tw-rounded-md tw-border tw-border-border tw-bg-background tw-p-6">
+            <div className="tw-mb-5">
+              <p className="store-label tw-mb-1 tw-text-muted-foreground">
+                Hiệu suất bán hàng
+              </p>
+              <h2 className="store-subheading">Top 5 sản phẩm bán chạy</h2>
+            </div>
+
+            {topProducts.length === 0 ? (
+              <div className="tw-py-10">
+                <Empty description="Chưa có sản phẩm nào được bán" />
+              </div>
+            ) : (
+              <div className="tw-grid tw-gap-6 lg:tw-grid-cols-12">
+                <div className="lg:tw-col-span-6" style={{ height: 270 }}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={topProducts} layout="vertical">
+                      <CartesianGrid strokeDasharray="3 3" stroke="#efefef" />
+                      <XAxis
+                        type="number"
+                        allowDecimals={false}
+                        tick={{ fontSize: 12, fill: "#525252" }}
+                        axisLine={{ stroke: "#e5e5e5" }}
+                        tickLine={false}
+                      />
+                      <YAxis
+                        type="category"
+                        dataKey="name"
+                        width={150}
+                        tick={{ fontSize: 12, fill: "#262626" }}
+                        axisLine={false}
+                        tickLine={false}
+                      />
+                      <Tooltip
+                        contentStyle={{
+                          borderRadius: 6,
+                          border: "1px solid #e5e5e5",
+                          fontSize: 13,
+                        }}
+                      />
+                      <Bar
+                        dataKey="totalSold"
+                        name="Số lượng đã bán"
+                        fill="#111111"
+                        radius={[0, 4, 4, 0]}
+                        maxBarSize={28}
+                      />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="lg:tw-col-span-6">
                   <Table
                     rowKey="productId"
                     columns={topProductColumns}
@@ -253,10 +368,10 @@ const Dashboard: React.FC = () => {
                     pagination={false}
                     size="small"
                   />
-                </Col>
-              </Row>
+                </div>
+              </div>
             )}
-          </Card>
+          </div>
         </>
       )}
     </div>

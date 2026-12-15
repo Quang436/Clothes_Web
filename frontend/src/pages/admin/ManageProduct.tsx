@@ -7,11 +7,11 @@ import {
   Space,
   Table,
   Tag,
-  Typography,
   message,
 } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import type { AxiosError } from "axios";
+import { Pencil, Plus, RefreshCw, Star, Trash2 } from "lucide-react";
 import type { Category, Product } from "../../types";
 import { productService } from "../../core/services/product.service";
 import { categoryService } from "../../core/services/category.service";
@@ -19,12 +19,10 @@ import ModalFormProduct, {
   resolveImageUrl,
 } from "../../components/features/ModalFormProduct";
 
-const { Title, Text } = Typography;
-
 const formatCurrency = (amount: number) =>
-  `${Number(amount || 0).toLocaleString("vi-VN")} đ`;
+  `${Number(amount || 0).toLocaleString("vi-VN")} ₫`;
 
-// Phụ trách: Dương
+// Phụ trách: Dương (đồng bộ phong cách tối giản FASCO)
 const ManageProduct: React.FC = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -107,34 +105,24 @@ const ManageProduct: React.FC = () => {
 
   const columns: ColumnsType<Product> = [
     {
-      title: "Ảnh",
-      dataIndex: "image",
-      key: "image",
-      width: 72,
-      render: (img: string, record) => (
-        <img
-          src={resolveImageUrl(img)}
-          alt={record.name}
-          style={{
-            width: 48,
-            height: 48,
-            objectFit: "cover",
-            borderRadius: 6,
-            border: "1px solid #f0f0f0",
-          }}
-        />
-      ),
-    },
-    {
-      title: "Tên sản phẩm",
+      title: "Sản phẩm",
       dataIndex: "name",
       key: "name",
       render: (name: string, record) => (
-        <div>
-          <div className="fw-semibold">{name}</div>
-          <Text type="secondary" style={{ fontSize: 12 }}>
-            {record.brand}
-          </Text>
+        <div className="tw-flex tw-items-center tw-gap-3.5">
+          <img
+            src={resolveImageUrl(record.image)}
+            alt={name}
+            className="tw-size-12 tw-shrink-0 tw-rounded tw-border tw-border-border tw-bg-muted tw-object-cover"
+          />
+          <div className="tw-min-w-0">
+            <div className="tw-truncate tw-font-medium tw-text-foreground">
+              {name}
+            </div>
+            <div className="tw-text-xs tw-text-muted-foreground">
+              {record.brand}
+            </div>
+          </div>
         </div>
       ),
     },
@@ -144,7 +132,9 @@ const ManageProduct: React.FC = () => {
       key: "category",
       width: 140,
       render: (cat: Product["category"]) => (
-        <Tag color="blue">{typeof cat === "string" ? cat : cat?.name || "-"}</Tag>
+        <Tag bordered={false} className="tw-bg-secondary tw-text-foreground">
+          {typeof cat === "string" ? cat : cat?.name || "-"}
+        </Tag>
       ),
     },
     {
@@ -152,7 +142,11 @@ const ManageProduct: React.FC = () => {
       dataIndex: "price",
       key: "price",
       width: 135,
-      render: (price: number) => <Text strong>{formatCurrency(price)}</Text>,
+      render: (price: number) => (
+        <span className="tw-font-medium tw-text-black">
+          {formatCurrency(price)}
+        </span>
+      ),
     },
     {
       title: "Sizes",
@@ -160,13 +154,16 @@ const ManageProduct: React.FC = () => {
       key: "sizes",
       width: 170,
       render: (sizes: string[]) => (
-        <Space size={[4, 4]} wrap>
+        <div className="tw-flex tw-flex-wrap tw-gap-1">
           {(sizes || []).map((s) => (
-            <Tag key={s} style={{ marginRight: 0 }}>
+            <span
+              key={s}
+              className="tw-inline-flex tw-min-w-6 tw-items-center tw-justify-center tw-rounded tw-border tw-border-border tw-px-1.5 tw-py-0.5 tw-text-xs tw-text-foreground"
+            >
               {s}
-            </Tag>
+            </span>
           ))}
-        </Space>
+        </div>
       ),
     },
     {
@@ -175,7 +172,12 @@ const ManageProduct: React.FC = () => {
       key: "quantity",
       width: 95,
       render: (qty: number) => (
-        <Tag color={qty > 5 ? "green" : qty > 0 ? "gold" : "red"}>{qty}</Tag>
+        <Tag
+          bordered={false}
+          color={qty > 5 ? "green" : qty > 0 ? "orange" : "red"}
+        >
+          {qty}
+        </Tag>
       ),
     },
     {
@@ -183,19 +185,26 @@ const ManageProduct: React.FC = () => {
       key: "rating",
       width: 110,
       render: (_, record) => (
-        <span>
-          {record.averageRating ? `${record.averageRating.toFixed(1)} ★` : "-"}{" "}
-          <Text type="secondary">({record.numReviews || 0})</Text>
+        <span className="tw-inline-flex tw-items-center tw-gap-1 tw-text-sm tw-text-muted-foreground">
+          <Star size={13} fill="currentColor" className="tw-text-amber-400" />
+          <span className="tw-text-foreground">
+            {record.averageRating ? record.averageRating.toFixed(1) : "0.0"}
+          </span>
+          <span className="tw-text-xs">({record.numReviews || 0})</span>
         </span>
       ),
     },
     {
       title: "Thao tác",
       key: "actions",
-      width: 150,
+      width: 155,
       render: (_, record) => (
-        <Space>
-          <Button size="small" onClick={() => handleOpenEdit(record)}>
+        <Space size="small">
+          <Button
+            size="small"
+            icon={<Pencil size={13} strokeWidth={1.6} />}
+            onClick={() => handleOpenEdit(record)}
+          >
             Sửa
           </Button>
           <Popconfirm
@@ -206,7 +215,12 @@ const ManageProduct: React.FC = () => {
             okButtonProps={{ danger: true }}
             onConfirm={() => handleSoftDelete(record._id)}
           >
-            <Button size="small" danger loading={deletingId === record._id}>
+            <Button
+              size="small"
+              danger
+              icon={<Trash2 size={13} strokeWidth={1.6} />}
+              loading={deletingId === record._id}
+            >
               Xóa
             </Button>
           </Popconfirm>
@@ -216,16 +230,44 @@ const ManageProduct: React.FC = () => {
   ];
 
   return (
-    <div>
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <Title level={4} style={{ margin: 0 }}>
-          Quản lý sản phẩm
-        </Title>
+    <div className="tw-space-y-6">
+      <div className="tw-flex tw-flex-wrap tw-items-end tw-justify-between tw-gap-4">
+        <div>
+          <p className="store-label tw-mb-1.5 tw-text-muted-foreground">
+            Kho hàng · {total} sản phẩm
+          </p>
+          <h1
+            className="store-heading"
+            style={{ fontSize: "clamp(1.65rem, 2.4vw, 2.15rem)" }}
+          >
+            Quản lý sản phẩm
+          </h1>
+        </div>
+
         <Space wrap>
+          <Button
+            icon={<RefreshCw size={14} strokeWidth={1.6} />}
+            onClick={fetchProducts}
+            loading={loading}
+          >
+            Làm mới
+          </Button>
+          <Button
+            type="primary"
+            icon={<Plus size={15} strokeWidth={1.8} />}
+            onClick={handleOpenCreate}
+          >
+            Thêm sản phẩm
+          </Button>
+        </Space>
+      </div>
+
+      <div className="tw-rounded-md tw-border tw-border-border tw-bg-background tw-p-5">
+        <div className="tw-mb-5 tw-flex tw-flex-wrap tw-items-center tw-gap-3">
           <Input.Search
             placeholder="Tìm theo tên sản phẩm..."
             allowClear
-            style={{ width: 240 }}
+            style={{ width: 280 }}
             onSearch={(val) => {
               setPage(1);
               setSearchText(val);
@@ -239,8 +281,8 @@ const ManageProduct: React.FC = () => {
           />
           <Select<string>
             allowClear
-            placeholder="Lọc danh mục"
-            style={{ width: 170 }}
+            placeholder="Lọc theo danh mục"
+            style={{ width: 200 }}
             value={categoryFilter}
             onChange={(val) => {
               setPage(1);
@@ -251,29 +293,23 @@ const ManageProduct: React.FC = () => {
               label: cat.name,
             }))}
           />
-          <Button onClick={fetchProducts} loading={loading}>
-            Làm mới
-          </Button>
-          <Button type="primary" onClick={handleOpenCreate}>
-            + Thêm sản phẩm
-          </Button>
-        </Space>
-      </div>
+        </div>
 
-      <Table<Product>
-        rowKey="_id"
-        columns={columns}
-        dataSource={products}
-        loading={loading}
-        scroll={{ x: 960 }}
-        pagination={{
-          current: page,
-          pageSize,
-          total,
-          showSizeChanger: false,
-          onChange: (nextPage) => setPage(nextPage),
-        }}
-      />
+        <Table<Product>
+          rowKey="_id"
+          columns={columns}
+          dataSource={products}
+          loading={loading}
+          scroll={{ x: 960 }}
+          pagination={{
+            current: page,
+            pageSize,
+            total,
+            showSizeChanger: false,
+            onChange: (nextPage) => setPage(nextPage),
+          }}
+        />
+      </div>
 
       <ModalFormProduct
         open={modalOpen}

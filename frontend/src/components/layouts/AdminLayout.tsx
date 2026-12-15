@@ -1,100 +1,225 @@
-import React, { useState } from "react";
-import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { Button, Layout, Menu, Space, Typography } from "antd";
-import type { MenuProps } from "antd";
+import React from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import {
+  ArrowUpRight,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Package,
+  ReceiptText,
+  Tags,
+  Users,
+} from "lucide-react";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 import { useAuth } from "../../core/hooks/useAuth";
+import AdminThemeProvider from "./AdminThemeProvider";
 
-const { Header, Sider, Content } = Layout;
-const { Text } = Typography;
+const ADMIN_NAV_ITEMS = [
+  {
+    to: "/admin/dashboard",
+    label: "Tổng quan",
+    eyebrow: "Dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    to: "/admin/products",
+    label: "Sản phẩm",
+    eyebrow: "Kho hàng",
+    icon: Package,
+  },
+  {
+    to: "/admin/categories",
+    label: "Danh mục",
+    eyebrow: "Phân loại",
+    icon: Tags,
+  },
+  {
+    to: "/admin/invoices",
+    label: "Hóa đơn",
+    eyebrow: "Đơn hàng",
+    icon: ReceiptText,
+  },
+  {
+    to: "/admin/users",
+    label: "Người dùng",
+    eyebrow: "Tài khoản",
+    icon: Users,
+  },
+];
 
-// Phụ trách: Quang
+// Phụ trách: Quang (đồng bộ phong cách tối giản FASCO)
 const AdminLayout: React.FC = () => {
-  const [collapsed, setCollapsed] = useState(false);
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
 
-  const menuItems: MenuProps["items"] = [
-    {
-      key: "/admin/dashboard",
-      label: <Link to="/admin/dashboard">Dashboard thống kê</Link>,
-    },
-    {
-      key: "/admin/products",
-      label: <Link to="/admin/products">Quản lý sản phẩm</Link>,
-    },
-    {
-      key: "/admin/categories",
-      label: <Link to="/admin/categories">Quản lý danh mục</Link>,
-    },
-    {
-      key: "/admin/invoices",
-      label: <Link to="/admin/invoices">Quản lý hóa đơn</Link>,
-    },
-    {
-      key: "/admin/users",
-      label: <Link to="/admin/users">Quản lý người dùng</Link>,
-    },
-  ];
+  const currentNav =
+    ADMIN_NAV_ITEMS.find((item) => location.pathname.startsWith(item.to)) ||
+    ADMIN_NAV_ITEMS[0];
 
   const handleLogout = () => {
     logout();
     navigate("/admin/login", { replace: true });
   };
 
+  const renderNavLinks = (isMobile = false) => (
+    <nav aria-label="Điều hướng quản trị" className="tw-flex tw-flex-col tw-gap-1">
+      {ADMIN_NAV_ITEMS.map(({ to, label, icon: Icon }) => {
+        const linkEl = (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) =>
+              cn(
+                "tw-flex tw-items-center tw-gap-3 tw-rounded-md tw-px-3.5 tw-py-2.5 tw-text-sm tw-font-normal tw-no-underline tw-transition-colors",
+                isActive
+                  ? "tw-bg-black tw-text-white hover:tw-text-white"
+                  : "tw-text-muted-foreground hover:tw-bg-secondary hover:tw-text-black"
+              )
+            }
+          >
+            <Icon size={17} strokeWidth={1.6} aria-hidden="true" />
+            <span>{label}</span>
+          </NavLink>
+        );
+
+        return isMobile ? (
+          <SheetClose key={to} asChild>
+            {linkEl}
+          </SheetClose>
+        ) : (
+          linkEl
+        );
+      })}
+    </nav>
+  );
+
   return (
-    <Layout style={{ minHeight: "100vh" }}>
-      <Sider
-        collapsible
-        collapsed={collapsed}
-        onCollapse={setCollapsed}
-        breakpoint="lg"
-        width={230}
-      >
-        <div
-          className="text-white fw-bold text-center py-3 px-2"
-          style={{ fontSize: collapsed ? 14 : 18, letterSpacing: 0.5 }}
-        >
-          {collapsed ? "CW" : "Clothes Admin"}
-        </div>
-        <Menu
-          theme="dark"
-          mode="inline"
-          selectedKeys={[location.pathname]}
-          items={menuItems}
-        />
-      </Sider>
-
-      <Layout>
-        <Header
-          style={{
-            background: "#fff",
-            padding: "0 24px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            borderBottom: "1px solid #f0f0f0",
-          }}
-        >
-          <Text strong style={{ fontSize: 16 }}>
-            Trang Quản Trị Hệ Thống
-          </Text>
-          <Space size="middle">
-            <Link to="/">
-              <Button size="small">Xem cửa hàng</Button>
+    <AdminThemeProvider>
+      <div className="tw-flex tw-min-h-screen tw-bg-secondary">
+        {/* Sidebar Desktop */}
+        <aside className="tw-hidden tw-w-64 tw-shrink-0 tw-flex-col tw-border-r tw-border-border tw-bg-background lg:tw-flex">
+          <div className="tw-border-b tw-border-border tw-px-6 tw-py-6">
+            <Link
+              to="/admin/dashboard"
+              className="store-wordmark tw-block"
+              style={{ fontSize: "1.45rem" }}
+            >
+              Clothes Web
             </Link>
-            {user && <Text type="secondary">Xin chào, {user.name}</Text>}
-            <Button danger size="small" onClick={handleLogout}>
-              Đăng xuất
-            </Button>
-          </Space>
-        </Header>
+            <p className="store-label tw-mb-0 tw-mt-2 tw-text-muted-foreground">
+              Quản trị cửa hàng
+            </p>
+          </div>
 
-        <Content style={{ margin: 20, padding: 24, background: "#fff", borderRadius: 8 }}>
-          <Outlet />
-        </Content>
-      </Layout>
-    </Layout>
+          <div className="tw-flex-1 tw-px-4 tw-py-6">{renderNavLinks(false)}</div>
+
+          <div className="tw-border-t tw-border-border tw-p-4">
+            {user && (
+              <div className="tw-mb-3 tw-rounded-md tw-bg-secondary tw-px-3 tw-py-2.5">
+                <p className="tw-mb-0 tw-truncate tw-text-sm tw-font-medium tw-text-foreground">
+                  {user.name}
+                </p>
+                <p className="tw-mb-0 tw-truncate tw-text-xs tw-text-muted-foreground">
+                  {user.email}
+                </p>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="tw-flex tw-w-full tw-items-center tw-justify-center tw-gap-2 tw-rounded-md tw-border tw-border-border tw-bg-background tw-px-3 tw-py-2 tw-text-sm tw-text-foreground tw-transition-colors hover:tw-border-black hover:tw-bg-black hover:tw-text-white"
+            >
+              <LogOut size={15} strokeWidth={1.6} aria-hidden="true" />
+              <span>Đăng xuất</span>
+            </button>
+          </div>
+        </aside>
+
+        {/* Main Workspace */}
+        <div className="tw-flex tw-min-w-0 tw-flex-1 tw-flex-col">
+          <header className="tw-sticky tw-top-0 tw-z-30 tw-flex tw-h-16 tw-items-center tw-justify-between tw-border-b tw-border-border tw-bg-background/95 tw-px-4 tw-backdrop-blur sm:tw-px-8">
+            <div className="tw-flex tw-items-center tw-gap-3">
+              {/* Mobile Sidebar Drawer */}
+              <Sheet>
+                <SheetTrigger
+                  aria-label="Mở menu quản trị"
+                  className="store-icon lg:tw-hidden"
+                >
+                  <Menu />
+                </SheetTrigger>
+                <SheetContent
+                  side="left"
+                  aria-describedby={undefined}
+                  className="tw-flex tw-flex-col tw-font-sans tw-text-foreground"
+                >
+                  <SheetTitle className="tw-mb-6">
+                    <span
+                      className="store-wordmark tw-block"
+                      style={{ fontSize: "1.35rem" }}
+                    >
+                      Clothes Web
+                    </span>
+                    <span className="store-label tw-mt-1 tw-block tw-text-muted-foreground">
+                      Quản trị cửa hàng
+                    </span>
+                  </SheetTitle>
+                  <div className="tw-flex-1">{renderNavLinks(true)}</div>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="tw-mt-6 tw-flex tw-w-full tw-items-center tw-justify-center tw-gap-2 tw-rounded-md tw-border tw-border-border tw-py-2.5 tw-text-sm hover:tw-bg-black hover:tw-text-white"
+                  >
+                    <LogOut size={15} strokeWidth={1.6} />
+                    <span>Đăng xuất</span>
+                  </button>
+                </SheetContent>
+              </Sheet>
+
+              <div>
+                <p className="store-label tw-mb-0 tw-text-muted-foreground">
+                  {currentNav.eyebrow}
+                </p>
+                <p className="tw-mb-0 tw-text-sm tw-font-medium tw-text-foreground">
+                  {currentNav.label}
+                </p>
+              </div>
+            </div>
+
+            <div className="tw-flex tw-items-center tw-gap-4">
+              <Link
+                to="/"
+                className="store-link tw-inline-flex tw-items-center tw-gap-1.5 tw-text-sm"
+              >
+                <span>Xem cửa hàng</span>
+                <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" />
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="tw-inline-flex tw-items-center tw-gap-1.5 tw-rounded-md tw-border tw-border-border tw-px-3 tw-py-1.5 tw-text-xs tw-text-foreground tw-transition-colors hover:tw-border-black hover:tw-bg-black hover:tw-text-white lg:tw-hidden"
+              >
+                <LogOut size={14} strokeWidth={1.6} />
+                <span>Thoát</span>
+              </button>
+            </div>
+          </header>
+
+          <main className="tw-flex-1 tw-p-4 sm:tw-p-8">
+            <div className="tw-mx-auto tw-max-w-7xl">
+              <Outlet />
+            </div>
+          </main>
+        </div>
+      </div>
+    </AdminThemeProvider>
   );
 };
 
