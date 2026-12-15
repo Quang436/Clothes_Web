@@ -1,8 +1,17 @@
 import axios from "axios";
 import { TOKEN_STORAGE_KEY } from "./constant";
 
+const baseURL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
+const apiOrigin = baseURL.replace(/\/api\/?$/, "");
+
+export function resolveImageUrl(image?: string) {
+  if (!image) return "";
+  if (/^https?:\/\//i.test(image)) return image;
+  return apiOrigin + (image.startsWith("/") ? image : "/" + image);
+}
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:8000/api",
+  baseURL,
   headers: {
     "Content-Type": "application/json",
   },

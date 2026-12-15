@@ -27,5 +27,3 @@ export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
   stripe: "Thanh toán trực tuyến (Stripe)",
 };
 
-export const CLOTHING_SIZES = ["S", "M", "L", "XL", "XXL"] as const;
-
