@@ -18,9 +18,12 @@ const getProducts = async (req, res) => {
 
     const filter = { isDeleted: false };
 
-    // Tìm kiếm theo tên sản phẩm
+    // Tìm kiếm theo tên sản phẩm (escape ký tự regex đặc biệt để tránh lỗi 500)
     if (name && name.trim()) {
-      filter.name = { $regex: name.trim(), $options: "i" };
+      const escapedName = name
+        .trim()
+        .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      filter.name = { $regex: escapedName, $options: "i" };
     }
 
     // Lọc theo danh mục (hỗ trợ cả ObjectId lẫn slug)
@@ -72,7 +75,7 @@ const getProducts = async (req, res) => {
 
     // Phân trang
     const pageNum = Math.max(1, parseInt(page, 10) || 1);
-    const limitNum = Math.max(1, parseInt(limit, 10) || 12);
+    const limitNum = Math.min(100, Math.max(1, parseInt(limit, 10) || 12));
     const skip = (pageNum - 1) * limitNum;
 
     const [products, total] = await Promise.all([

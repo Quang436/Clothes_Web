@@ -1,65 +1,65 @@
 [
   {
     "_id": {
-      "$oid": "6b1ef4dfe2a4b445b33efd34"
+      "$oid": "6b21553258bc8b3e03c40d78"
     },
-    "name": "Quang Admin",
+    "name": "Quản trị viên",
     "email": "admin@clothesshop.com",
-    "password": "$2a$10$.U2tEX6c2gc9qrbMhPWOpeVZilYBiKZpzH7yJQzzZJe/0f8KCytyG",
+    "password": "$2a$10$TlbxX7TOpew30DwWDu30GOpeXNAsTDUZGQnmDmlkv7hZnDjwGpBcO",
     "role": "admin",
-    "phone": "0901000001",
-    "address": "TP. Hồ Chí Minh",
+    "phone": "0901234567",
+    "address": "123 Nguyễn Văn Linh, Đà Nẵng",
     "wishlist": [],
     "isBlocked": false,
     "isDeleted": false,
+    "__v": 0,
     "createdAt": {
-      "$date": "2026-12-13T19:41:19.921Z"
+      "$date": "2026-12-15T14:56:50.913Z"
     },
     "updatedAt": {
-      "$date": "2026-12-13T19:41:19.921Z"
-    },
-    "__v": 0
+      "$date": "2026-12-15T14:56:50.913Z"
+    }
   },
   {
     "_id": {
-      "$oid": "6b1ef4e0e2a4b445b33efd37"
+      "$oid": "6b21553258bc8b3e03c40d79"
     },
-    "name": "Nguyễn Văn Trường",
+    "name": "Trường",
     "email": "truong@clothesshop.com",
-    "password": "$2a$10$/6rJq3YspbVun37Rz8x0suEbhH1YZrEUvrglsGjFatlJwHDv4TJJy",
+    "password": "$2a$10$fVmjFdk4F90LgbqwKJXok.ODT5z1punE.rxyZIjqvOqaHg9/eU5JO",
     "role": "user",
-    "phone": "0902000002",
-    "address": "123 Lê Lợi, Q.1, TP.HCM",
+    "phone": "0912345678",
+    "address": "45 Lê Duẩn, Đà Nẵng",
     "wishlist": [],
     "isBlocked": false,
     "isDeleted": false,
+    "__v": 0,
     "createdAt": {
-      "$date": "2026-12-13T19:41:20.142Z"
+      "$date": "2026-12-15T14:56:50.916Z"
     },
     "updatedAt": {
-      "$date": "2026-12-13T19:41:20.142Z"
-    },
-    "__v": 0
+      "$date": "2026-12-15T14:56:50.916Z"
+    }
   },
   {
     "_id": {
-      "$oid": "6b1ef4e0e2a4b445b33efd3a"
+      "$oid": "6b21553258bc8b3e03c40d7a"
     },
-    "name": "Trần Minh Dương",
+    "name": "Dương",
     "email": "duong@clothesshop.com",
-    "password": "$2a$10$3WRrCLMy/mA6A8VyKonWO.p2V1ZRUpm9ZSzjO583RKTEZOHujr8kK",
+    "password": "$2a$10$fVmjFdk4F90LgbqwKJXok.ODT5z1punE.rxyZIjqvOqaHg9/eU5JO",
     "role": "user",
-    "phone": "0903000003",
-    "address": "45 Nguyễn Huệ, Q.1, TP.HCM",
+    "phone": "0987654321",
+    "address": "78 Trần Phú, Đà Nẵng",
     "wishlist": [],
     "isBlocked": false,
     "isDeleted": false,
+    "__v": 0,
     "createdAt": {
-      "$date": "2026-12-13T19:41:20.294Z"
+      "$date": "2026-12-15T14:56:50.916Z"
     },
     "updatedAt": {
-      "$date": "2026-12-13T19:41:20.294Z"
-    },
-    "__v": 0
+      "$date": "2026-12-15T14:56:50.916Z"
+    }
   }
 ]

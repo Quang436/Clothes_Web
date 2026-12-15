@@ -98,9 +98,22 @@ export interface CartItem {
   quantity: number;
 }
 
+export type ProductSortOption = "newest" | "price_asc" | "price_desc" | "rating";
+
+export interface ProductListResponse {
+  products: Product[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
 export interface FilterOptions {
-  categories: Category[];
+  categories: Pick<Category, "_id" | "name" | "slug">[];
   sizes: string[];
+  brands: string[];
+  minPrice: number;
+  maxPrice: number;
   priceRange?: {
     min: number;
     max: number;

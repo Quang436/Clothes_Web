@@ -1,15 +1,15 @@
 import api from "../config/api";
 import { API_ENDPOINTS } from "../config/constant";
+import type { Category } from "../../types";
 
 export const categoryService = {
-  getAll: () => api.get(API_ENDPOINTS.CATEGORIES),
+  getAll: () => api.get<Category[]>(API_ENDPOINTS.CATEGORIES),
 
   create: (payload: { name: string; slug?: string }) =>
-    api.post(API_ENDPOINTS.CATEGORIES, payload),
+    api.post<Category>(API_ENDPOINTS.CATEGORIES, payload),
 
   update: (id: string, payload: { name?: string; slug?: string }) =>
-    api.put(`${API_ENDPOINTS.CATEGORIES}/${id}`, payload),
+    api.put<Category>(`${API_ENDPOINTS.CATEGORIES}/${id}`, payload),
 
   remove: (id: string) => api.delete(`${API_ENDPOINTS.CATEGORIES}/${id}`),
 };
-

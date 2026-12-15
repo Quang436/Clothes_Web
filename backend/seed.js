@@ -12,14 +12,18 @@ const connectDB = require("./src/config/database");
 const User = require("./src/models/User");
 const Category = require("./src/models/Category");
 const Product = require("./src/models/Product");
+const Invoice = require("./src/models/Invoice");
+const Review = require("./src/models/Review");
 
 const seed = async () => {
   try {
     await connectDB(config.MONGO_URI);
     console.log("Đã kết nối MongoDB. Bắt đầu khởi tạo dữ liệu mẫu...");
 
-    // Xóa dữ liệu cũ để tránh lỗi trùng lặp (unique email/slug) khi chạy lại seed
+    // Xóa sạch toàn bộ dữ liệu cũ (gồm cả Invoice & Review) để tránh dữ liệu mồ côi lệch _id
     await Promise.all([
+      Review.deleteMany({}),
+      Invoice.deleteMany({}),
       Product.deleteMany({}),
       Category.deleteMany({}),
       User.deleteMany({}),
@@ -282,10 +286,64 @@ const seed = async () => {
 
     const products = await Product.insertMany(productsData);
 
+    // 4. Tạo 2 hóa đơn mẫu đồng bộ với users & products vừa tạo để test Admin/Customer
+    const [, truongUser, duongUser] = users;
+    const invoices = await Invoice.insertMany([
+      {
+        user: {
+          id: truongUser._id,
+          name: truongUser.name,
+          email: truongUser.email,
+        },
+        items: [
+          {
+            product: {
+              id: products[0]._id,
+              name: products[0].name,
+              price: products[0].price,
+              image: products[0].image,
+            },
+            size: "L",
+            quantity: 2,
+          },
+        ],
+        totalAmount: products[0].price * 2,
+        status: "pending",
+        paymentMethod: "cod",
+        address: truongUser.address,
+        phoneNumber: truongUser.phone,
+      },
+      {
+        user: {
+          id: duongUser._id,
+          name: duongUser.name,
+          email: duongUser.email,
+        },
+        items: [
+          {
+            product: {
+              id: products[5]._id,
+              name: products[5].name,
+              price: products[5].price,
+              image: products[5].image,
+            },
+            size: "M",
+            quantity: 1,
+          },
+        ],
+        totalAmount: products[5].price,
+        status: "paid",
+        paymentMethod: "stripe",
+        address: duongUser.address,
+        phoneNumber: duongUser.phone,
+      },
+    ]);
+
     console.log("Seed dữ liệu thành công:", {
       users: users.length,
       categories: categories.length,
       products: products.length,
+      invoices: invoices.length,
     });
   } catch (error) {
     console.error("Seed error:", error.message);

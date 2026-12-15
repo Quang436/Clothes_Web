@@ -1,16 +1,58 @@
 [
   {
     "_id": {
-      "$oid": "6b1ef4e0e2a4b445b33efd3d"
+      "$oid": "6b21553258bc8b3e03c40d7c"
     },
     "name": "Áo thun",
     "slug": "ao-thun",
+    "__v": 0,
     "createdAt": {
-      "$date": "2026-12-13T19:41:20.299Z"
+      "$date": "2026-12-15T14:56:50.928Z"
     },
     "updatedAt": {
-      "$date": "2026-12-13T19:41:20.299Z"
+      "$date": "2026-12-15T14:56:50.928Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b21553258bc8b3e03c40d7d"
     },
-    "__v": 0
+    "name": "Áo sơ mi",
+    "slug": "ao-so-mi",
+    "__v": 0,
+    "createdAt": {
+      "$date": "2026-12-15T14:56:50.928Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-15T14:56:50.928Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b21553258bc8b3e03c40d7e"
+    },
+    "name": "Quần jeans",
+    "slug": "quan-jeans",
+    "__v": 0,
+    "createdAt": {
+      "$date": "2026-12-15T14:56:50.928Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-15T14:56:50.928Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b21553258bc8b3e03c40d7f"
+    },
+    "name": "Áo khoác",
+    "slug": "ao-khoac",
+    "__v": 0,
+    "createdAt": {
+      "$date": "2026-12-15T14:56:50.928Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-15T14:56:50.928Z"
+    }
   }
 ]

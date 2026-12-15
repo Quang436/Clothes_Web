@@ -1,5 +1,11 @@
 import api from "../config/api";
 import { API_ENDPOINTS } from "../config/constant";
+import type {
+  FilterOptions,
+  Product,
+  ProductListResponse,
+  ProductSortOption,
+} from "../../types";
 
 export interface ProductQueryParams {
   name?: string;
@@ -9,23 +15,24 @@ export interface ProductQueryParams {
   maxPrice?: number;
   page?: number;
   limit?: number;
+  sort?: ProductSortOption;
 }
 
 export const productService = {
   getAll: (params?: ProductQueryParams) =>
-    api.get(API_ENDPOINTS.PRODUCTS, { params }),
+    api.get<ProductListResponse>(API_ENDPOINTS.PRODUCTS, { params }),
 
-  getById: (id: string) => api.get(`${API_ENDPOINTS.PRODUCTS}/${id}`),
+  getById: (id: string) => api.get<Product>(`${API_ENDPOINTS.PRODUCTS}/${id}`),
 
-  getOptions: () => api.get(API_ENDPOINTS.OPTIONS),
+  getOptions: () => api.get<FilterOptions>(API_ENDPOINTS.OPTIONS),
 
   create: (formData: FormData) =>
-    api.post(API_ENDPOINTS.PRODUCTS, formData, {
+    api.post<Product>(API_ENDPOINTS.PRODUCTS, formData, {
       headers: { "Content-Type": "multipart/form-data" },
     }),
 
   update: (id: string, formData: FormData) =>
-    api.put(`${API_ENDPOINTS.PRODUCTS}/${id}`, formData, {
+    api.put<Product>(`${API_ENDPOINTS.PRODUCTS}/${id}`, formData, {
       headers: { "Content-Type": "multipart/form-data" },
     }),
 
@@ -33,4 +40,3 @@ export const productService = {
 
   hardDelete: (id: string) => api.delete(`${API_ENDPOINTS.PRODUCTS}/${id}`),
 };
-

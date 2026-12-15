@@ -1,80 +1,80 @@
 [
   {
     "_id": {
-      "$oid": "6b1ef4e0e2a4b445b33efd46"
+      "$oid": "6b21553258bc8b3e03c40d96"
     },
     "user": {
       "id": {
-        "$oid": "6b1ef4e0e2a4b445b33efd37"
+        "$oid": "6b21553258bc8b3e03c40d79"
       },
-      "name": "Nguyễn Văn Trường",
+      "name": "Trường",
       "email": "truong@clothesshop.com"
     },
     "items": [
       {
         "product": {
           "id": {
-            "$oid": "6b1ef4e0e2a4b445b33efd40"
+            "$oid": "6b21553258bc8b3e03c40d81"
           },
-          "name": "Áo thun Basic Cotton",
-          "price": 250000,
-          "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"
+          "name": "Áo Thun Cotton Basic Trắng",
+          "price": 199000,
+          "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
         },
         "size": "L",
         "quantity": 2
       }
     ],
-    "totalAmount": 500000,
+    "totalAmount": 398000,
     "status": "pending",
     "paymentMethod": "cod",
-    "address": "123 Lê Lợi, Q.1, TP.HCM",
-    "phoneNumber": "0902000002",
+    "address": "45 Lê Duẩn, Đà Nẵng",
+    "phoneNumber": "0912345678",
     "isDeleted": false,
+    "__v": 0,
     "createdAt": {
-      "$date": "2026-12-13T19:41:20.349Z"
+      "$date": "2026-12-15T14:56:50.959Z"
     },
     "updatedAt": {
-      "$date": "2026-12-13T19:41:20.349Z"
-    },
-    "__v": 0
+      "$date": "2026-12-15T14:56:50.959Z"
+    }
   },
   {
     "_id": {
-      "$oid": "6b1ef4e0e2a4b445b33efd47"
+      "$oid": "6b21553258bc8b3e03c40d97"
     },
     "user": {
       "id": {
-        "$oid": "6b1ef4e0e2a4b445b33efd3a"
+        "$oid": "6b21553258bc8b3e03c40d7a"
       },
-      "name": "Trần Minh Dương",
+      "name": "Dương",
       "email": "duong@clothesshop.com"
     },
     "items": [
       {
         "product": {
           "id": {
-            "$oid": "6b1ef4e0e2a4b445b33efd43"
+            "$oid": "6b21553258bc8b3e03c40d86"
           },
-          "name": "Áo sơ mi Oxford Trắng",
-          "price": 390000,
-          "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400"
+          "name": "Áo Sơ Mi Oxford Trắng Công Sở",
+          "price": 420000,
+          "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600"
         },
         "size": "M",
         "quantity": 1
       }
     ],
-    "totalAmount": 390000,
+    "totalAmount": 420000,
     "status": "paid",
     "paymentMethod": "stripe",
-    "address": "45 Nguyễn Huệ, Q.1, TP.HCM",
-    "phoneNumber": "0903000003",
+    "address": "78 Trần Phú, Đà Nẵng",
+    "phoneNumber": "0987654321",
     "isDeleted": false,
+    "__v": 0,
     "createdAt": {
-      "$date": "2026-12-13T19:41:20.349Z"
+      "$date": "2026-12-15T14:56:50.960Z"
     },
     "updatedAt": {
-      "$date": "2026-12-13T19:41:20.349Z"
-    },
-    "__v": 0
+      "$date": "2026-12-15T14:56:50.960Z"
+    }
   }
 ]
