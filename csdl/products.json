@@ -1,15 +1,15 @@
 [
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d81"
+      "$oid": "6b22c9cff4e1d7cea1502b1a"
     },
     "name": "Áo Thun Cotton Basic Trắng",
     "brand": "Coolmate",
     "price": 199000,
     "description": "Áo thun 100% cotton co giãn 4 chiều, thoáng mát, dễ phối đồ hằng ngày.",
-    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600",
+    "image": "/uploads/01-ao-thun-cotton-basic-trang.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7c"
+      "$oid": "6b22c9cff4e1d7cea1502b15"
     },
     "sizes": [
       "S",
@@ -23,23 +23,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.943Z"
+      "$date": "2026-12-16T17:26:40.011Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.943Z"
+      "$date": "2026-12-16T17:26:40.011Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d82"
+      "$oid": "6b22c9cff4e1d7cea1502b1b"
     },
     "name": "Áo Thun Oversize Đen Streetwear",
     "brand": "LocalBrand",
     "price": 259000,
     "description": "Form rộng trẻ trung, chất vải cotton định lượng 250gsm dày dặn, giữ form tốt.",
-    "image": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600",
+    "image": "/uploads/02-ao-thun-oversize-den-streetwear.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7c"
+      "$oid": "6b22c9cff4e1d7cea1502b15"
     },
     "sizes": [
       "M",
@@ -52,23 +52,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.943Z"
+      "$date": "2026-12-16T17:26:40.011Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.943Z"
+      "$date": "2026-12-16T17:26:40.011Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d83"
+      "$oid": "6b22c9cff4e1d7cea1502b1c"
     },
     "name": "Áo Thun Polo Pique Xanh Navy",
     "brand": "Uniqlo",
     "price": 349000,
     "description": "Áo polo cổ bẻ lịch sự, vải cá sấu thấm hút mồ hôi nhanh.",
-    "image": "https://images.unsplash.com/photo-1625910513413-5fc421e0fdfc?w=600",
+    "image": "/uploads/03-ao-thun-polo-pique-xanh-navy.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7c"
+      "$oid": "6b22c9cff4e1d7cea1502b15"
     },
     "sizes": [
       "S",
@@ -82,23 +82,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.943Z"
+      "$date": "2026-12-16T17:26:40.012Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.943Z"
+      "$date": "2026-12-16T17:26:40.012Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d84"
+      "$oid": "6b22c9cff4e1d7cea1502b1d"
     },
     "name": "Áo Thun Graphic In Hình Vintage",
     "brand": "DirtyCoins",
     "price": 290000,
     "description": "Họa tiết in lụa sắc nét không bong tróc, phong cách đường phố năng động.",
-    "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600",
+    "image": "/uploads/04-ao-thun-graphic-in-hinh-vintage.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7c"
+      "$oid": "6b22c9cff4e1d7cea1502b15"
     },
     "sizes": [
       "S",
@@ -111,23 +111,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.943Z"
+      "$date": "2026-12-16T17:26:40.012Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.943Z"
+      "$date": "2026-12-16T17:26:40.012Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d85"
+      "$oid": "6b22c9cff4e1d7cea1502b1e"
     },
     "name": "Áo Thun Tay Dài Waffle Xám",
     "brand": "Uniqlo",
     "price": 320000,
     "description": "Chất vải dệt tổ ong mềm nhẹ, phù hợp thời tiết mát mẻ thu đông.",
-    "image": "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600",
+    "image": "/uploads/05-ao-thun-tay-dai-waffle-xam.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7c"
+      "$oid": "6b22c9cff4e1d7cea1502b15"
     },
     "sizes": [
       "M",
@@ -140,23 +140,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.943Z"
+      "$date": "2026-12-16T17:26:40.012Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.943Z"
+      "$date": "2026-12-16T17:26:40.012Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d86"
+      "$oid": "6b22c9cff4e1d7cea1502b1f"
     },
     "name": "Áo Sơ Mi Oxford Trắng Công Sở",
     "brand": "Routine",
     "price": 420000,
     "description": "Thiết kế slim-fit tôn dáng, chất vải Oxford ít nhăn, dễ ủi.",
-    "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600",
+    "image": "/uploads/06-ao-so-mi-oxford-trang-cong-so.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7d"
+      "$oid": "6b22c9cff4e1d7cea1502b16"
     },
     "sizes": [
       "S",
@@ -170,23 +170,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.943Z"
+      "$date": "2026-12-16T17:26:40.012Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.943Z"
+      "$date": "2026-12-16T17:26:40.012Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d87"
+      "$oid": "6b22c9cff4e1d7cea1502b20"
     },
     "name": "Áo Sơ Mi Linen Tay Ngắn Be",
     "brand": "Uniqlo",
     "price": 390000,
     "description": "Chất liệu vải đũi tự nhiên mát mẻ, mang lại cảm giác thoải mái tối đa.",
-    "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600",
+    "image": "/uploads/07-ao-so-mi-linen-tay-ngan-be.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7d"
+      "$oid": "6b22c9cff4e1d7cea1502b16"
     },
     "sizes": [
       "S",
@@ -199,23 +199,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.943Z"
+      "$date": "2026-12-16T17:26:40.012Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.943Z"
+      "$date": "2026-12-16T17:26:40.012Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d88"
+      "$oid": "6b22c9cff4e1d7cea1502b21"
     },
     "name": "Áo Sơ Mi Flannel Kẻ Caro Đỏ Đen",
     "brand": "Zara",
     "price": 480000,
     "description": "Chất vải nỉ mỏng mềm mịn, có thể mặc đơn hoặc khoác ngoài áo thun.",
-    "image": "https://images.unsplash.com/photo-1589310243389-96a5483213a8?w=600",
+    "image": "/uploads/08-ao-so-mi-flannel-ke-caro-do-den.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7d"
+      "$oid": "6b22c9cff4e1d7cea1502b16"
     },
     "sizes": [
       "M",
@@ -228,23 +228,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d89"
+      "$oid": "6b22c9cff4e1d7cea1502b22"
     },
     "name": "Áo Sơ Mi Denim Xanh Nhạt",
     "brand": "Levi's",
     "price": 550000,
     "description": "Vải denim wash nhẹ bụi bặm, đường may chắc chắn, nút bấm kim loại.",
-    "image": "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=600",
+    "image": "/uploads/09-ao-so-mi-denim-xanh-nhat.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7d"
+      "$oid": "6b22c9cff4e1d7cea1502b16"
     },
     "sizes": [
       "M",
@@ -257,23 +257,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d8a"
+      "$oid": "6b22c9cff4e1d7cea1502b23"
     },
     "name": "Áo Sơ Mi Cổ Tàu Xanh Pastel",
     "brand": "Routine",
     "price": 410000,
     "description": "Kiểu cổ trụ hiện đại, phù hợp cả đi làm lẫn đi chơi cuối tuần.",
-    "image": "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600",
+    "image": "/uploads/10-ao-so-mi-co-tau-xanh-pastel.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7d"
+      "$oid": "6b22c9cff4e1d7cea1502b16"
     },
     "sizes": [
       "S",
@@ -287,23 +287,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d8b"
+      "$oid": "6b22c9cff4e1d7cea1502b24"
     },
     "name": "Quần Jeans Slim Fit Xanh Đậm",
     "brand": "Levi's",
     "price": 690000,
     "description": "Form ôm vừa vặn, chất denim co giãn nhẹ giúp vận động thoải mái.",
-    "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600",
+    "image": "/uploads/11-quan-jeans-slim-fit-xanh-dam.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7e"
+      "$oid": "6b22c9cff4e1d7cea1502b17"
     },
     "sizes": [
       "29",
@@ -318,23 +318,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d8c"
+      "$oid": "6b22c9cff4e1d7cea1502b25"
     },
     "name": "Quần Jeans Ống Suông Baggy Xanh Nhạt",
     "brand": "Zara",
     "price": 620000,
     "description": "Dáng quần ống rộng chuẩn xu hướng, hack dáng cực tốt.",
-    "image": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600",
+    "image": "/uploads/12-quan-jeans-ong-suong-baggy-xanh-nhat.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7e"
+      "$oid": "6b22c9cff4e1d7cea1502b17"
     },
     "sizes": [
       "28",
@@ -349,23 +349,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d8d"
+      "$oid": "6b22c9cff4e1d7cea1502b26"
     },
     "name": "Quần Jeans Đen Trơn Basic",
     "brand": "Routine",
     "price": 540000,
     "description": "Màu đen bền màu sau nhiều lần giặt, dễ phối với mọi loại áo.",
-    "image": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600",
+    "image": "/uploads/13-quan-jeans-den-tron-basic.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7e"
+      "$oid": "6b22c9cff4e1d7cea1502b17"
     },
     "sizes": [
       "29",
@@ -379,23 +379,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d8e"
+      "$oid": "6b22c9cff4e1d7cea1502b27"
     },
     "name": "Quần Jeans Rách Gối Cá Tính",
     "brand": "LocalBrand",
     "price": 580000,
     "description": "Chi tiết mài rách tự nhiên, phong cách năng động, nổi bật.",
-    "image": "https://images.unsplash.com/photo-1582552938357-32b906df40cb?w=600",
+    "image": "/uploads/14-quan-jeans-rach-goi-ca-tinh.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7e"
+      "$oid": "6b22c9cff4e1d7cea1502b17"
     },
     "sizes": [
       "29",
@@ -409,23 +409,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d8f"
+      "$oid": "6b22c9cff4e1d7cea1502b28"
     },
     "name": "Quần Jeans Ống Đứng Straight Xám Khói",
     "brand": "Levi's",
     "price": 650000,
     "description": "Màu xám khói wash vintage độc đáo, chất vải 100% cotton đứng form.",
-    "image": "https://images.unsplash.com/photo-1604176354204-9268737828e4?w=600",
+    "image": "/uploads/15-quan-jeans-ong-dung-straight-xam-khoi.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7e"
+      "$oid": "6b22c9cff4e1d7cea1502b17"
     },
     "sizes": [
       "29",
@@ -440,23 +440,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d90"
+      "$oid": "6b22c9d0f4e1d7cea1502b29"
     },
     "name": "Áo Khoác Bomber Kaki Xanh Rêu",
     "brand": "Zara",
     "price": 790000,
     "description": "Thiết kế bomber cổ điển, lớp lót dù mềm mịn, cản gió tốt.",
-    "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600",
+    "image": "/uploads/16-ao-khoac-bomber-kaki-xanh-reu.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7f"
+      "$oid": "6b22c9cff4e1d7cea1502b18"
     },
     "sizes": [
       "M",
@@ -469,23 +469,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d91"
+      "$oid": "6b22c9d0f4e1d7cea1502b2a"
     },
     "name": "Áo Khoác Denim Trucker Xanh Cổ Điển",
     "brand": "Levi's",
     "price": 890000,
     "description": "Áo khoác bò dày dặn, 4 túi tiện lợi, càng mặc càng đẹp.",
-    "image": "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=600",
+    "image": "/uploads/17-ao-khoac-denim-trucker-xanh-co-dien.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7f"
+      "$oid": "6b22c9cff4e1d7cea1502b18"
     },
     "sizes": [
       "S",
@@ -499,23 +499,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d92"
+      "$oid": "6b22c9d0f4e1d7cea1502b2b"
     },
     "name": "Áo Khoác Hoodie Zip Nỉ Bông Xám",
     "brand": "Coolmate",
     "price": 490000,
     "description": "Chất nỉ bông giữ ấm tốt, khóa kéo kim loại mượt, có mũ 2 lớp.",
-    "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600",
+    "image": "/uploads/18-ao-khoac-hoodie-zip-ni-bong-xam.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7f"
+      "$oid": "6b22c9cff4e1d7cea1502b18"
     },
     "sizes": [
       "S",
@@ -529,23 +529,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d93"
+      "$oid": "6b22c9d0f4e1d7cea1502b2c"
     },
     "name": "Áo Khoác Dù Chống Nước Đen",
     "brand": "Uniqlo",
     "price": 590000,
     "description": "Vải dù trượt nước nhẹ, chống tia UV, gọn nhẹ dễ gấp mang theo.",
-    "image": "https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=600",
+    "image": "/uploads/19-ao-khoac-du-chong-nuoc-den.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7f"
+      "$oid": "6b22c9cff4e1d7cea1502b18"
     },
     "sizes": [
       "M",
@@ -558,23 +558,23 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d94"
+      "$oid": "6b22c9d0f4e1d7cea1502b2d"
     },
     "name": "Áo Khoác Blazer Casual Nâu Tây",
     "brand": "Routine",
     "price": 950000,
     "description": "Form rộng vừa phải kiểu Hàn Quốc, chất vải tuyết mưa đứng dáng, lịch lãm.",
-    "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600",
+    "image": "/uploads/20-ao-khoac-blazer-casual-nau-tay.jpg",
     "category": {
-      "$oid": "6b21553258bc8b3e03c40d7f"
+      "$oid": "6b22c9cff4e1d7cea1502b18"
     },
     "sizes": [
       "M",
@@ -587,10 +587,10 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.944Z"
+      "$date": "2026-12-16T17:26:40.013Z"
     }
   }
 ]

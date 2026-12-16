@@ -1,11 +1,11 @@
 [
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d96"
+      "$oid": "6b22c9d0f4e1d7cea1502b2f"
     },
     "user": {
       "id": {
-        "$oid": "6b21553258bc8b3e03c40d79"
+        "$oid": "6b22c9cff4e1d7cea1502b12"
       },
       "name": "Trường",
       "email": "truong@clothesshop.com"
@@ -14,11 +14,11 @@
       {
         "product": {
           "id": {
-            "$oid": "6b21553258bc8b3e03c40d81"
+            "$oid": "6b22c9cff4e1d7cea1502b1a"
           },
           "name": "Áo Thun Cotton Basic Trắng",
           "price": 199000,
-          "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
+          "image": "/uploads/01-ao-thun-cotton-basic-trang.jpg"
         },
         "size": "L",
         "quantity": 2
@@ -32,19 +32,19 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.959Z"
+      "$date": "2026-12-16T17:26:40.037Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.959Z"
+      "$date": "2026-12-16T17:26:40.037Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b21553258bc8b3e03c40d97"
+      "$oid": "6b22c9d0f4e1d7cea1502b30"
     },
     "user": {
       "id": {
-        "$oid": "6b21553258bc8b3e03c40d7a"
+        "$oid": "6b22c9cff4e1d7cea1502b13"
       },
       "name": "Dương",
       "email": "duong@clothesshop.com"
@@ -53,11 +53,11 @@
       {
         "product": {
           "id": {
-            "$oid": "6b21553258bc8b3e03c40d86"
+            "$oid": "6b22c9cff4e1d7cea1502b1f"
           },
           "name": "Áo Sơ Mi Oxford Trắng Công Sở",
           "price": 420000,
-          "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600"
+          "image": "/uploads/06-ao-so-mi-oxford-trang-cong-so.jpg"
         },
         "size": "M",
         "quantity": 1
@@ -71,10 +71,10 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-15T14:56:50.960Z"
+      "$date": "2026-12-16T17:26:40.038Z"
     },
     "updatedAt": {
-      "$date": "2026-12-15T14:56:50.960Z"
+      "$date": "2026-12-16T17:26:40.038Z"
     }
   }
 ]
