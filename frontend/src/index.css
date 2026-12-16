@@ -65,6 +65,24 @@ body {
     margin-inline: auto;
   }
 
+  .store-filter-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #d4d4d4 transparent;
+  }
+
+  .store-filter-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .store-filter-scroll::-webkit-scrollbar-thumb {
+    background-color: #d4d4d4;
+    border-radius: 9999px;
+  }
+
+  .store-filter-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
   .store-wordmark,
   .store-heading,
   .store-subheading {

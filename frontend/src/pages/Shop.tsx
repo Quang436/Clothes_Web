@@ -108,8 +108,11 @@ export default function Shop() {
   return (
     <>
       <h1 className="store-heading tw-mb-8 tw-text-center md:tw-mb-14">Cửa hàng</h1>
-      <div className="tw-grid tw-gap-7 lg:tw-grid-cols-[15rem_1fr] lg:tw-gap-12">
-        <aside aria-label="Bộ lọc" className="tw-space-y-5 lg:tw-space-y-8">
+      <div className="tw-grid tw-gap-7 lg:tw-grid-cols-[15.5rem_1fr] lg:tw-items-start lg:tw-gap-12">
+        <aside
+          aria-label="Bộ lọc"
+          className="store-filter-scroll tw-space-y-5 lg:tw-sticky lg:tw-top-32 lg:tw-max-h-[calc(100vh-9rem)] lg:tw-space-y-7 lg:tw-overflow-y-auto lg:tw-pr-2"
+        >
           <div className="tw-relative">
             <Search size={18} aria-hidden="true" className="tw-absolute tw-left-3 tw-top-3 tw-text-muted-foreground" />
             <Input
