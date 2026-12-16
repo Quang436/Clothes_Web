@@ -84,6 +84,8 @@ const seed = async () => {
         image: "/uploads/01-ao-thun-cotton-basic-trang.jpg",
         category: catMap["ao-thun"],
         sizes: ["S", "M", "L", "XL"],
+        color: "Trắng",
+        ageGroup: "18 - 25",
         quantity: 50,
       },
       {
@@ -94,6 +96,8 @@ const seed = async () => {
         image: "/uploads/02-ao-thun-oversize-den-streetwear.jpg",
         category: catMap["ao-thun"],
         sizes: ["M", "L", "XL"],
+        color: "Đen",
+        ageGroup: "18 - 25",
         quantity: 40,
       },
       {
@@ -104,6 +108,8 @@ const seed = async () => {
         image: "/uploads/03-ao-thun-polo-pique-xanh-navy.jpg",
         category: catMap["ao-thun"],
         sizes: ["S", "M", "L", "XL"],
+        color: "Xanh navy",
+        ageGroup: "Trên 35",
         quantity: 35,
       },
       {
@@ -114,6 +120,8 @@ const seed = async () => {
         image: "/uploads/04-ao-thun-graphic-in-hinh-vintage.jpg",
         category: catMap["ao-thun"],
         sizes: ["S", "M", "L"],
+        color: "Đen",
+        ageGroup: "Dưới 18",
         quantity: 28,
       },
       {
@@ -124,6 +132,8 @@ const seed = async () => {
         image: "/uploads/05-ao-thun-tay-dai-waffle-xam.jpg",
         category: catMap["ao-thun"],
         sizes: ["M", "L", "XL"],
+        color: "Xám",
+        ageGroup: "26 - 35",
         quantity: 30,
       },
 
@@ -136,6 +146,8 @@ const seed = async () => {
         image: "/uploads/06-ao-so-mi-oxford-trang-cong-so.jpg",
         category: catMap["ao-so-mi"],
         sizes: ["S", "M", "L", "XL"],
+        color: "Trắng",
+        ageGroup: "26 - 35",
         quantity: 45,
       },
       {
@@ -146,6 +158,8 @@ const seed = async () => {
         image: "/uploads/07-ao-so-mi-linen-tay-ngan-be.jpg",
         category: catMap["ao-so-mi"],
         sizes: ["S", "M", "L"],
+        color: "Be",
+        ageGroup: "26 - 35",
         quantity: 32,
       },
       {
@@ -156,6 +170,8 @@ const seed = async () => {
         image: "/uploads/08-ao-so-mi-flannel-ke-caro-do-den.jpg",
         category: catMap["ao-so-mi"],
         sizes: ["M", "L", "XL"],
+        color: "Đỏ",
+        ageGroup: "18 - 25",
         quantity: 25,
       },
       {
@@ -166,6 +182,8 @@ const seed = async () => {
         image: "/uploads/09-ao-so-mi-denim-xanh-nhat.jpg",
         category: catMap["ao-so-mi"],
         sizes: ["M", "L", "XL"],
+        color: "Xanh dương",
+        ageGroup: "18 - 25",
         quantity: 20,
       },
       {
@@ -176,6 +194,8 @@ const seed = async () => {
         image: "/uploads/10-ao-so-mi-co-tau-xanh-pastel.jpg",
         category: catMap["ao-so-mi"],
         sizes: ["S", "M", "L", "XL"],
+        color: "Xanh dương",
+        ageGroup: "26 - 35",
         quantity: 38,
       },
 
@@ -188,6 +208,8 @@ const seed = async () => {
         image: "/uploads/11-quan-jeans-slim-fit-xanh-dam.jpg",
         category: catMap["quan-jeans"],
         sizes: ["29", "30", "31", "32", "34"],
+        color: "Xanh navy",
+        ageGroup: "26 - 35",
         quantity: 40,
       },
       {
@@ -198,6 +220,8 @@ const seed = async () => {
         image: "/uploads/12-quan-jeans-ong-suong-baggy-xanh-nhat.jpg",
         category: catMap["quan-jeans"],
         sizes: ["28", "29", "30", "31", "32"],
+        color: "Xanh dương",
+        ageGroup: "Dưới 18",
         quantity: 35,
       },
       {
@@ -208,6 +232,8 @@ const seed = async () => {
         image: "/uploads/13-quan-jeans-den-tron-basic.jpg",
         category: catMap["quan-jeans"],
         sizes: ["29", "30", "31", "32"],
+        color: "Đen",
+        ageGroup: "26 - 35",
         quantity: 45,
       },
       {
@@ -218,6 +244,8 @@ const seed = async () => {
         image: "/uploads/14-quan-jeans-rach-goi-ca-tinh.jpg",
         category: catMap["quan-jeans"],
         sizes: ["29", "30", "31", "32"],
+        color: "Xanh dương",
+        ageGroup: "18 - 25",
         quantity: 22,
       },
       {
@@ -228,6 +256,8 @@ const seed = async () => {
         image: "/uploads/15-quan-jeans-ong-dung-straight-xam-khoi.jpg",
         category: catMap["quan-jeans"],
         sizes: ["29", "30", "31", "32", "34"],
+        color: "Xám",
+        ageGroup: "Trên 35",
         quantity: 30,
       },
 
@@ -240,6 +270,8 @@ const seed = async () => {
         image: "/uploads/16-ao-khoac-bomber-kaki-xanh-reu.jpg",
         category: catMap["ao-khoac"],
         sizes: ["M", "L", "XL"],
+        color: "Xanh rêu",
+        ageGroup: "18 - 25",
         quantity: 25,
       },
       {
@@ -250,6 +282,8 @@ const seed = async () => {
         image: "/uploads/17-ao-khoac-denim-trucker-xanh-co-dien.jpg",
         category: catMap["ao-khoac"],
         sizes: ["S", "M", "L", "XL"],
+        color: "Xanh navy",
+        ageGroup: "18 - 25",
         quantity: 20,
       },
       {
@@ -260,6 +294,8 @@ const seed = async () => {
         image: "/uploads/18-ao-khoac-hoodie-zip-ni-bong-xam.jpg",
         category: catMap["ao-khoac"],
         sizes: ["S", "M", "L", "XL"],
+        color: "Xám",
+        ageGroup: "Dưới 18",
         quantity: 40,
       },
       {
@@ -270,6 +306,8 @@ const seed = async () => {
         image: "/uploads/19-ao-khoac-du-chong-nuoc-den.jpg",
         category: catMap["ao-khoac"],
         sizes: ["M", "L", "XL"],
+        color: "Đen",
+        ageGroup: "Trên 35",
         quantity: 35,
       },
       {
@@ -280,6 +318,8 @@ const seed = async () => {
         image: "/uploads/20-ao-khoac-blazer-casual-nau-tay.jpg",
         category: catMap["ao-khoac"],
         sizes: ["M", "L", "XL"],
+        color: "Nâu",
+        ageGroup: "Trên 35",
         quantity: 18,
       },
     ];

@@ -13,6 +13,7 @@ import type { ColumnsType } from "antd/es/table";
 import type { AxiosError } from "axios";
 import { Pencil, Plus, RefreshCw, Star, Trash2 } from "lucide-react";
 import type { Category, Product } from "../../types";
+import { PRODUCT_COLOR_SWATCHES } from "../../core/config/constant";
 import { productService } from "../../core/services/product.service";
 import { categoryService } from "../../core/services/category.service";
 import ModalFormProduct from "../../components/features/ModalFormProduct";
@@ -120,6 +121,21 @@ const ManageProduct: React.FC = () => {
             </div>
             <div className="tw-text-xs tw-text-muted-foreground">
               {record.brand}
+              {record.color && (
+                <span className="tw-ml-2 tw-inline-flex tw-items-center tw-gap-1">
+                  ·
+                  {PRODUCT_COLOR_SWATCHES[record.color] && (
+                    <span
+                      className="tw-inline-block tw-size-2.5 tw-rounded-full tw-border tw-border-neutral-300"
+                      style={{ backgroundColor: PRODUCT_COLOR_SWATCHES[record.color] }}
+                    />
+                  )}
+                  {record.color}
+                </span>
+              )}
+              {record.ageGroup && (
+                <span className="tw-ml-1.5">· {record.ageGroup}</span>
+              )}
             </div>
           </div>
         </div>

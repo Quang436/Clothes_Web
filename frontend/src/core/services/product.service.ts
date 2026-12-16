@@ -11,6 +11,8 @@ export interface ProductQueryParams {
   name?: string;
   category?: string;
   size?: string;
+  color?: string;
+  ageGroup?: string;
   minPrice?: number;
   maxPrice?: number;
   page?: number;

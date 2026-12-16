@@ -46,13 +46,15 @@ const parseSizes = (rawSizes) => {
   return [];
 };
 
-// GET /api/products?name=&category=&size=&minPrice=&maxPrice=&page=&limit=&sort=
+// GET /api/products?name=&category=&size=&color=&ageGroup=&minPrice=&maxPrice=&page=&limit=&sort=
 const getProducts = async (req, res) => {
   try {
     const {
       name,
       category,
       size,
+      color,
+      ageGroup,
       minPrice,
       maxPrice,
       page = 1,
@@ -91,6 +93,16 @@ const getProducts = async (req, res) => {
     // Lọc theo size
     if (size && size.trim()) {
       filter.sizes = size.trim();
+    }
+
+    // Lọc theo màu sắc
+    if (color && color.trim()) {
+      filter.color = color.trim();
+    }
+
+    // Lọc theo độ tuổi
+    if (ageGroup && ageGroup.trim()) {
+      filter.ageGroup = ageGroup.trim();
     }
 
     // Lọc theo khoảng giá
@@ -165,8 +177,17 @@ const getProductById = async (req, res) => {
 // POST /api/products (Admin - multipart có ảnh hoặc URL ảnh)
 const createProduct = async (req, res, next) => {
   try {
-    const { name, brand, price, description = "", category, sizes, quantity = 0 } =
-      req.body || {};
+    const {
+      name,
+      brand,
+      price,
+      description = "",
+      category,
+      sizes,
+      color = "",
+      ageGroup = "",
+      quantity = 0,
+    } = req.body || {};
 
     if (!name || !String(name).trim()) {
       return res.status(400).json({ error: "Vui lòng nhập tên sản phẩm" });
@@ -211,6 +232,8 @@ const createProduct = async (req, res, next) => {
       image: imagePath,
       category: existingCategory._id,
       sizes: parsedSizes.length > 0 ? parsedSizes : ["M", "L"],
+      color: String(color || "").trim(),
+      ageGroup: String(ageGroup || "").trim(),
       quantity: Math.floor(numericQty),
     });
 
@@ -234,7 +257,17 @@ const updateProduct = async (req, res, next) => {
       return res.status(404).json({ error: "Không tìm thấy sản phẩm" });
     }
 
-    const { name, brand, price, description, category, sizes, quantity } = req.body || {};
+    const {
+      name,
+      brand,
+      price,
+      description,
+      category,
+      sizes,
+      color,
+      ageGroup,
+      quantity,
+    } = req.body || {};
 
     if (name !== undefined) {
       const trimmedName = String(name).trim();
@@ -285,6 +318,14 @@ const updateProduct = async (req, res, next) => {
 
     if (sizes !== undefined) {
       product.sizes = parseSizes(sizes);
+    }
+
+    if (color !== undefined) {
+      product.color = String(color).trim();
+    }
+
+    if (ageGroup !== undefined) {
+      product.ageGroup = String(ageGroup).trim();
     }
 
     if (req.file) {

@@ -33,19 +33,21 @@ export function useStoreQuery<T>(
 }
 
 export function useProducts({
-  category, name, size, page = 1, limit = 12,
-}: Pick<ProductQueryParams, "category" | "name" | "size" | "page" | "limit">) {
+  category, name, size, color, ageGroup, page = 1, limit = 12,
+}: Pick<ProductQueryParams, "category" | "name" | "size" | "color" | "ageGroup" | "page" | "limit">) {
   const search = name?.trim() || undefined;
   const load = useCallback(
     (signal: AbortSignal) => productService.getAll({
       category: category || undefined,
       name: search,
       size: size || undefined,
+      color: color || undefined,
+      ageGroup: ageGroup || undefined,
       page,
       limit,
       sort: "newest",
     }, signal),
-    [category, search, size, page, limit]
+    [category, search, size, color, ageGroup, page, limit]
   );
 
   return useStoreQuery(load, search ? 300 : 0);

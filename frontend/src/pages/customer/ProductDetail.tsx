@@ -9,6 +9,7 @@ import ProductPurchase from "@/components/features/product/ProductPurchase";
 import WishlistButton from "@/components/features/product/WishlistButton";
 import StoreQueryStatus from "@/components/features/product/StoreQueryStatus";
 import ReviewSection from "@/components/features/ReviewSection";
+import { PRODUCT_COLOR_SWATCHES } from "@/core/config/constant";
 import { useStoreQuery } from "@/core/hooks/useStoreQuery";
 import { productService } from "@/core/services/product.service";
 
@@ -56,6 +57,29 @@ export default function ProductDetail() {
             <WishlistButton productId={product._id} />
           </div>
           <PriceDisplay amount={product.price} className="tw-mt-5 tw-block tw-text-2xl tw-text-black" />
+          {(product.color || product.ageGroup) && (
+            <div className="tw-mt-4 tw-flex tw-flex-wrap tw-items-center tw-gap-4 tw-text-sm tw-text-muted-foreground">
+              {product.color && (
+                <span className="tw-inline-flex tw-items-center tw-gap-2">
+                  <span>Màu sắc:</span>
+                  {PRODUCT_COLOR_SWATCHES[product.color] && (
+                    <span
+                      aria-hidden="true"
+                      className="tw-inline-block tw-size-3.5 tw-rounded-full tw-border tw-border-neutral-300"
+                      style={{ backgroundColor: PRODUCT_COLOR_SWATCHES[product.color] }}
+                    />
+                  )}
+                  <strong className="tw-font-medium tw-text-foreground">{product.color}</strong>
+                </span>
+              )}
+              {product.ageGroup && (
+                <span className="tw-inline-flex tw-items-center tw-gap-1.5">
+                  <span>Độ tuổi:</span>
+                  <strong className="tw-font-medium tw-text-foreground">{product.ageGroup}</strong>
+                </span>
+              )}
+            </div>
+          )}
           {product.description && (
             <p className="tw-mb-0 tw-mt-4 tw-whitespace-pre-line tw-break-words tw-text-sm tw-leading-7 tw-text-muted-foreground">
               {product.description}

@@ -43,6 +43,8 @@ export interface Product {
   image: string;
   category: Category | string;
   sizes: string[];
+  color?: string;
+  ageGroup?: string;
   quantity: number;
   averageRating: number;
   numReviews: number;
@@ -112,6 +114,8 @@ export interface ProductListResponse {
 export interface FilterOptions {
   categories: Pick<Category, "_id" | "name" | "slug">[];
   sizes: string[];
+  colors: string[];
+  ageGroups: string[];
   brands: string[];
   minPrice: number;
   maxPrice: number;

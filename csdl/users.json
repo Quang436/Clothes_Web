@@ -1,11 +1,11 @@
 [
   {
     "_id": {
-      "$oid": "6b22c9cff4e1d7cea1502b11"
+      "$oid": "6b22da81509730139d8c423d"
     },
     "name": "Quản trị viên",
     "email": "admin@clothesshop.com",
-    "password": "$2a$10$GriHwaQb1Q41DoKGiqQu2uPzP/gRyqZWU88otdzqFulILBCsE0mni",
+    "password": "$2a$10$8f.YDIbFwjzvD9WhMp9i4O/JjnGLrthdRADYw9.UWfl8YOE.KbcFm",
     "role": "admin",
     "phone": "0901234567",
     "address": "123 Nguyễn Văn Linh, Đà Nẵng",
@@ -14,19 +14,19 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-16T17:26:39.970Z"
+      "$date": "2026-12-16T18:37:53.819Z"
     },
     "updatedAt": {
-      "$date": "2026-12-16T17:26:39.970Z"
+      "$date": "2026-12-16T18:37:53.819Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b22c9cff4e1d7cea1502b12"
+      "$oid": "6b22da81509730139d8c423e"
     },
     "name": "Trường",
     "email": "truong@clothesshop.com",
-    "password": "$2a$10$MJiFoznRIYvJRmAT5rNOC.P/qiA.GK7r7n1tbExbSrriYPKAZDVtO",
+    "password": "$2a$10$KThwd6Ztv6l.XLTfYKgKJOkXZAQVJ.W.ROXI1C9Qpcu9UoDtt2OQ6",
     "role": "user",
     "phone": "0912345678",
     "address": "45 Lê Duẩn, Đà Nẵng",
@@ -35,19 +35,19 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-16T17:26:39.974Z"
+      "$date": "2026-12-16T18:37:53.821Z"
     },
     "updatedAt": {
-      "$date": "2026-12-16T17:26:39.974Z"
+      "$date": "2026-12-16T18:37:53.821Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b22c9cff4e1d7cea1502b13"
+      "$oid": "6b22da81509730139d8c423f"
     },
     "name": "Dương",
     "email": "duong@clothesshop.com",
-    "password": "$2a$10$MJiFoznRIYvJRmAT5rNOC.P/qiA.GK7r7n1tbExbSrriYPKAZDVtO",
+    "password": "$2a$10$KThwd6Ztv6l.XLTfYKgKJOkXZAQVJ.W.ROXI1C9Qpcu9UoDtt2OQ6",
     "role": "user",
     "phone": "0987654321",
     "address": "78 Trần Phú, Đà Nẵng",
@@ -56,10 +56,10 @@
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-16T17:26:39.974Z"
+      "$date": "2026-12-16T18:37:53.822Z"
     },
     "updatedAt": {
-      "$date": "2026-12-16T17:26:39.974Z"
+      "$date": "2026-12-16T18:37:53.822Z"
     }
   }
 ]

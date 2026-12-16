@@ -36,6 +36,16 @@ const productSchema = new mongoose.Schema(
         trim: true,
       },
     ],
+    color: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    ageGroup: {
+      type: String,
+      trim: true,
+      default: "",
+    },
     quantity: {
       type: Number,
       required: true,

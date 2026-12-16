@@ -13,6 +13,7 @@ import type { UploadFile } from "antd/es/upload/interface";
 import type { AxiosError } from "axios";
 import { Upload as UploadIcon } from "lucide-react";
 import type { Category, Product } from "../../types";
+import { AGE_GROUPS, PRODUCT_COLORS, PRODUCT_COLOR_SWATCHES } from "../../core/config/constant";
 import { productService } from "../../core/services/product.service";
 import { resolveImageUrl } from "../../core/config/api";
 
@@ -31,6 +32,8 @@ interface ProductFormValues {
   price: number;
   quantity: number;
   sizes: string[];
+  color?: string;
+  ageGroup?: string;
   description?: string;
   imageUrl?: string;
 }
@@ -78,6 +81,8 @@ const ModalFormProduct: React.FC<ModalFormProductProps> = ({
         price: editingProduct.price,
         quantity: editingProduct.quantity,
         sizes: editingProduct.sizes || [],
+        color: editingProduct.color || undefined,
+        ageGroup: editingProduct.ageGroup || undefined,
         description: editingProduct.description || "",
         imageUrl: editingProduct.image || "",
       });
@@ -111,6 +116,8 @@ const ModalFormProduct: React.FC<ModalFormProductProps> = ({
       formData.append("price", String(values.price));
       formData.append("quantity", String(values.quantity));
       formData.append("sizes", JSON.stringify(values.sizes || []));
+      formData.append("color", (values.color || "").trim());
+      formData.append("ageGroup", (values.ageGroup || "").trim());
       formData.append("description", (values.description || "").trim());
 
       if (rawFile) {
@@ -253,6 +260,39 @@ const ModalFormProduct: React.FC<ModalFormProductProps> = ({
             options={DEFAULT_SIZE_OPTIONS.map((s) => ({ value: s, label: s }))}
           />
         </Form.Item>
+
+        <div className="tw-grid tw-gap-x-4 md:tw-grid-cols-2">
+          <Form.Item label="Màu sắc" name="color">
+            <Select
+              allowClear
+              showSearch
+              placeholder="Chọn màu sắc"
+              options={PRODUCT_COLORS.map((c) => ({
+                value: c,
+                label: (
+                  <span className="tw-inline-flex tw-items-center tw-gap-2">
+                    <span
+                      className="tw-inline-block tw-size-3 tw-rounded-full tw-border tw-border-neutral-300"
+                      style={{ backgroundColor: PRODUCT_COLOR_SWATCHES[c] }}
+                    />
+                    <span>{c}</span>
+                  </span>
+                ),
+              }))}
+            />
+          </Form.Item>
+
+          <Form.Item label="Độ tuổi phù hợp" name="ageGroup">
+            <Select
+              allowClear
+              placeholder="Chọn nhóm độ tuổi"
+              options={AGE_GROUPS.map((age) => ({
+                value: age,
+                label: age,
+              }))}
+            />
+          </Form.Item>
+        </div>
 
         <Form.Item label="Mô tả sản phẩm" name="description">
           <Input.TextArea

@@ -27,3 +27,19 @@ export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
   stripe: "Thanh toán trực tuyến (Stripe)",
 };
 
+export const PRODUCT_COLOR_SWATCHES: Record<string, string> = {
+  "Trắng": "#ffffff",
+  "Đen": "#171717",
+  "Xám": "#8c8c8c",
+  "Be": "#dfd3c3",
+  "Nâu": "#7c5840",
+  "Đỏ": "#b83232",
+  "Xanh dương": "#4a7ab5",
+  "Xanh navy": "#1e3a5f",
+  "Xanh rêu": "#4d6b53",
+};
+
+export const PRODUCT_COLORS = Object.keys(PRODUCT_COLOR_SWATCHES);
+
+export const AGE_GROUPS = ["Dưới 18", "18 - 25", "26 - 35", "Trên 35"] as const;
+
