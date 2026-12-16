@@ -14,14 +14,16 @@ const Category = require("./src/models/Category");
 const Product = require("./src/models/Product");
 const Invoice = require("./src/models/Invoice");
 const Review = require("./src/models/Review");
+const Coupon = require("./src/models/Coupon");
 
 const seed = async () => {
   try {
     await connectDB(config.MONGO_URI);
     console.log("Đã kết nối MongoDB. Bắt đầu khởi tạo dữ liệu mẫu...");
 
-    // Xóa sạch toàn bộ dữ liệu cũ (gồm cả Invoice & Review) để tránh dữ liệu mồ côi lệch _id
+    // Xóa sạch toàn bộ dữ liệu cũ để tránh dữ liệu mồ côi lệch _id
     await Promise.all([
+      Coupon.deleteMany({}),
       Review.deleteMany({}),
       Invoice.deleteMany({}),
       Product.deleteMany({}),
@@ -327,7 +329,7 @@ const seed = async () => {
     const products = await Product.insertMany(productsData);
 
     // 4. Tạo 2 hóa đơn mẫu đồng bộ với users & products vừa tạo để test Admin/Customer
-    const [, truongUser, duongUser] = users;
+    const [adminUser, truongUser, duongUser] = users;
     const invoices = await Invoice.insertMany([
       {
         user: {
@@ -347,9 +349,13 @@ const seed = async () => {
             quantity: 2,
           },
         ],
+        subtotal: products[0].price * 2,
+        discountAmount: 0,
+        couponCode: "",
         totalAmount: products[0].price * 2,
         status: "pending",
         paymentMethod: "cod",
+        recipientName: truongUser.name,
         address: truongUser.address,
         phoneNumber: truongUser.phone,
       },
@@ -371,11 +377,107 @@ const seed = async () => {
             quantity: 1,
           },
         ],
+        subtotal: products[5].price,
+        discountAmount: 0,
+        couponCode: "",
         totalAmount: products[5].price,
         status: "paid",
         paymentMethod: "stripe",
+        recipientName: duongUser.name,
         address: duongUser.address,
         phoneNumber: duongUser.phone,
+      },
+    ]);
+
+    // 5. Tạo 6 đánh giá mẫu và đồng bộ điểm trung bình trên Product
+    const reviewsData = [
+      {
+        user: truongUser._id,
+        product: products[0]._id,
+        rating: 5,
+        comment: "Vải cotton mềm mát, form mặc rất vừa người, giao hàng nhanh.",
+      },
+      {
+        user: duongUser._id,
+        product: products[0]._id,
+        rating: 4,
+        comment: "Áo đẹp, đường may gọn gàng, giá hợp lý so với chất lượng.",
+      },
+      {
+        user: truongUser._id,
+        product: products[1]._id,
+        rating: 5,
+        comment: "Chất vải dày dặn 250gsm, mặc lên đứng form streetwear rất ưng.",
+      },
+      {
+        user: duongUser._id,
+        product: products[5]._id,
+        rating: 5,
+        comment: "Áo sơ mi Oxford mặc đi làm lịch sự, ít nhăn, đúng size.",
+      },
+      {
+        user: truongUser._id,
+        product: products[10]._id,
+        rating: 4,
+        comment: "Quần jeans co giãn nhẹ thoải mái, màu xanh đậm dễ phối áo.",
+      },
+      {
+        user: adminUser._id,
+        product: products[19]._id,
+        rating: 5,
+        comment: "Blazer nâu tây lên dáng rất sang, chất vải đứng form.",
+      },
+    ];
+    const reviews = await Review.insertMany(reviewsData);
+
+    const ratingStats = await Review.aggregate([
+      {
+        $group: {
+          _id: "$product",
+          numReviews: { $sum: 1 },
+          averageRating: { $avg: "$rating" },
+        },
+      },
+    ]);
+    await Promise.all(
+      ratingStats.map((stat) =>
+        Product.updateOne(
+          { _id: stat._id },
+          {
+            $set: {
+              numReviews: stat.numReviews,
+              averageRating: Math.round(stat.averageRating * 10) / 10,
+            },
+          }
+        )
+      )
+    );
+
+    // 6. Tạo 2 mã giảm giá mẫu để demo ở trang Thanh toán & Quản lý mã giảm giá
+    const coupons = await Coupon.insertMany([
+      {
+        code: "SALE10",
+        description: "Giảm 10% cho đơn từ 300.000 đ (tối đa 100.000 đ)",
+        discountType: "percent",
+        discountValue: 10,
+        minOrderAmount: 300000,
+        maxDiscount: 100000,
+        usageLimit: 50,
+        usedCount: 0,
+        expiresAt: new Date("2027-12-31T23:59:59.000Z"),
+        isActive: true,
+      },
+      {
+        code: "GIAM50K",
+        description: "Giảm trực tiếp 50.000 đ cho đơn từ 400.000 đ",
+        discountType: "fixed",
+        discountValue: 50000,
+        minOrderAmount: 400000,
+        maxDiscount: 0,
+        usageLimit: 30,
+        usedCount: 0,
+        expiresAt: new Date("2027-12-31T23:59:59.000Z"),
+        isActive: true,
       },
     ]);
 
@@ -384,6 +486,8 @@ const seed = async () => {
       categories: categories.length,
       products: products.length,
       invoices: invoices.length,
+      reviews: reviews.length,
+      coupons: coupons.length,
     });
   } catch (error) {
     console.error("Seed error:", error.message);

@@ -13,6 +13,7 @@ const { stripeWebhook } = require("./controllers/invoiceController");
 const reviewRoutes = require("./routes/reviewRoutes");
 const wishlistRoutes = require("./routes/wishlistRoutes");
 const statsRoutes = require("./routes/statsRoutes");
+const couponRoutes = require("./routes/couponRoutes");
 const { notFound, errorHandler } = require("./middlewares/errorMiddleware");
 
 const app = express();
@@ -55,6 +56,7 @@ app.use("/api/invoices", invoiceRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/wishlist", wishlistRoutes);
 app.use("/api/admin", statsRoutes);
+app.use("/api/coupons", couponRoutes);
 
 // Error handlers
 app.use(notFound);

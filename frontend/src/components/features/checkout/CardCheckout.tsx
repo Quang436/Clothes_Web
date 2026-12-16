@@ -21,7 +21,13 @@ export default function CardCheckout({ invoiceId }: { invoiceId: string }) {
       {data && (
         <>
           <p className="tw-break-words tw-text-sm">Đơn hàng #{data.invoice._id}</p>
-          <OrderItems items={data.invoice.items} total={data.invoice.totalAmount} />
+          <OrderItems
+            items={data.invoice.items}
+            total={data.invoice.totalAmount}
+            subtotal={data.invoice.subtotal}
+            discountAmount={data.invoice.discountAmount}
+            couponCode={data.invoice.couponCode}
+          />
         </>
       )}
       {error ? (

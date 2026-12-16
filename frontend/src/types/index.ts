@@ -74,6 +74,9 @@ export interface Invoice {
     email: string;
   };
   items: InvoiceItem[];
+  subtotal?: number;
+  discountAmount?: number;
+  couponCode?: string;
   totalAmount: number;
   status: InvoiceStatus;
   paymentMethod: PaymentMethod;
@@ -123,6 +126,34 @@ export interface FilterOptions {
     min: number;
     max: number;
   };
+}
+
+export type CouponDiscountType = "percent" | "fixed";
+
+export interface Coupon {
+  _id: string;
+  code: string;
+  description?: string;
+  discountType: CouponDiscountType;
+  discountValue: number;
+  minOrderAmount: number;
+  maxDiscount: number;
+  usageLimit: number;
+  usedCount: number;
+  expiresAt?: string | null;
+  isActive: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface CouponValidationResponse {
+  message: string;
+  coupon: Pick<
+    Coupon,
+    "_id" | "code" | "description" | "discountType" | "discountValue" | "minOrderAmount" | "maxDiscount"
+  >;
+  discountAmount: number;
+  finalTotal: number;
 }
 
 export interface AdminStats {

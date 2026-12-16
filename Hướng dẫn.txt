@@ -12,6 +12,7 @@ HƯỚNG DẪN CÀI ĐẶT VÀ CHẠY DỰ ÁN CLOTHES WEB (MERN STACK)
   + products.json
   + invoices.json
   + reviews.json
+  + coupons.json
 - Hoặc chạy script seed sau khi cấu hình backend/.env:
   cd backend
   npm run seed
@@ -56,4 +57,7 @@ Khi chạy cục bộ, dùng Stripe CLI với lệnh
 - Khách hàng test (/login):
   Email: truong@clothesshop.com | Password: 123456
   Email: duong@clothesshop.com  | Password: 123456
+- Mã giảm giá mẫu (nhập ở trang /checkout):
+  + SALE10  : Giảm 10% (tối đa 100.000đ) cho đơn từ 300.000đ
+  + GIAM50K : Giảm 50.000đ cho đơn từ 400.000đ
 

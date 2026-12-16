@@ -2,6 +2,8 @@ const mongoose = require("mongoose");
 const Stripe = require("stripe");
 const Invoice = require("../models/Invoice");
 const Product = require("../models/Product");
+const Coupon = require("../models/Coupon");
+const { evaluateCoupon } = require("./couponController");
 const config = require("../config");
 
 const ALLOWED_STATUSES = ["pending", "paid", "shipped", "completed", "cancelled"];
@@ -34,12 +36,29 @@ const restoreStock = async (deductedList) => {
   }
 };
 
+const releaseCoupon = async (couponId) => {
+  if (!couponId) return;
+  await Coupon.updateOne(
+    { _id: couponId, usedCount: { $gt: 0 } },
+    { $inc: { usedCount: -1 } }
+  );
+};
+
 // POST /api/invoices (Đã đăng nhập)
 const createInvoice = async (req, res, next) => {
   const deductedStock = [];
+  let claimedCouponId = null;
 
   try {
-    const { items, address, phoneNumber, recipientName, expectedTotal, paymentMethod = "cod" } = req.body || {};
+    const {
+      items,
+      address,
+      phoneNumber,
+      recipientName,
+      expectedTotal,
+      couponCode,
+      paymentMethod = "cod",
+    } = req.body || {};
 
     if (!Array.isArray(items) || items.length === 0) {
       return res
@@ -114,11 +133,50 @@ const createInvoice = async (req, res, next) => {
       }
     }
 
-    const totalAmount = normalizedItems.reduce(
-      (sum, item) => sum + productMap.get(item.productId).price * item.quantity, 0
+    const subtotal = normalizedItems.reduce(
+      (sum, item) => sum + productMap.get(item.productId).price * item.quantity,
+      0
     );
+
+    // Áp dụng mã giảm giá (nếu có) và tính lại hoàn toàn trên server
+    let appliedCouponCode = "";
+    let discountAmount = 0;
+    let couponToClaim = null;
+
+    if (couponCode && String(couponCode).trim()) {
+      const couponEval = await evaluateCoupon(couponCode, subtotal);
+      if (couponEval.error) {
+        return res
+          .status(couponEval.statusCode || 400)
+          .json({ error: couponEval.error });
+      }
+      couponToClaim = couponEval.coupon;
+      appliedCouponCode = couponEval.coupon.code;
+      discountAmount = couponEval.discountAmount;
+    }
+
+    const totalAmount = Math.max(0, subtotal - discountAmount);
     if (expectedTotal !== undefined && totalAmount !== expectedTotal) {
-      return res.status(409).json({ error: "Giá đã thay đổi. Vui lòng kiểm tra lại giỏ hàng." });
+      return res
+        .status(409)
+        .json({ error: "Giá hoặc ưu đãi đã thay đổi. Vui lòng kiểm tra lại giỏ hàng." });
+    }
+
+    // Trừ lượt sử dụng mã giảm giá (atomic) nếu có giới hạn lượt
+    if (couponToClaim) {
+      const claimFilter = { _id: couponToClaim._id, isActive: true };
+      if (couponToClaim.usageLimit > 0) {
+        claimFilter.usedCount = { $lt: couponToClaim.usageLimit };
+      }
+      const claimed = await Coupon.findOneAndUpdate(
+        claimFilter,
+        { $inc: { usedCount: 1 } },
+        { new: true }
+      );
+      if (!claimed) {
+        return res.status(400).json({ error: "Mã giảm giá đã hết lượt sử dụng" });
+      }
+      claimedCouponId = claimed._id;
     }
 
     // Trừ tồn kho an toàn (atomic) cho từng sản phẩm
@@ -137,6 +195,7 @@ const createInvoice = async (req, res, next) => {
 
       if (!updatedProduct) {
         await restoreStock(deductedStock);
+        await releaseCoupon(claimedCouponId);
         return res.status(400).json({
           error: `Sản phẩm "${product.name}" không đủ tồn kho`,
         });
@@ -166,6 +225,7 @@ const createInvoice = async (req, res, next) => {
       const stripe = getStripeClient();
       if (!stripe) {
         await restoreStock(deductedStock);
+        await releaseCoupon(claimedCouponId);
         return res.status(503).json({ error: "Thanh toán thẻ tạm thời không khả dụng." });
       }
 
@@ -181,6 +241,7 @@ const createInvoice = async (req, res, next) => {
         });
       } catch {
         await restoreStock(deductedStock);
+        await releaseCoupon(claimedCouponId);
         return res.status(400).json({
           error: "Không thể khởi tạo thanh toán thẻ. Vui lòng thử lại.",
         });
@@ -195,6 +256,9 @@ const createInvoice = async (req, res, next) => {
         email: req.user.email,
       },
       items: invoiceItems,
+      subtotal,
+      discountAmount,
+      couponCode: appliedCouponCode,
       totalAmount,
       status: "pending",
       paymentMethod,
@@ -216,6 +280,9 @@ const createInvoice = async (req, res, next) => {
   } catch (error) {
     if (deductedStock.length > 0) {
       await restoreStock(deductedStock).catch(() => {});
+    }
+    if (claimedCouponId) {
+      await releaseCoupon(claimedCouponId).catch(() => {});
     }
     return next(error);
   }

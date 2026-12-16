@@ -399,13 +399,30 @@ const ManageInvoice: React.FC = () => {
               size="small"
             />
 
-            <div className="tw-flex tw-items-center tw-justify-end tw-border-t tw-border-border tw-pt-4">
-              <span className="tw-mr-3 tw-text-sm tw-text-muted-foreground">
-                Tổng thanh toán:
-              </span>
-              <span className="tw-text-lg tw-font-semibold tw-text-black">
-                {formatCurrency(selectedInvoice.totalAmount)}
-              </span>
+            <div className="tw-space-y-1.5 tw-border-t tw-border-border tw-pt-4 tw-text-right">
+              {(selectedInvoice.discountAmount ?? 0) > 0 && (
+                <>
+                  <div className="tw-text-sm tw-text-muted-foreground">
+                    Tạm tính:{" "}
+                    {formatCurrency(
+                      selectedInvoice.subtotal ??
+                        selectedInvoice.totalAmount + (selectedInvoice.discountAmount || 0)
+                    )}
+                  </div>
+                  <div className="tw-text-sm tw-text-emerald-700">
+                    Giảm giá ({selectedInvoice.couponCode}): -
+                    {formatCurrency(selectedInvoice.discountAmount || 0)}
+                  </div>
+                </>
+              )}
+              <div>
+                <span className="tw-mr-3 tw-text-sm tw-text-muted-foreground">
+                  Tổng thanh toán:
+                </span>
+                <span className="tw-text-lg tw-font-semibold tw-text-black">
+                  {formatCurrency(selectedInvoice.totalAmount)}
+                </span>
+              </div>
             </div>
           </div>
         )}

@@ -23,6 +23,7 @@ import ManageProduct from "../pages/admin/ManageProduct";
 import ManageCategory from "../pages/admin/ManageCategory";
 import ManageInvoice from "../pages/admin/ManageInvoice";
 import ManageUser from "../pages/admin/ManageUser";
+import ManageCoupon from "../pages/admin/ManageCoupon";
 
 const AppRoutes: React.FC = () => {
   return (
@@ -57,6 +58,7 @@ const AppRoutes: React.FC = () => {
           <Route path="categories" element={<ManageCategory />} />
           <Route path="invoices" element={<ManageInvoice />} />
           <Route path="users" element={<ManageUser />} />
+          <Route path="coupons" element={<ManageCoupon />} />
         </Route>
       </Route>
 

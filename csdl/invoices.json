@@ -1,11 +1,11 @@
 [
   {
     "_id": {
-      "$oid": "6b22da81509730139d8c425b"
+      "$oid": "6b22e5a80b71cc7d50f480cf"
     },
     "user": {
       "id": {
-        "$oid": "6b22da81509730139d8c423e"
+        "$oid": "6b22e5a80b71cc7d50f480b2"
       },
       "name": "Trường",
       "email": "truong@clothesshop.com"
@@ -14,7 +14,7 @@
       {
         "product": {
           "id": {
-            "$oid": "6b22da81509730139d8c4246"
+            "$oid": "6b22e5a80b71cc7d50f480ba"
           },
           "name": "Áo Thun Cotton Basic Trắng",
           "price": 199000,
@@ -24,27 +24,31 @@
         "quantity": 2
       }
     ],
+    "subtotal": 398000,
+    "discountAmount": 0,
+    "couponCode": "",
     "totalAmount": 398000,
     "status": "pending",
     "paymentMethod": "cod",
+    "recipientName": "Trường",
     "address": "45 Lê Duẩn, Đà Nẵng",
     "phoneNumber": "0912345678",
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-16T18:37:53.869Z"
+      "$date": "2026-12-16T19:25:28.963Z"
     },
     "updatedAt": {
-      "$date": "2026-12-16T18:37:53.869Z"
+      "$date": "2026-12-16T19:25:28.963Z"
     }
   },
   {
     "_id": {
-      "$oid": "6b22da81509730139d8c425c"
+      "$oid": "6b22e5a80b71cc7d50f480d0"
     },
     "user": {
       "id": {
-        "$oid": "6b22da81509730139d8c423f"
+        "$oid": "6b22e5a80b71cc7d50f480b3"
       },
       "name": "Dương",
       "email": "duong@clothesshop.com"
@@ -53,7 +57,7 @@
       {
         "product": {
           "id": {
-            "$oid": "6b22da81509730139d8c424b"
+            "$oid": "6b22e5a80b71cc7d50f480bf"
           },
           "name": "Áo Sơ Mi Oxford Trắng Công Sở",
           "price": 420000,
@@ -63,18 +67,22 @@
         "quantity": 1
       }
     ],
+    "subtotal": 420000,
+    "discountAmount": 0,
+    "couponCode": "",
     "totalAmount": 420000,
     "status": "paid",
     "paymentMethod": "stripe",
+    "recipientName": "Dương",
     "address": "78 Trần Phú, Đà Nẵng",
     "phoneNumber": "0987654321",
     "isDeleted": false,
     "__v": 0,
     "createdAt": {
-      "$date": "2026-12-16T18:37:53.870Z"
+      "$date": "2026-12-16T19:25:28.964Z"
     },
     "updatedAt": {
-      "$date": "2026-12-16T18:37:53.870Z"
+      "$date": "2026-12-16T19:25:28.964Z"
     }
   }
 ]

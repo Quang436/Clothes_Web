@@ -5,6 +5,7 @@ import type { Invoice, InvoiceStatus, PaymentMethod } from "../../types";
 export interface CreateInvoicePayload {
   recipientName: string;
   expectedTotal: number;
+  couponCode?: string;
   items: Array<{
     productId: string;
     size: string;

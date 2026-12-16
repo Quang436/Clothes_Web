@@ -43,7 +43,13 @@ export default function OrderDetails({ invoice, onClose, onCancelled }: OrderDet
         <SheetDescription className="tw-mb-4 tw-break-all">Mã đơn #{invoice._id}</SheetDescription>
         <OrderStatus invoice={invoice} />
         <div className="tw-my-6 tw-border-y tw-py-6">
-          <OrderItems items={invoice.items} total={invoice.totalAmount} />
+          <OrderItems
+            items={invoice.items}
+            total={invoice.totalAmount}
+            subtotal={invoice.subtotal}
+            discountAmount={invoice.discountAmount}
+            couponCode={invoice.couponCode}
+          />
         </div>
         <section className="tw-space-y-2 tw-break-words tw-text-sm tw-leading-6">
           <h3 className="store-subheading">Thông tin nhận hàng</h3>

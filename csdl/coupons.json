@@ -1,0 +1,50 @@
+[
+  {
+    "_id": {
+      "$oid": "6b22e5a80b71cc7d50f480df"
+    },
+    "code": "SALE10",
+    "description": "Giảm 10% cho đơn từ 300.000 đ (tối đa 100.000 đ)",
+    "discountType": "percent",
+    "discountValue": 10,
+    "minOrderAmount": 300000,
+    "maxDiscount": 100000,
+    "usageLimit": 50,
+    "usedCount": 0,
+    "expiresAt": {
+      "$date": "2027-12-31T23:59:59Z"
+    },
+    "isActive": true,
+    "__v": 0,
+    "createdAt": {
+      "$date": "2026-12-16T19:25:28.992Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-16T19:25:28.992Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b22e5a80b71cc7d50f480e0"
+    },
+    "code": "GIAM50K",
+    "description": "Giảm trực tiếp 50.000 đ cho đơn từ 400.000 đ",
+    "discountType": "fixed",
+    "discountValue": 50000,
+    "minOrderAmount": 400000,
+    "maxDiscount": 0,
+    "usageLimit": 30,
+    "usedCount": 0,
+    "expiresAt": {
+      "$date": "2027-12-31T23:59:59Z"
+    },
+    "isActive": true,
+    "__v": 0,
+    "createdAt": {
+      "$date": "2026-12-16T19:25:28.992Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-16T19:25:28.992Z"
+    }
+  }
+]

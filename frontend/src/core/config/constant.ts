@@ -12,6 +12,7 @@ export const API_ENDPOINTS = {
   REVIEWS: "/reviews",
   WISHLIST: "/wishlist",
   ADMIN_STATS: "/admin/stats",
+  COUPONS: "/coupons",
 } as const;
 
 export const INVOICE_STATUS_LABELS: Record<InvoiceStatus, string> = {
@@ -42,4 +43,10 @@ export const PRODUCT_COLOR_SWATCHES: Record<string, string> = {
 export const PRODUCT_COLORS = Object.keys(PRODUCT_COLOR_SWATCHES);
 
 export const AGE_GROUPS = ["Dưới 18", "18 - 25", "26 - 35", "Trên 35"] as const;
+
+export const PRICE_RANGE_PRESETS = [
+  { id: "under-300", label: "Dưới 300k", minPrice: undefined, maxPrice: 300000 },
+  { id: "300-600", label: "300k – 600k", minPrice: 300000, maxPrice: 600000 },
+  { id: "over-600", label: "Trên 600k", minPrice: 600000, maxPrice: undefined },
+] as const;
 

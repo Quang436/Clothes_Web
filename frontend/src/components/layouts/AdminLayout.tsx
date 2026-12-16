@@ -8,6 +8,7 @@ import {
   Package,
   ReceiptText,
   Tags,
+  TicketPercent,
   Users,
 } from "lucide-react";
 import {
@@ -51,6 +52,12 @@ const ADMIN_NAV_ITEMS = [
     label: "Người dùng",
     eyebrow: "Tài khoản",
     icon: Users,
+  },
+  {
+    to: "/admin/coupons",
+    label: "Mã giảm giá",
+    eyebrow: "Khuyến mãi",
+    icon: TicketPercent,
   },
 ];
 

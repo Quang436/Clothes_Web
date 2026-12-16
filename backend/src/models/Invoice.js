@@ -61,6 +61,20 @@ const invoiceSchema = new mongoose.Schema(
         message: "Hóa đơn phải có ít nhất một sản phẩm",
       },
     },
+    subtotal: {
+      type: Number,
+      min: 0,
+    },
+    discountAmount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    couponCode: {
+      type: String,
+      default: "",
+      trim: true,
+    },
     totalAmount: {
       type: Number,
       required: true,

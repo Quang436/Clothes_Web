@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "_id": {
+      "$oid": "6b22e5a80b71cc7d50f480d2"
+    },
+    "user": {
+      "$oid": "6b22e5a80b71cc7d50f480b2"
+    },
+    "product": {
+      "$oid": "6b22e5a80b71cc7d50f480ba"
+    },
+    "rating": 5,
+    "comment": "Vải cotton mềm mát, form mặc rất vừa người, giao hàng nhanh.",
+    "__v": 0,
+    "createdAt": {
+      "$date": "2026-12-16T19:25:28.969Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-16T19:25:28.969Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b22e5a80b71cc7d50f480d3"
+    },
+    "user": {
+      "$oid": "6b22e5a80b71cc7d50f480b3"
+    },
+    "product": {
+      "$oid": "6b22e5a80b71cc7d50f480ba"
+    },
+    "rating": 4,
+    "comment": "Áo đẹp, đường may gọn gàng, giá hợp lý so với chất lượng.",
+    "__v": 0,
+    "createdAt": {
+      "$date": "2026-12-16T19:25:28.969Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-16T19:25:28.969Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b22e5a80b71cc7d50f480d4"
+    },
+    "user": {
+      "$oid": "6b22e5a80b71cc7d50f480b2"
+    },
+    "product": {
+      "$oid": "6b22e5a80b71cc7d50f480bb"
+    },
+    "rating": 5,
+    "comment": "Chất vải dày dặn 250gsm, mặc lên đứng form streetwear rất ưng.",
+    "__v": 0,
+    "createdAt": {
+      "$date": "2026-12-16T19:25:28.969Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-16T19:25:28.969Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b22e5a80b71cc7d50f480d5"
+    },
+    "user": {
+      "$oid": "6b22e5a80b71cc7d50f480b3"
+    },
+    "product": {
+      "$oid": "6b22e5a80b71cc7d50f480bf"
+    },
+    "rating": 5,
+    "comment": "Áo sơ mi Oxford mặc đi làm lịch sự, ít nhăn, đúng size.",
+    "__v": 0,
+    "createdAt": {
+      "$date": "2026-12-16T19:25:28.969Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-16T19:25:28.969Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b22e5a80b71cc7d50f480d6"
+    },
+    "user": {
+      "$oid": "6b22e5a80b71cc7d50f480b2"
+    },
+    "product": {
+      "$oid": "6b22e5a80b71cc7d50f480c4"
+    },
+    "rating": 4,
+    "comment": "Quần jeans co giãn nhẹ thoải mái, màu xanh đậm dễ phối áo.",
+    "__v": 0,
+    "createdAt": {
+      "$date": "2026-12-16T19:25:28.969Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-16T19:25:28.969Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b22e5a80b71cc7d50f480d7"
+    },
+    "user": {
+      "$oid": "6b22e5a80b71cc7d50f480b1"
+    },
+    "product": {
+      "$oid": "6b22e5a80b71cc7d50f480cd"
+    },
+    "rating": 5,
+    "comment": "Blazer nâu tây lên dáng rất sang, chất vải đứng form.",
+    "__v": 0,
+    "createdAt": {
+      "$date": "2026-12-16T19:25:28.969Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-16T19:25:28.969Z"
+    }
+  }
+]
