@@ -8,7 +8,7 @@ export interface WishlistResponse {
 }
 
 export const wishlistService = {
-  getAll: () => api.get<WishlistResponse>(API_ENDPOINTS.WISHLIST),
+  getAll: (signal?: AbortSignal) => api.get<WishlistResponse>(API_ENDPOINTS.WISHLIST, { signal }),
 
   add: (productId: string) =>
     api.post<WishlistResponse>(`${API_ENDPOINTS.WISHLIST}/${productId}`),

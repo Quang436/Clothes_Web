@@ -18,8 +18,10 @@ export default function ProductDetail() {
   const loadProduct = useCallback((signal: AbortSignal) => productService.getById(id, signal), [id]);
   const query = useStoreQuery(loadProduct);
   const product = query.data;
-  const back = state?.fromCart ? "/cart" : state?.fromHome ? "/" : "/shop";
-  const backLabel = state?.fromCart ? "Giỏ hàng" : state?.fromHome ? "Trang chủ" : "Cửa hàng";
+  const [back, backLabel] = state?.fromCart ? ["/cart", "Giỏ hàng"]
+    : state?.fromWishlist ? ["/wishlist", "Yêu thích"]
+    : state?.fromHome ? ["/", "Trang chủ"]
+    : ["/shop", "Cửa hàng"];
 
   const status = isAxiosError(query.error) ? query.error.response?.status : undefined;
   if (status === 400 || status === 404) {
