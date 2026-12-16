@@ -6,24 +6,25 @@ import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import PriceDisplay from "@/components/shared/PriceDisplay";
 import type { Product } from "@/types";
 import ProductImage from "./ProductImage";
+import WishlistButton from "./WishlistButton";
 
 export default function ProductCard({ product, featured }: { product: Product; featured?: boolean }) {
   const { pathname, search } = useLocation();
 
   return (
     <Card className={cn(
-      "tw-h-full tw-border-0 tw-shadow-none",
+      "tw-relative tw-h-full tw-border-0 tw-shadow-none",
       featured && "tw-shadow-[0_5px_28px_rgb(0_0_0/0.09)]"
     )}>
       <Link
         to={`/product/${product._id}`}
-        state={{ fromHome: pathname === "/", search }}
+        state={{ fromHome: pathname === "/", fromWishlist: pathname === "/wishlist", search }}
         className={cn("tw-group tw-block tw-h-full tw-text-foreground hover:tw-text-black focus-visible:tw-outline-offset-4", featured && "tw-p-2 sm:tw-p-4")}
       >
         <div className="tw-relative">
           <ProductImage product={product} />
           {product.quantity <= 0 && (
-            <Badge className="tw-absolute tw-left-2 tw-top-2 tw-rounded-sm">Hết hàng</Badge>
+            <Badge className="tw-absolute tw-bottom-2 tw-left-2 tw-rounded-sm">Hết hàng</Badge>
           )}
         </div>
         <CardContent className="tw-p-0 tw-pt-4">
@@ -41,6 +42,9 @@ export default function ProductCard({ product, featured }: { product: Product; f
           </div>
         </CardContent>
       </Link>
+      <div className={cn("tw-absolute tw-right-2 tw-top-2", featured && "tw-right-4 tw-top-4 sm:tw-right-6 sm:tw-top-6")}>
+        <WishlistButton productId={product._id} productName={product.name} />
+      </div>
     </Card>
   );
 }

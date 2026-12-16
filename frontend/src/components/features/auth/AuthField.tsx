@@ -26,7 +26,7 @@ export default function AuthField({ name, label, error, type = "text", ...props 
           id={name}
           name={name}
           type={isPassword && visible ? "text" : type}
-          required
+          required={props.required ?? true}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
           className={cn(

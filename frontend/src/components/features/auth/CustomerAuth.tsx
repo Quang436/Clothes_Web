@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from "react";
-import { isAxiosError } from "axios";
 import { LoaderCircle } from "lucide-react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import campaign from "@/assets/autumn-edit.webp";
@@ -7,17 +6,9 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/core/hooks/useAuth";
 import { userService } from "@/core/services/user.service";
 import AuthField from "./AuthField";
+import { getAuthError } from "./getAuthError";
 
 type FieldErrors = Partial<Record<"name" | "email" | "password" | "confirmPassword", string>>;
-
-function getAuthError(error: unknown) {
-  if (isAxiosError(error)) {
-    if (!error.response) return "Không thể kết nối đến máy chủ. Vui lòng thử lại.";
-    const { status, data } = error.response;
-    if (status < 500 && typeof data?.error === "string") return data.error;
-  }
-  return "Đã xảy ra lỗi. Vui lòng thử lại sau.";
-}
 
 export default function CustomerAuth({ mode }: { mode: "login" | "signup" }) {
   const { user, loading, login } = useAuth();

@@ -11,6 +11,7 @@ import OrderItems from "@/components/features/order/OrderItems";
 import { useCart } from "@/context/CartContext";
 import { useCartValidation } from "@/core/hooks/useCartValidation";
 import { invoiceService } from "@/core/services/invoice.service";
+import { isValidPhone, normalizePhone } from "@/lib/phone";
 import type { Invoice, PaymentMethod } from "@/types";
 
 const CardCheckout = lazy(() => import("@/components/features/checkout/CardCheckout"));
@@ -54,11 +55,11 @@ function CheckoutForm() {
     const form = event.currentTarget;
     const fields = new FormData(form);
     const recipientName = String(fields.get("recipientName") || "").trim();
-    const phoneNumber = String(fields.get("phoneNumber") || "").replace(/[\s.()-]/g, "");
+    const phoneNumber = normalizePhone(String(fields.get("phoneNumber") || ""));
     const address = String(fields.get("address") || "").trim();
     const issues: DeliveryErrors = {};
     if (!recipientName) issues.recipientName = "Vui lòng nhập tên người nhận.";
-    if (!/^(?:0|\+84)\d{9,10}$/.test(phoneNumber)) issues.phoneNumber = "Số điện thoại không hợp lệ.";
+    if (!isValidPhone(phoneNumber)) issues.phoneNumber = "Số điện thoại không hợp lệ.";
     if (!address) issues.address = "Vui lòng nhập địa chỉ giao hàng.";
     setErrors(issues);
     setError("");
