@@ -40,7 +40,7 @@ export function useProducts({
   ageGroup,
   minPrice,
   maxPrice,
-  sort = "newest",
+  sort,
   page = 1,
   limit = 12,
 }: Pick<
