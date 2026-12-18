@@ -51,3 +51,7 @@ npm run dev
 4. Trước khi tạo Pull Request ở frontend, chạy `npm run build` để đảm bảo không lỗi TypeScript.
 5. Không commit `.env` hoặc `node_modules/`.
 
+
+## Tính năng mở rộng
+
+[Xem hướng dẫn demo, cấu hình email, Google và kiểm thử](FEATURES.md)

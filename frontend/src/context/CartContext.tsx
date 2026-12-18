@@ -8,7 +8,7 @@ export interface CartContextValue {
   items: CartItem[];
   totalQuantity: number;
   totalAmount: number;
-  quantityFor: (productId: string) => number;
+  quantityFor: (productId: string, size?:string) => number;
   addToCart: (product: Product, size: string, quantity?: number) => void;
   updateQuantity: (productId: string, size: string, quantity: number) => void;
   removeFromCart: (productId: string, size: string) => void;
@@ -33,9 +33,8 @@ function loadInitialCart(): CartItem[] {
   }
 }
 
-// Tồn kho được tính chung cho tất cả kích thước của cùng một sản phẩm.
-function countProduct(items: CartItem[], id: string) {
-  return items.reduce((sum, item) => sum + (item.product._id === id ? item.quantity : 0), 0);
+function countProduct(items: CartItem[], id: string, size?:string) {
+  return items.reduce((sum, item) => sum + (item.product._id === id && (!size || item.size===size) ? item.quantity : 0), 0);
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
@@ -72,7 +71,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   function addToCart(product: Product, size: string, quantity = 1) {
     if (product.isDeleted || !product.sizes.includes(size) || !Number.isSafeInteger(quantity) || quantity < 1) return;
     setItems((current) => {
-      if (countProduct(current, product._id) + quantity > product.quantity) return current;
+      if (countProduct(current, product._id, product.sizeStock?size:undefined) + quantity > (product.sizeStock?.[size]??product.quantity)) return current;
       const existing = current.find((item) => item.product._id === product._id && item.size === size);
       const next = current.map((item) => item.product._id === product._id
         ? { ...item, product, quantity: item.quantity + (item === existing ? quantity : 0) }
@@ -93,7 +92,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const total = countProduct(current, productId);
       return current.map((item) => {
         if (item.product._id !== productId || item.size !== size) return item;
-        if (quantity > item.quantity && total - item.quantity + quantity > item.product.quantity) return item;
+        if (quantity > item.quantity && (item.product.sizeStock ? quantity > (item.product.sizeStock[size]??0) : total - item.quantity + quantity > item.product.quantity)) return item;
         return { ...item, quantity };
       });
     });
@@ -104,7 +103,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       items,
       totalQuantity: items.reduce((sum, item) => sum + item.quantity, 0),
       totalAmount: items.reduce((sum, item) => sum + item.product.price * item.quantity, 0),
-      quantityFor: (id) => countProduct(items, id),
+      quantityFor: (id,size) => countProduct(items, id,size),
       addToCart,
       updateQuantity,
       removeFromCart,

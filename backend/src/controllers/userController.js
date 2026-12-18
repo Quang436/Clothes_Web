@@ -18,7 +18,7 @@ const signToken = (user) => {
     err.statusCode = 500;
     throw err;
   }
-  return jwt.sign({ id: user._id, role: user.role }, config.JWT_SECRET, {
+  return jwt.sign({ id: user._id, role: user.role, version: user.authVersion || 0 }, config.JWT_SECRET, {
     expiresIn: "7d",
   });
 };
@@ -279,6 +279,7 @@ const softDeleteUser = async (req, res, next) => {
 };
 
 module.exports = {
+  signToken, sanitizeUser,
   signup,
   login,
   getUserInfo,

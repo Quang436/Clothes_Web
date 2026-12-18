@@ -1,3 +1,4 @@
+import {resolveImageUrl} from "@/core/config/api";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -48,6 +49,7 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
   const [rating, setRating] = useState<number>(5);
+  const [photo,setPhoto]=useState<File>();
   const [comment, setComment] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -95,7 +97,7 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({
       const res = await reviewService.create(productId, {
         rating,
         comment: comment.trim(),
-      });
+      },photo);
       if (res.data?.review) {
         setReviews((prev) => [res.data.review!, ...prev]);
       } else {
@@ -186,6 +188,7 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({
                 showCount
               />
               <div>
+                <label className="tw-block tw-text-sm">Ảnh đánh giá (tối đa 5 MB)<input className="form-control" type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setPhoto(e.target.files?.[0])}/></label>
                 <Button variant="store" onClick={handleSubmit} disabled={submitting}>
                   {submitting ? "Đang gửi…" : "Gửi đánh giá"}
                 </Button>
@@ -238,6 +241,7 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({
                   }
                   description={
                     <Paragraph style={{ marginBottom: 0, marginTop: 4 }}>
+                      {review.image&&<a href={resolveImageUrl(review.image)} target="_blank" rel="noreferrer"><img className="tw-mb-2 tw-block tw-size-24 tw-rounded tw-object-cover" src={resolveImageUrl(review.image)} alt="Ảnh đánh giá"/></a>}
                       {review.comment || (
                         <Text type="secondary">(Không có bình luận)</Text>
                       )}

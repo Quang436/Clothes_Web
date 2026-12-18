@@ -6,6 +6,7 @@ function stockIssue({ product, size, quantity }: CartItem, max: number) {
   if (product.isDeleted) return "Sản phẩm đã ngừng bán. Hãy xóa sản phẩm khỏi giỏ hàng.";
   if (product.quantity <= 0) return "Sản phẩm đã hết hàng.";
   if (!product.sizes.includes(size)) return `Cỡ ${size} không còn được bán. Hãy chọn lại kích thước.`;
+  if (quantity > max && product.sizeStock) return "Cỡ "+size+" còn "+max+" sản phẩm.";
   if (quantity > max) return `Chỉ còn ${product.quantity} sản phẩm cho tất cả kích thước. Hãy giảm số lượng.`;
 }
 
@@ -25,7 +26,7 @@ export function useCartValidation() {
   }, [refreshCart, attempt]);
 
   const rows = items.map((item) => {
-    const max = item.product.quantity - quantityFor(item.product._id) + item.quantity;
+    const max = item.product.sizeStock?.[item.size] ?? item.product.quantity - quantityFor(item.product._id) + item.quantity;
     return { item, max, issue: stockIssue(item, max) };
   });
   const hasIssue = rows.some((row) => row.issue);

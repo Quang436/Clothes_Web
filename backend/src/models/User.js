@@ -33,6 +33,9 @@ const userSchema = new mongoose.Schema(
       default: "",
       trim: true,
     },
+    addresses: [{ label: String, address: String, phone: String, recipient: String }],
+    authVersion: {type:Number, default:0},
+    googleId: { type: String, select: false },
     wishlist: [
       {
         type: mongoose.Schema.Types.ObjectId,

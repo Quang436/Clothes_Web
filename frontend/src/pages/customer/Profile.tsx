@@ -1,3 +1,4 @@
+import AddressBook from "@/components/features/account/AddressBook";
 import PasswordForm from "@/components/features/account/PasswordForm";
 import ProfileForm from "@/components/features/account/ProfileForm";
 import { useAuth } from "@/core/hooks/useAuth";
@@ -20,6 +21,7 @@ export default function Profile() {
           <PasswordForm email={user.email} />
         </div>
       </div>
+      <AddressBook/>
     </section>
   );
 }

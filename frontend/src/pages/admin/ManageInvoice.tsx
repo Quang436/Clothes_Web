@@ -1,3 +1,4 @@
+import Tracking from "@/components/features/order/Tracking";
 import React, { useCallback, useEffect, useState } from "react";
 import {
   Button,
@@ -25,6 +26,7 @@ import { resolveImageUrl } from "../../core/config/api";
 const { Text } = Typography;
 
 const STATUS_COLORS: Record<InvoiceStatus, string> = {
+  confirmed: "#46766a",
   pending: "orange",
   paid: "default",
   shipped: "processing",
@@ -34,6 +36,7 @@ const STATUS_COLORS: Record<InvoiceStatus, string> = {
 
 const ALL_STATUSES: InvoiceStatus[] = [
   "pending",
+  "confirmed",
   "paid",
   "shipped",
   "completed",
@@ -185,9 +188,9 @@ const ManageInvoice: React.FC = () => {
           value={status}
           style={{ width: 165 }}
           loading={updatingId === record._id}
-          disabled={status === "cancelled" || updatingId === record._id}
+          disabled={status === "completed" || status === "cancelled" || updatingId === record._id}
           onChange={(val) => handleStatusChange(record._id, val)}
-          options={ALL_STATUSES.map((s) => ({
+          options={ALL_STATUSES.filter(s=>s===status || ({pending:record.paymentMethod==="stripe"?["cancelled"]:["confirmed","paid","cancelled"],confirmed:["paid","shipped","cancelled"],paid:["shipped"],shipped:["completed"],completed:[],cancelled:[]} as Record<InvoiceStatus,string[]>)[status].includes(s)).map((s) => ({
             value: s,
             label: (
               <Tag
@@ -391,6 +394,7 @@ const ManageInvoice: React.FC = () => {
               </Descriptions.Item>
             </Descriptions>
 
+            <Tracking key={selectedInvoice._id} admin invoice={selectedInvoice}/>
             <Table<InvoiceItem>
               rowKey={(item) => `${item.product.id}-${item.size}`}
               columns={itemColumns}

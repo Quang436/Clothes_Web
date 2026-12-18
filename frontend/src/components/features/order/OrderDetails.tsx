@@ -1,3 +1,4 @@
+import Tracking from "./Tracking";
 import { useState } from "react";
 import { isAxiosError } from "axios";
 import { Link } from "react-router-dom";
@@ -42,6 +43,7 @@ export default function OrderDetails({ invoice, onClose, onCancelled }: OrderDet
         <SheetTitle className="store-subheading tw-mb-2 tw-pr-8 tw-text-2xl">Chi tiết đơn hàng</SheetTitle>
         <SheetDescription className="tw-mb-4 tw-break-all">Mã đơn #{invoice._id}</SheetDescription>
         <OrderStatus invoice={invoice} />
+        <Tracking invoice={invoice}/>
         <div className="tw-my-6 tw-border-y tw-py-6">
           <OrderItems
             items={invoice.items}

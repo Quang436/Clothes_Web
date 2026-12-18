@@ -1,3 +1,4 @@
+import ReportPanel from "./Report";
 import React, { useCallback, useEffect, useState } from "react";
 import { Button, Empty, Spin, Table, Typography, message } from "antd";
 import type { ColumnsType } from "antd/es/table";
@@ -29,6 +30,7 @@ const { Text } = Typography;
 
 // Bảng màu trầm tối giản đồng bộ với phong cách FASCO
 const STATUS_COLORS: Record<InvoiceStatus, string> = {
+  confirmed: "#46766a",
   pending: "#b45309",
   paid: "#171717",
   shipped: "#525252",
@@ -38,6 +40,7 @@ const STATUS_COLORS: Record<InvoiceStatus, string> = {
 
 const ALL_STATUSES: InvoiceStatus[] = [
   "pending",
+  "confirmed",
   "paid",
   "shipped",
   "completed",
@@ -175,6 +178,7 @@ const Dashboard: React.FC = () => {
         </Button>
       </div>
 
+      {stats && <ReportPanel refresh={stats} />}
       {loading && !stats ? (
         <div className="tw-flex tw-items-center tw-justify-center tw-rounded-md tw-border tw-border-border tw-bg-background tw-py-24">
           <Spin size="large" tip="Đang tải thống kê..." />

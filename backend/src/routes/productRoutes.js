@@ -12,7 +12,7 @@ router.get("/:id/reviews", reviewController.getProductReviews);
 router.get("/:id", productController.getProductById);
 
 // Đã đăng nhập (đánh giá sản phẩm)
-router.post("/:id/reviews", verifyToken, reviewController.createProductReview);
+router.post("/:id/reviews", verifyToken, upload.single("image"), reviewController.createProductReview);
 
 // Admin
 router.post("/", verifyToken, isAdmin, upload.single("image"), productController.createProduct);

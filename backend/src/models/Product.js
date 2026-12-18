@@ -46,6 +46,7 @@ const productSchema = new mongoose.Schema(
       trim: true,
       default: "",
     },
+    sizeStock: { type: Map, of: Number },
     quantity: {
       type: Number,
       required: true,

@@ -80,9 +80,12 @@ const invoiceSchema = new mongoose.Schema(
       required: true,
       min: 0,
     },
+    history: [{ _id: false, status: String, at: { type: Date, default: Date.now } }],
+    paidAt: Date,
+    returnRequest: { kind: String, reason: String, status: String, createdAt: Date, updatedAt: Date, note: String },
     status: {
       type: String,
-      enum: ["pending", "paid", "shipped", "completed", "cancelled"],
+      enum: ["pending", "confirmed", "paid", "shipped", "completed", "cancelled"],
       default: "pending",
     },
     paymentMethod: {
