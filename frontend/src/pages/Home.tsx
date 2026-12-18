@@ -1,3 +1,4 @@
+import Discovery from "@/components/features/product/Discovery";
 import { Link, useSearchParams } from "react-router-dom";
 import ReviewTicker from "@/components/features/home/ReviewTicker";
 import CollectionBanner from "@/components/features/home/CollectionBanner";
@@ -37,6 +38,7 @@ export default function Home() {
             <Link to="/shop">Xem tất cả</Link>
           </Button>
         </div>
+        <Discovery/>
       </section>
     </>
   );

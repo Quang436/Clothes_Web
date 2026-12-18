@@ -4,6 +4,7 @@
 export type UserRole = "user" | "admin";
 
 export type InvoiceStatus =
+  | "confirmed"
   | "pending"
   | "paid"
   | "shipped"
@@ -12,7 +13,9 @@ export type InvoiceStatus =
 
 export type PaymentMethod = "cod" | "stripe";
 
+export interface Address {label:string;address:string;phone:string;recipient:string}
 export interface User {
+  addresses?:Address[];
   _id: string;
   name: string;
   email: string;
@@ -43,6 +46,7 @@ export interface Product {
   image: string;
   category: Category | string;
   sizes: string[];
+  sizeStock?: Record<string,number>;
   color?: string;
   ageGroup?: string;
   quantity: number;
@@ -67,6 +71,9 @@ export interface InvoiceItem {
 }
 
 export interface Invoice {
+  history?: {status:InvoiceStatus;at?:string}[];
+  paidAt?:string;
+  returnRequest?: {kind:string;status:"requested"|"approved"|"rejected"|"resolved";reason:string;note?:string};
   _id: string;
   user: {
     id: string;
@@ -89,6 +96,7 @@ export interface Invoice {
 }
 
 export interface Review {
+  image?:string;
   _id: string;
   user: Pick<User, "_id" | "name" | "email"> | string;
   product: string;

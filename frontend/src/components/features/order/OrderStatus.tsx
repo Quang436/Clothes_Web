@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import type { Invoice, InvoiceStatus } from "@/types";
 
 const colors: Record<InvoiceStatus, string> = {
+  confirmed: "tw-bg-blue-50 tw-text-blue-900",
   pending: "tw-bg-amber-50 tw-text-amber-900",
   paid: "tw-bg-emerald-50 tw-text-emerald-800",
   shipped: "tw-bg-sky-50 tw-text-sky-900",

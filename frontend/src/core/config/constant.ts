@@ -16,6 +16,7 @@ export const API_ENDPOINTS = {
 } as const;
 
 export const INVOICE_STATUS_LABELS: Record<InvoiceStatus, string> = {
+  confirmed: "Đã xác nhận",
   pending: "Chờ xác nhận",
   paid: "Đã thanh toán",
   shipped: "Đang giao hàng",

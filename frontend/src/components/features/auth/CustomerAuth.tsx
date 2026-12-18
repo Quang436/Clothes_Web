@@ -1,3 +1,4 @@
+import Access from "./Access";
 import { useState, type FormEvent } from "react";
 import { LoaderCircle } from "lucide-react";
 import { Link, Navigate, useLocation } from "react-router-dom";
@@ -133,6 +134,7 @@ export default function CustomerAuth({ mode }: { mode: "login" | "signup" }) {
           {submitting ? "Đang xử lý…" : title}
         </Button>
       </form>
+      {!isSignup&&<Access/>}
       <p className="tw-mb-0 tw-mt-7 tw-text-center tw-text-sm tw-text-muted-foreground">
         {isSignup ? "Đã có tài khoản?" : "Chưa có tài khoản?"}{" "}
         <Link

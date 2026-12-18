@@ -21,10 +21,10 @@ export const reviewService = {
       { signal }
     ),
 
-  create: (productId: string, payload: { rating: number; comment: string }) =>
+  create: (productId: string, payload: { rating: number; comment: string }, image?:File) =>
     api.post<ReviewMutationResponse>(
       `${API_ENDPOINTS.PRODUCTS}/${productId}/reviews`,
-      payload
+      image ? {...payload,image} : payload, image ? {headers:{"Content-Type":"multipart/form-data"}} : undefined
     ),
 
   remove: (reviewId: string) =>

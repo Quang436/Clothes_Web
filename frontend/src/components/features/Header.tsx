@@ -1,3 +1,4 @@
+import Notifications from "@/components/features/Notifications";
 import { useEffect, useState, type FormEvent } from "react";
 import { Heart, LogOut, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
@@ -167,6 +168,7 @@ export default function Header() {
               </Button>
             </div>
           )}
+            {user && <Notifications key={user._id} id={user._id}/>}
           <NavLink to="/wishlist" aria-label="Yêu thích" className="store-icon">
             <Heart />
           </NavLink>

@@ -1,3 +1,4 @@
+import Discovery from "@/components/features/product/Discovery";
 import { useCallback } from "react";
 import { isAxiosError } from "axios";
 import { ArrowLeft } from "lucide-react";
@@ -44,7 +45,7 @@ export default function ProductDetail() {
       </Link>
       <div className="tw-grid tw-items-start tw-gap-7 md:tw-grid-cols-2 md:tw-gap-10 lg:tw-gap-20">
         <div className="tw-mx-auto tw-w-full tw-max-w-[29rem]">
-          <ProductImage product={product} />
+          <div className="product-zoom" onMouseMove={e=>{const rect=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty("--focus",((e.clientX-rect.left)/rect.width*100)+"% "+((e.clientY-rect.top)/rect.height*100)+"%")}}><ProductImage product={product} /></div>
         </div>
         <div className="tw-min-w-0 md:tw-pt-3">
           <div className="tw-flex tw-items-start tw-justify-between tw-gap-4">
@@ -91,6 +92,7 @@ export default function ProductDetail() {
         </div>
       </div>
       <ReviewSection productId={product._id} />
+      <Discovery product={product}/>
     </article>
   );
 }

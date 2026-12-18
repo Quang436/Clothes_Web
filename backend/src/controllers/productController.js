@@ -320,7 +320,7 @@ const updateProduct = async (req, res, next) => {
       if (Number.isNaN(numericQty) || numericQty < 0) {
         return res.status(400).json({ error: "Số lượng tồn kho không hợp lệ" });
       }
-      product.quantity = Math.floor(numericQty);
+      if (!product.sizeStock) product.quantity = Math.floor(numericQty);
     }
 
     if (description !== undefined) {
@@ -339,6 +339,7 @@ const updateProduct = async (req, res, next) => {
     }
 
     if (sizes !== undefined) {
+      if (product.sizeStock && JSON.stringify(product.sizes) !== JSON.stringify(parseSizes(sizes))) return res.status(400).json({error:"Không thể thay đổi danh sách cỡ đã phân kho."});
       product.sizes = parseSizes(sizes);
     }
 

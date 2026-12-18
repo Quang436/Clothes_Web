@@ -1,6 +1,8 @@
+import Notifications from "@/components/features/Notifications";
 import React from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
+  Settings2,
   ArrowUpRight,
   LayoutDashboard,
   LogOut,
@@ -59,6 +61,7 @@ const ADMIN_NAV_ITEMS = [
     eyebrow: "Khuyến mãi",
     icon: TicketPercent,
   },
+  {to:"/admin/tools",label:"Vận hành",eyebrow:"Quản lý",icon:Settings2},
 ];
 
 // Phụ trách: Quang (đồng bộ phong cách tối giản FASCO)
@@ -212,6 +215,7 @@ const AdminLayout: React.FC = () => {
             </div>
 
             <div className="tw-flex tw-items-center tw-gap-4">
+            {user && <Notifications key={user._id} id={user._id}/>}
               <Link
                 to="/"
                 className="store-link tw-inline-flex tw-items-center tw-gap-1.5 tw-text-sm"
@@ -232,7 +236,9 @@ const AdminLayout: React.FC = () => {
 
           <main className="tw-flex-1 tw-p-4 sm:tw-p-8">
             <div ref={panel} key={currentNav.to} className="admin-panel tw-mx-auto tw-max-w-7xl">
-              <Outlet />
+              <React.Suspense fallback={<p role="status" className="tw-py-8 tw-text-center">Đang tải…</p>}>
+                <Outlet />
+              </React.Suspense>
             </div>
           </main>
         </div>

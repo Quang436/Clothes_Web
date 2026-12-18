@@ -1,3 +1,4 @@
+import {FitGuide} from "./Discovery";
 import { useState } from "react";
 import { Check, ShoppingBag } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
@@ -14,8 +15,8 @@ export default function ProductPurchase({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
   const [needsSize, setNeedsSize] = useState(false);
   const [added, setAdded] = useState("");
-  const inCart = quantityFor(product._id);
-  const available = product.quantity - inCart;
+  const inCart = quantityFor(product._id,product.sizeStock&&size?size:undefined);
+  const available = (product.sizeStock?.[size]??product.quantity) - inCart;
   const canBuy = available > 0 && product.sizes.length > 0;
 
   function purchase(buyNow: boolean) {
@@ -49,17 +50,18 @@ export default function ProductPurchase({ product }: { product: Product }) {
         <ToggleGroup type="single" aria-label="Kích thước" value={size} variant="outline"
           className="tw-flex-wrap tw-justify-start tw-gap-2.5"
           onValueChange={(value) => {
-            setSize(value);
+            setSize(value);setQuantity(1);
             setNeedsSize(false);
             setAdded("");
           }}>
           {product.sizes.map((option) => (
-            <ToggleGroupItem key={option} value={option}
+            <ToggleGroupItem disabled={!!product.sizeStock && (product.sizeStock[option]??0)<=quantityFor(product._id,option)} key={option} value={option}
               className="tw-h-11 tw-min-w-11 tw-px-3 tw-font-normal tw-shadow-none data-[state=on]:tw-border-black data-[state=on]:tw-bg-black/95 data-[state=on]:tw-text-white data-[state=on]:hover:tw-bg-black/75">
               {option}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
+        <FitGuide sizes={product.sizes}/>
         {needsSize && <p role="alert" className="tw-mb-0 tw-mt-2 tw-text-sm tw-text-destructive">Vui lòng chọn kích thước.</p>}
       </div>
       {canBuy && (

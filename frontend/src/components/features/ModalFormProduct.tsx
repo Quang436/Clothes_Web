@@ -233,7 +233,7 @@ const ModalFormProduct: React.FC<ModalFormProductProps> = ({
 
           <div className="md:tw-col-span-4">
             <Form.Item
-              label="Tồn kho"
+              label={editingProduct?.sizeStock?"Tồn kho · sửa tại Vận hành":"Tồn kho"}
               name="quantity"
               rules={[
                 { required: true, message: "Vui lòng nhập số lượng tồn kho" },
@@ -244,7 +244,7 @@ const ModalFormProduct: React.FC<ModalFormProductProps> = ({
                 },
               ]}
             >
-              <InputNumber style={{ width: "100%" }} min={0} placeholder="20" />
+              <InputNumber disabled={!!editingProduct?.sizeStock} style={{ width: "100%" }} min={0} placeholder="20" />
             </Form.Item>
           </div>
         </div>
@@ -255,6 +255,7 @@ const ModalFormProduct: React.FC<ModalFormProductProps> = ({
           rules={[{ required: true, message: "Vui lòng chọn ít nhất 1 size" }]}
         >
           <Select
+            disabled={!!editingProduct?.sizeStock}
             mode="tags"
             placeholder="Chọn hoặc nhập size (S, M, L, XL, 30, 32...)"
             options={DEFAULT_SIZE_OPTIONS.map((s) => ({ value: s, label: s }))}

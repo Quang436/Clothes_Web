@@ -328,3 +328,7 @@ body {
     animation: page-enter 180ms ease-out;
   }
 }
+
+@media (hover:hover) and (pointer:fine) {
+  .product-zoom:hover img { transform-origin: var(--focus, center); transform: scale(1.8); cursor: zoom-in; }
+}

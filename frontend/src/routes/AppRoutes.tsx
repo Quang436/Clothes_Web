@@ -18,13 +18,15 @@ import MyInvoices from "../pages/customer/MyInvoices";
 import Profile from "../pages/customer/Profile";
 import Wishlist from "../pages/customer/Wishlist";
 
-import AdminLogin from "../pages/admin/Login";
-import Dashboard from "../pages/admin/Dashboard";
-import ManageProduct from "../pages/admin/ManageProduct";
-import ManageCategory from "../pages/admin/ManageCategory";
-import ManageInvoice from "../pages/admin/ManageInvoice";
-import ManageUser from "../pages/admin/ManageUser";
-import ManageCoupon from "../pages/admin/ManageCoupon";
+const AdminLogin = React.lazy(() => import("../pages/admin/Login"));
+const Dashboard = React.lazy(() => import("../pages/admin/Dashboard"));
+const ManageProduct = React.lazy(() => import("../pages/admin/ManageProduct"));
+const ManageCategory = React.lazy(() => import("../pages/admin/ManageCategory"));
+const ManageInvoice = React.lazy(() => import("../pages/admin/ManageInvoice"));
+const ManageUser = React.lazy(() => import("../pages/admin/ManageUser"));
+const ManageCoupon = React.lazy(() => import("../pages/admin/ManageCoupon"));
+
+const Tools = React.lazy(() => import("@/pages/admin/Tools"));
 
 const AppRoutes: React.FC = () => {
   return (
@@ -50,7 +52,7 @@ const AppRoutes: React.FC = () => {
       </Route>
 
       {/* Đăng nhập admin riêng */}
-      <Route path="/admin/login" element={<AdminLogin />} />
+      <Route path="/admin/login" element={<React.Suspense fallback={<p role="status">Đang tải…</p>}><AdminLogin /></React.Suspense>} />
 
       {/* Khu vực quản trị viên */}
       <Route element={<RoleBaseLayout allowedRoles={["admin"]} redirectTo="/admin/login" />}>
@@ -61,6 +63,7 @@ const AppRoutes: React.FC = () => {
           <Route path="categories" element={<ManageCategory />} />
           <Route path="invoices" element={<ManageInvoice />} />
           <Route path="users" element={<ManageUser />} />
+          <Route path="tools" element={<Tools/>} />
           <Route path="coupons" element={<ManageCoupon />} />
         </Route>
       </Route>

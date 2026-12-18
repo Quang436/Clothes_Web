@@ -47,7 +47,10 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok", service: "clothes-web-backend" });
 });
 
+app.use("/api", require("./services/activity").audit);
+app.use("/api/store", require("./routes/store"));
 // Routes
+app.use("/api/access", require("./routes/access"));
 app.use("/api/users", userRouter);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/products", productRoutes);

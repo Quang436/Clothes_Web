@@ -6,7 +6,7 @@ const Coupon = require("../models/Coupon");
 const { evaluateCoupon } = require("./couponController");
 const config = require("../config");
 
-const ALLOWED_STATUSES = ["pending", "paid", "shipped", "completed", "cancelled"];
+const ALLOWED_STATUSES = ["pending", "confirmed", "paid", "shipped", "completed", "cancelled"];
 const ALLOWED_PAYMENT_METHODS = ["cod", "stripe"];
 
 const getStripeClient = () => {
@@ -27,14 +27,12 @@ const getPaymentOptions = (_req, res) => {
   res.json({ stripeMode });
 };
 
-const restoreStock = async (deductedList) => {
-  for (const entry of deductedList) {
-    await Product.updateOne(
-      { _id: entry.productId },
-      { $inc: { quantity: entry.quantity } }
-    );
-  }
-};
+const { changeStock, restoreStock } = require("../services/inventory");
+const { notify } = require("../services/activity");
+const labels = {pending:"Chờ xác nhận",confirmed:"Đã xác nhận",paid:"Đã thanh toán",shipped:"Đang giao",completed:"Hoàn thành",cancelled:"Đã hủy"};
+function announce(order) {
+  if (order) return notify(String(order.user.id), "Đơn #" + String(order._id).slice(-8) + " · " + labels[order.status], "/my-invoices?order=" + order._id);
+}
 
 const releaseCoupon = async (couponId) => {
   if (!couponId) return;
@@ -79,7 +77,7 @@ const createInvoice = async (req, res, next) => {
 
     // Chuẩn hóa danh sách sản phẩm và kiểm tra dữ liệu đầu vào
     const normalizedItems = [];
-    const neededByProduct = new Map();
+    const neededByProduct = new Set();
 
     for (const rawItem of items) {
       const productId =
@@ -103,7 +101,7 @@ const createInvoice = async (req, res, next) => {
 
       const idStr = String(productId);
       normalizedItems.push({ productId: idStr, size, quantity });
-      neededByProduct.set(idStr, (neededByProduct.get(idStr) || 0) + quantity);
+      neededByProduct.add(idStr);
     }
 
     // Lấy thông tin sản phẩm thật từ CSDL để tính lại giá (không tin giá từ client)
@@ -180,19 +178,9 @@ const createInvoice = async (req, res, next) => {
     }
 
     // Trừ tồn kho an toàn (atomic) cho từng sản phẩm
-    for (const [productId, neededQty] of neededByProduct.entries()) {
-      const product = productMap.get(productId);
-      const updatedProduct = await Product.findOneAndUpdate(
-        {
-          _id: productId,
-          price: productMap.get(productId).price,
-          isDeleted: false,
-          quantity: { $gte: neededQty },
-        },
-        { $inc: { quantity: -neededQty } },
-        { new: true }
-      );
-
+    for (const item of normalizedItems) {
+      const product = productMap.get(item.productId);
+      const updatedProduct = await changeStock({ ...item, price: product.price }, true);
       if (!updatedProduct) {
         await restoreStock(deductedStock);
         await releaseCoupon(claimedCouponId);
@@ -201,7 +189,7 @@ const createInvoice = async (req, res, next) => {
         });
       }
 
-      deductedStock.push({ productId, quantity: neededQty });
+      deductedStock.push(item);
     }
 
     // Xây dựng snapshot sản phẩm & tính lại tổng tiền từ giá CSDL
@@ -261,6 +249,7 @@ const createInvoice = async (req, res, next) => {
       couponCode: appliedCouponCode,
       totalAmount,
       status: "pending",
+      history: [{ status: "pending" }],
       paymentMethod,
       recipientName: String(recipientName || "").trim() || req.user.name,
       stripePaymentIntentId: paymentIntent?.id,
@@ -268,6 +257,10 @@ const createInvoice = async (req, res, next) => {
       phoneNumber: String(phoneNumber).trim(),
     });
 
+    await notify("admin", "Đơn mới #" + String(invoice._id).slice(-8), "/admin/invoices");
+    for (const p of await Product.find({ _id: { $in: productIds } }).lean().catch(() => [])) {
+      if (p.quantity < 5 || Object.values(p.sizeStock || {}).some(n => n < 5)) await notify("admin", "Sắp hết hàng · " + p.name, "/admin/tools");
+    }
     const responsePayload = {
       message: "Đặt hàng thành công",
       invoice,
@@ -313,9 +306,10 @@ async function recordPayment(intent) {
     isDeleted: false,
   };
   const paid = await Invoice.findOneAndUpdate(
-    { ...filter, status: "pending" }, { $set: { status: "paid" } }, { new: true }
+    { ...filter, status: "pending" }, { $set: { status: "paid", paidAt: new Date() }, $push: { history: {status:"paid", at:new Date()} } }, { new: true }
   );
   // Webhook và trình duyệt có thể xác nhận cùng lúc.
+  if (paid) await announce(paid);
   return paid || Invoice.findOne({ ...filter, status: { $in: ["paid", "shipped", "completed"] } });
 }
 
@@ -416,7 +410,7 @@ const cancelInvoice = async (req, res, next) => {
     // Chuyển trạng thái atomic để tránh trường hợp bấm hủy 2 lần làm hoàn tồn kho 2 lần
     const updatedInvoice = await Invoice.findOneAndUpdate(
       { _id: id, status: "pending", isDeleted: false },
-      { $set: { status: "cancelled" } },
+      { $set: { status: "cancelled" }, $push: { history: {status:"cancelled", at:new Date()} } },
       { new: true }
     );
 
@@ -426,9 +420,10 @@ const cancelInvoice = async (req, res, next) => {
       });
     }
 
+    await announce(updatedInvoice);
     await restoreStock(
       updatedInvoice.items.map((item) => ({
-        productId: item.product.id,
+        productId: item.product.id, size: item.size,
         quantity: item.quantity,
       }))
     );
@@ -521,13 +516,8 @@ const updateInvoiceStatus = async (req, res, next) => {
       });
     }
 
-    if (invoice.status === "cancelled") {
-      return res.status(400).json({
-        error: "Không thể thay đổi trạng thái của hóa đơn đã hủy",
-      });
-    }
-
-    if (invoice.paymentMethod === "stripe" && invoice.stripePaymentIntentId) {
+    if (!({pending:["confirmed","paid","cancelled"],confirmed:["paid","shipped","cancelled"],paid:["shipped"],shipped:["completed"]}[invoice.status] || []).includes(status)) return res.status(400).json({error:"Không thể chuyển trạng thái này."});
+    if (invoice.paymentMethod === "stripe") {
       if (status === "pending" || (invoice.status === "pending" && status !== "cancelled")) {
         return res.status(409).json({ error: "Trạng thái thanh toán phải được xác minh qua Stripe." });
       }
@@ -539,16 +529,17 @@ const updateInvoiceStatus = async (req, res, next) => {
     // Nếu admin chuyển đơn sang cancelled -> hoàn lại tồn kho (atomic)
     if (status === "cancelled") {
       const cancelledInvoice = await Invoice.findOneAndUpdate(
-        { _id: id, status: { $ne: "cancelled" }, isDeleted: false },
-        { $set: { status: "cancelled" } },
+        { _id: id, status: invoice.status, isDeleted: false },
+        { $set: { status: "cancelled" }, $push: { history: {status:"cancelled", at:new Date()} } },
         { new: true }
       );
       if (!cancelledInvoice) {
         return res.status(400).json({ error: "Hóa đơn đã được hủy trước đó" });
       }
+      await announce(cancelledInvoice);
       await restoreStock(
         cancelledInvoice.items.map((item) => ({
-          productId: item.product.id,
+          productId: item.product.id, size: item.size,
           quantity: item.quantity,
         }))
       );
@@ -558,12 +549,15 @@ const updateInvoiceStatus = async (req, res, next) => {
       });
     }
 
-    invoice.status = status;
-    await invoice.save();
+    const update = { status };
+    if (!invoice.paidAt && invoice.status !== "paid" && (status === "paid" || status === "completed")) update.paidAt = new Date();
+    const changed = await Invoice.findOneAndUpdate({ _id: id, status: invoice.status }, { $set: update, $push: { history: { status, at: new Date() } } }, {new:true});
+    if (!changed) return res.status(409).json({error:"Đơn vừa được cập nhật, hãy tải lại."});
+    await announce(changed);
 
     return res.status(200).json({
       message: "Cập nhật trạng thái hóa đơn thành công",
-      invoice,
+      invoice: changed,
     });
   } catch (error) {
     return next(error);

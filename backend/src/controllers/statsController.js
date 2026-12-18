@@ -87,6 +87,7 @@ const getAdminStats = async (req, res, next) => {
 
     const ordersByStatus = {
       pending: 0,
+      confirmed: 0,
       paid: 0,
       shipped: 0,
       completed: 0,

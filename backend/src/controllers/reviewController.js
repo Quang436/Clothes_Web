@@ -102,7 +102,9 @@ const createProductReview = async (req, res, next) => {
       product: product._id,
       rating,
       comment,
+      image: req.file ? "/uploads/"+req.file.filename : undefined,
     });
+    await require("../services/activity").notify("admin","Đánh giá mới · "+product.name,"/admin/tools?tab=reviews");
 
     const populated = await Review.findById(review._id).populate(
       "user",
