@@ -157,7 +157,7 @@ export default function Shop() {
                     <ToggleGroupItem
                       key={preset.id}
                       value={preset.id}
-                      className="tw-h-9 tw-px-2.5 tw-text-xs tw-font-normal tw-shadow-none data-[state=on]:tw-border-black data-[state=on]:tw-bg-black data-[state=on]:tw-text-white"
+                      className="tw-h-9 tw-px-2.5 tw-text-xs tw-font-normal tw-shadow-none data-[state=on]:tw-border-black data-[state=on]:tw-bg-black/95 data-[state=on]:tw-text-white data-[state=on]:hover:tw-bg-black/75"
                     >
                       {preset.label}
                     </ToggleGroupItem>
@@ -207,7 +207,7 @@ export default function Shop() {
                       <ToggleGroupItem
                         key={label}
                         value={label}
-                        className="tw-h-9 tw-min-w-9 tw-px-2 tw-font-normal tw-shadow-none data-[state=on]:tw-bg-black data-[state=on]:tw-text-white"
+                        className="tw-h-9 tw-min-w-9 tw-px-2 tw-font-normal tw-shadow-none data-[state=on]:tw-bg-black/95 data-[state=on]:tw-text-white data-[state=on]:hover:tw-bg-black/75"
                       >
                         {label}
                       </ToggleGroupItem>
@@ -233,7 +233,7 @@ export default function Shop() {
                         <ToggleGroupItem
                           key={label}
                           value={label}
-                          className="tw-h-9 tw-gap-1.5 tw-px-2.5 tw-text-xs tw-font-normal tw-shadow-none data-[state=on]:tw-border-black data-[state=on]:tw-bg-black data-[state=on]:tw-text-white"
+                          className="tw-h-9 tw-gap-1.5 tw-px-2.5 tw-text-xs tw-font-normal tw-shadow-none data-[state=on]:tw-border-black data-[state=on]:tw-bg-black/95 data-[state=on]:tw-text-white data-[state=on]:hover:tw-bg-black/75"
                         >
                           {swatch && (
                             <span
@@ -265,7 +265,7 @@ export default function Shop() {
                       <ToggleGroupItem
                         key={label}
                         value={label}
-                        className="tw-h-9 tw-px-3 tw-text-xs tw-font-normal tw-shadow-none data-[state=on]:tw-border-black data-[state=on]:tw-bg-black data-[state=on]:tw-text-white"
+                        className="tw-h-9 tw-px-3 tw-text-xs tw-font-normal tw-shadow-none data-[state=on]:tw-border-black data-[state=on]:tw-bg-black/95 data-[state=on]:tw-text-white data-[state=on]:hover:tw-bg-black/75"
                       >
                         {label}
                       </ToggleGroupItem>

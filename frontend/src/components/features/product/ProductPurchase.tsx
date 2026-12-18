@@ -55,7 +55,7 @@ export default function ProductPurchase({ product }: { product: Product }) {
           }}>
           {product.sizes.map((option) => (
             <ToggleGroupItem key={option} value={option}
-              className="tw-h-11 tw-min-w-11 tw-px-3 tw-font-normal tw-shadow-none data-[state=on]:tw-border-black data-[state=on]:tw-bg-black data-[state=on]:tw-text-white">
+              className="tw-h-11 tw-min-w-11 tw-px-3 tw-font-normal tw-shadow-none data-[state=on]:tw-border-black data-[state=on]:tw-bg-black/95 data-[state=on]:tw-text-white data-[state=on]:hover:tw-bg-black/75">
               {option}
             </ToggleGroupItem>
           ))}
@@ -77,7 +77,7 @@ export default function ProductPurchase({ product }: { product: Product }) {
         </div>
       )}
       <div className="tw-grid tw-gap-3">
-        <Button variant="outline" size="lg" className="tw-h-12 tw-border-black tw-text-black tw-shadow-none"
+        <Button variant="outline" size="lg" className="tw-h-12 tw-border-black/80 tw-text-black tw-shadow-none hover:tw-border-black/50 hover:tw-bg-black/5 hover:tw-backdrop-blur-sm"
           disabled={!canBuy} onClick={() => purchase(false)}>
           <ShoppingBag /> Thêm vào giỏ hàng
         </Button>

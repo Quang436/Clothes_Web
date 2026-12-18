@@ -48,7 +48,9 @@ export default function WishlistButton({ productId, productName }: WishlistButto
 
   const style = cn(
     "tw-shrink-0 tw-rounded-full tw-text-foreground tw-shadow-none [&_svg]:tw-stroke-[1.6]",
-    productName ? "tw-size-9 tw-border-0 tw-bg-white/95" : "tw-size-11 [&_svg]:tw-size-5"
+    productName
+      ? "tw-size-9 tw-border-0 tw-bg-white/90 hover:tw-bg-white/65 hover:tw-backdrop-blur-md"
+      : "tw-size-11 [&_svg]:tw-size-5 hover:tw-bg-black/5 hover:tw-backdrop-blur-sm"
   );
   if (!user && !loading) {
     return (

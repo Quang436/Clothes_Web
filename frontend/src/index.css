@@ -124,7 +124,7 @@ body {
   }
 
   .store-icon {
-    @apply tw-inline-flex tw-size-11 tw-shrink-0 tw-items-center tw-justify-center tw-bg-transparent tw-text-foreground tw-transition-opacity;
+    @apply tw-inline-flex tw-size-11 tw-shrink-0 tw-items-center tw-justify-center tw-rounded-full tw-bg-transparent tw-text-foreground tw-transition-all tw-duration-300 tw-ease-out;
   }
 
   .store-icon svg {
@@ -138,7 +138,7 @@ body {
   }
 
   .store-icon:hover {
-    @apply tw-opacity-65;
+    @apply tw-bg-black/5 tw-opacity-80 tw-backdrop-blur-sm;
   }
 
   .store-hero {
