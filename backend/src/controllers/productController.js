@@ -64,10 +64,6 @@ const getProducts = async (req, res) => {
 
     const filter = { isDeleted: false };
 
-    if (typeof name === "string" && name.trim()) {
-      filter.name = { $regex: productNamePattern(name), $options: "i" };
-    }
-
     // Lọc theo danh mục (hỗ trợ cả ObjectId lẫn slug)
     if (category && category.trim()) {
       const catValue = category.trim();
@@ -129,6 +125,38 @@ const getProducts = async (req, res) => {
     const pageNum = Math.max(1, parseInt(page, 10) || 1);
     const limitNum = Math.min(100, Math.max(1, parseInt(limit, 10) || 12));
     const skip = (pageNum - 1) * limitNum;
+
+    const trimmedName = typeof name === "string" ? name.trim() : "";
+
+    // Ưu tiên tìm kiếm bằng Text Index (name, brand, description), fallback sang regex tiếng Việt nếu không khớp trọn từ
+    if (trimmedName) {
+      const textFilter = { ...filter, $text: { $search: trimmedName } };
+      const textTotal = await Product.countDocuments(textFilter);
+
+      if (textTotal > 0) {
+        const useRelevanceSort = !req.query.sort;
+        const query = Product.find(
+          textFilter,
+          useRelevanceSort ? { score: { $meta: "textScore" } } : undefined
+        )
+          .populate("category", "name slug")
+          .sort(useRelevanceSort ? { score: { $meta: "textScore" }, createdAt: -1 } : sortOption)
+          .skip(skip)
+          .limit(limitNum);
+
+        const products = await query;
+        return res.json({
+          products,
+          total: textTotal,
+          page: pageNum,
+          limit: limitNum,
+          totalPages: Math.ceil(textTotal / limitNum),
+        });
+      }
+
+      // Fallback: hỗ trợ tìm từ khóa ngắn/chưa trọn từ hoặc tiếng Việt không dấu (đ -> d)
+      filter.name = { $regex: productNamePattern(trimmedName), $options: "i" };
+    }
 
     const [products, total] = await Promise.all([
       Product.find(filter)
