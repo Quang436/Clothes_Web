@@ -1,8 +1,9 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { isAxiosError } from "axios";
 import { CART_STORAGE_KEY } from "@/core/config/constant";
 import { productService } from "@/core/services/product.service";
 import type { CartItem, Product } from "@/types";
+import { MyContext } from "./MyContext";
 
 export interface CartContextValue {
   items: CartItem[];
@@ -18,9 +19,9 @@ export interface CartContextValue {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-function loadInitialCart(): CartItem[] {
+function loadInitialCart(storageKey: string = CART_STORAGE_KEY): CartItem[] {
   try {
-    const stored = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) ?? "[]");
+    const stored = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
     if (!Array.isArray(stored)) return [];
     return stored.filter((item) =>
       typeof item?.product?._id === "string" && item.product._id && typeof item.product.name === "string" &&
@@ -39,15 +40,39 @@ function countProduct(items: CartItem[], id: string) {
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState(loadInitialCart);
+  const { user, loading } = useContext(MyContext);
+  const cartKey = user?._id ? `${CART_STORAGE_KEY}_${user._id}` : null;
+  const [items, setItems] = useState<CartItem[]>([]);
+  const loadedKeyRef = useRef<string | null>(null);
 
+  // Chỉ lưu vào localStorage theo key riêng của tài khoản đang đăng nhập
   useEffect(() => {
+    if (!cartKey || loadedKeyRef.current !== cartKey) return;
     try {
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+      if (items.length === 0) {
+        localStorage.removeItem(cartKey);
+      } else {
+        localStorage.setItem(cartKey, JSON.stringify(items));
+      }
     } catch {
       // Giữ giỏ hàng trong bộ nhớ nếu trình duyệt không cho phép lưu.
     }
-  }, [items]);
+  }, [items, cartKey]);
+
+  // Đăng nhập: nạp giỏ hàng riêng của tài khoản | Đăng xuất: chỉ reset UI về [] (không xóa localStorage)
+  useEffect(() => {
+    if (loading) return;
+    if (!cartKey) {
+      loadedKeyRef.current = null;
+      setItems([]);
+      return;
+    }
+    loadedKeyRef.current = cartKey;
+    setItems(loadInitialCart(cartKey));
+    return () => {
+      loadedKeyRef.current = null;
+    };
+  }, [cartKey, loading]);
 
   const productIds = [...new Set(items.map((item) => item.product._id))].join(",");
   const refreshCart = useCallback(async (signal: AbortSignal) => {
