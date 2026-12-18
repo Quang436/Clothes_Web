@@ -84,5 +84,349 @@
     "updatedAt": {
       "$date": "2026-12-16T19:25:28.964Z"
     }
+  },
+  {
+    "user": {
+      "id": {
+        "$oid": "6b25534cede2fe7a11a16055"
+      },
+      "name": "Minh Anh",
+      "email": "shop-demo-1@example.test"
+    },
+    "items": [
+      {
+        "product": {
+          "id": {
+            "$oid": "6b255337da5e77f20a091302"
+          },
+          "name": "Polo Pique Hải Quân",
+          "price": 329000,
+          "image": "/uploads/03-ao-thun-polo-pique-xanh-navy.jpg"
+        },
+        "size": "M",
+        "quantity": 1
+      }
+    ],
+    "subtotal": 329000,
+    "discountAmount": 0,
+    "couponCode": "",
+    "totalAmount": 329000,
+    "status": "completed",
+    "paymentMethod": "cod",
+    "recipientName": "Minh Anh",
+    "address": "1 Đường Mẫu, Đà Nẵng",
+    "phoneNumber": "0900000000",
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534cede2fe7a11a16056"
+    },
+    "createdAt": {
+      "$date": "2026-12-08T15:36:48.292Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-08T15:36:48.292Z"
+    },
+    "__v": 0
+  },
+  {
+    "user": {
+      "id": {
+        "$oid": "6b25534cede2fe7a11a16059"
+      },
+      "name": "Gia Huy",
+      "email": "shop-demo-2@example.test"
+    },
+    "items": [
+      {
+        "product": {
+          "id": {
+            "$oid": "6b255339da5e77f20a091308"
+          },
+          "name": "Hoodie Khóa Kéo Xám Tro",
+          "price": 470000,
+          "image": "/uploads/18-ao-khoac-hoodie-zip-ni-bong-xam.jpg"
+        },
+        "size": "M",
+        "quantity": 2
+      }
+    ],
+    "subtotal": 940000,
+    "discountAmount": 0,
+    "couponCode": "",
+    "totalAmount": 940000,
+    "status": "completed",
+    "paymentMethod": "cod",
+    "recipientName": "Gia Huy",
+    "address": "2 Đường Mẫu, Đà Nẵng",
+    "phoneNumber": "0900000001",
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534cede2fe7a11a1605a"
+    },
+    "createdAt": {
+      "$date": "2026-12-09T15:36:48.766Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-09T15:36:48.766Z"
+    },
+    "__v": 0
+  },
+  {
+    "user": {
+      "id": {
+        "$oid": "6b25534dede2fe7a11a1605d"
+      },
+      "name": "Thảo Vy",
+      "email": "shop-demo-3@example.test"
+    },
+    "items": [
+      {
+        "product": {
+          "id": {
+            "$oid": "6b255339da5e77f20a09130e"
+          },
+          "name": "Blazer Công Sở Nâu Hạt Dẻ",
+          "price": 930000,
+          "image": "/uploads/20-ao-khoac-blazer-casual-nau-tay.jpg"
+        },
+        "size": "L",
+        "quantity": 1
+      }
+    ],
+    "subtotal": 930000,
+    "discountAmount": 0,
+    "couponCode": "",
+    "totalAmount": 930000,
+    "status": "completed",
+    "paymentMethod": "cod",
+    "recipientName": "Thảo Vy",
+    "address": "3 Đường Mẫu, Đà Nẵng",
+    "phoneNumber": "0900000002",
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534dede2fe7a11a1605e"
+    },
+    "createdAt": {
+      "$date": "2026-12-10T15:36:49.197Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-10T15:36:49.197Z"
+    },
+    "__v": 0
+  },
+  {
+    "user": {
+      "id": {
+        "$oid": "6b25534dede2fe7a11a16061"
+      },
+      "name": "Đức Minh",
+      "email": "shop-demo-4@example.test"
+    },
+    "items": [
+      {
+        "product": {
+          "id": {
+            "$oid": "6b25533ada5e77f20a091314"
+          },
+          "name": "Bomber Kaki Xanh Olive",
+          "price": 770000,
+          "image": "/uploads/16-ao-khoac-bomber-kaki-xanh-reu.jpg"
+        },
+        "size": "L",
+        "quantity": 2
+      }
+    ],
+    "subtotal": 1540000,
+    "discountAmount": 0,
+    "couponCode": "",
+    "totalAmount": 1540000,
+    "status": "completed",
+    "paymentMethod": "cod",
+    "recipientName": "Đức Minh",
+    "address": "4 Đường Mẫu, Đà Nẵng",
+    "phoneNumber": "0900000003",
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534dede2fe7a11a16062"
+    },
+    "createdAt": {
+      "$date": "2026-12-11T15:36:49.724Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-11T15:36:49.724Z"
+    },
+    "__v": 0
+  },
+  {
+    "user": {
+      "id": {
+        "$oid": "6b25534eede2fe7a11a16065"
+      },
+      "name": "Khánh Linh",
+      "email": "shop-demo-5@example.test"
+    },
+    "items": [
+      {
+        "product": {
+          "id": {
+            "$oid": "6b25533bda5e77f20a09131a"
+          },
+          "name": "Áo Dài Tay Dệt Tổ Ong Xám",
+          "price": 300000,
+          "image": "/uploads/05-ao-thun-tay-dai-waffle-xam.jpg"
+        },
+        "size": "L",
+        "quantity": 1
+      }
+    ],
+    "subtotal": 300000,
+    "discountAmount": 0,
+    "couponCode": "",
+    "totalAmount": 300000,
+    "status": "completed",
+    "paymentMethod": "cod",
+    "recipientName": "Khánh Linh",
+    "address": "5 Đường Mẫu, Đà Nẵng",
+    "phoneNumber": "0900000004",
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534eede2fe7a11a16066"
+    },
+    "createdAt": {
+      "$date": "2026-12-12T15:36:50.186Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-12T15:36:50.186Z"
+    },
+    "__v": 0
+  },
+  {
+    "user": {
+      "id": {
+        "$oid": "6b25534eede2fe7a11a16069"
+      },
+      "name": "Hải Nam",
+      "email": "shop-demo-6@example.test"
+    },
+    "items": [
+      {
+        "product": {
+          "id": {
+            "$oid": "6b25533bda5e77f20a091320"
+          },
+          "name": "Denim Trucker Xanh Indigo",
+          "price": 870000,
+          "image": "/uploads/17-ao-khoac-denim-trucker-xanh-co-dien.jpg"
+        },
+        "size": "M",
+        "quantity": 2
+      }
+    ],
+    "subtotal": 1740000,
+    "discountAmount": 0,
+    "couponCode": "",
+    "totalAmount": 1740000,
+    "status": "completed",
+    "paymentMethod": "cod",
+    "recipientName": "Hải Nam",
+    "address": "6 Đường Mẫu, Đà Nẵng",
+    "phoneNumber": "0900000005",
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534eede2fe7a11a1606a"
+    },
+    "createdAt": {
+      "$date": "2026-12-13T15:36:50.627Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-13T15:36:50.627Z"
+    },
+    "__v": 0
+  },
+  {
+    "user": {
+      "id": {
+        "$oid": "6b25534fede2fe7a11a1606d"
+      },
+      "name": "Ngọc Mai",
+      "email": "shop-demo-7@example.test"
+    },
+    "items": [
+      {
+        "product": {
+          "id": {
+            "$oid": "6b25533cda5e77f20a091326"
+          },
+          "name": "Baggy Denim Xanh Bạc",
+          "price": 600000,
+          "image": "/uploads/12-quan-jeans-ong-suong-baggy-xanh-nhat.jpg"
+        },
+        "size": "29",
+        "quantity": 1
+      }
+    ],
+    "subtotal": 600000,
+    "discountAmount": 0,
+    "couponCode": "",
+    "totalAmount": 600000,
+    "status": "completed",
+    "paymentMethod": "cod",
+    "recipientName": "Ngọc Mai",
+    "address": "7 Đường Mẫu, Đà Nẵng",
+    "phoneNumber": "0900000006",
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534fede2fe7a11a1606e"
+    },
+    "createdAt": {
+      "$date": "2026-12-14T15:36:51.017Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-14T15:36:51.017Z"
+    },
+    "__v": 0
+  },
+  {
+    "user": {
+      "id": {
+        "$oid": "6b25534fede2fe7a11a16071"
+      },
+      "name": "Nhật Long",
+      "email": "shop-demo-8@example.test"
+    },
+    "items": [
+      {
+        "product": {
+          "id": {
+            "$oid": "6b25533cda5e77f20a09132c"
+          },
+          "name": "Áo Gió Đen Gấp Gọn",
+          "price": 570000,
+          "image": "/uploads/19-ao-khoac-du-chong-nuoc-den.jpg"
+        },
+        "size": "L",
+        "quantity": 2
+      }
+    ],
+    "subtotal": 1140000,
+    "discountAmount": 0,
+    "couponCode": "",
+    "totalAmount": 1140000,
+    "status": "completed",
+    "paymentMethod": "cod",
+    "recipientName": "Nhật Long",
+    "address": "8 Đường Mẫu, Đà Nẵng",
+    "phoneNumber": "0900000007",
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534fede2fe7a11a16072"
+    },
+    "createdAt": {
+      "$date": "2026-12-15T15:36:51.454Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-15T15:36:51.454Z"
+    },
+    "__v": 0
   }
 ]

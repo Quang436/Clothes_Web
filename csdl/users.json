@@ -61,5 +61,205 @@
     "updatedAt": {
       "$date": "2026-12-16T19:25:28.913Z"
     }
+  },
+  {
+    "name": "Minh Anh",
+    "email": "shop-demo-1@example.test",
+    "password": "$2a$10$NtMlkQANL5eqACR3dkwVp.Hz9muMNz43KDt/sS/mhbggaO68lQHfu",
+    "role": "user",
+    "phone": "0900000000",
+    "address": "1 Đường Mẫu, Đà Nẵng",
+    "wishlist": [
+      {
+        "$oid": "6b255337da5e77f20a091302"
+      }
+    ],
+    "isBlocked": false,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534cede2fe7a11a16055"
+    },
+    "createdAt": {
+      "$date": "2026-12-01T15:36:48.228Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-01T15:36:48.228Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Gia Huy",
+    "email": "shop-demo-2@example.test",
+    "password": "$2a$10$OOUhoSkdmDp4liooepP0FeCMO/yqitZxDPilLixr0/hb8FirRzFhC",
+    "role": "user",
+    "phone": "0900000001",
+    "address": "2 Đường Mẫu, Đà Nẵng",
+    "wishlist": [
+      {
+        "$oid": "6b255339da5e77f20a091308"
+      }
+    ],
+    "isBlocked": false,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534cede2fe7a11a16059"
+    },
+    "createdAt": {
+      "$date": "2026-12-02T15:36:48.763Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-02T15:36:48.763Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Thảo Vy",
+    "email": "shop-demo-3@example.test",
+    "password": "$2a$10$us928.WaabKxj7ouFRtnA.Btp8fURrckhdBPkrALzy9p4TF8Y1SvO",
+    "role": "user",
+    "phone": "0900000002",
+    "address": "3 Đường Mẫu, Đà Nẵng",
+    "wishlist": [
+      {
+        "$oid": "6b255339da5e77f20a09130e"
+      }
+    ],
+    "isBlocked": false,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534dede2fe7a11a1605d"
+    },
+    "createdAt": {
+      "$date": "2026-12-03T15:36:49.195Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-03T15:36:49.195Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Đức Minh",
+    "email": "shop-demo-4@example.test",
+    "password": "$2a$10$k7IpjS1KfYoKMDXDZjXBHOegwmTH99jH5Yf8ONRrPAnJ0zANpatk6",
+    "role": "user",
+    "phone": "0900000003",
+    "address": "4 Đường Mẫu, Đà Nẵng",
+    "wishlist": [
+      {
+        "$oid": "6b25533ada5e77f20a091314"
+      }
+    ],
+    "isBlocked": false,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534dede2fe7a11a16061"
+    },
+    "createdAt": {
+      "$date": "2026-12-04T15:36:49.722Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T15:36:49.722Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Khánh Linh",
+    "email": "shop-demo-5@example.test",
+    "password": "$2a$10$ffBFQFmUxcaNlItZHSPezuTZRtJnfdMlh4cPkUzW6G6CXMkJRpP3q",
+    "role": "user",
+    "phone": "0900000004",
+    "address": "5 Đường Mẫu, Đà Nẵng",
+    "wishlist": [
+      {
+        "$oid": "6b25533bda5e77f20a09131a"
+      }
+    ],
+    "isBlocked": false,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534eede2fe7a11a16065"
+    },
+    "createdAt": {
+      "$date": "2026-12-05T15:36:50.182Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T15:36:50.182Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Hải Nam",
+    "email": "shop-demo-6@example.test",
+    "password": "$2a$10$xcIiIBvxbZN5Rq054ksDyu4.eQJxK3OarOSeRia3EzpicvgUy/bMe",
+    "role": "user",
+    "phone": "0900000005",
+    "address": "6 Đường Mẫu, Đà Nẵng",
+    "wishlist": [
+      {
+        "$oid": "6b25533bda5e77f20a091320"
+      }
+    ],
+    "isBlocked": false,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534eede2fe7a11a16069"
+    },
+    "createdAt": {
+      "$date": "2026-12-06T15:36:50.626Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-06T15:36:50.626Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Ngọc Mai",
+    "email": "shop-demo-7@example.test",
+    "password": "$2a$10$23f2YvA/iPF3J31CoDWJLO/zMofdD.rmbpVVHEcCVrki.1E1QfAcC",
+    "role": "user",
+    "phone": "0900000006",
+    "address": "7 Đường Mẫu, Đà Nẵng",
+    "wishlist": [
+      {
+        "$oid": "6b25533cda5e77f20a091326"
+      }
+    ],
+    "isBlocked": false,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534fede2fe7a11a1606d"
+    },
+    "createdAt": {
+      "$date": "2026-12-07T15:36:51.012Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-07T15:36:51.012Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Nhật Long",
+    "email": "shop-demo-8@example.test",
+    "password": "$2a$10$m6Lyv4qN0Hw0bXVPKYdojuv3gNSY1zbIHCST5uFLC/3Jjs/ZZOneu",
+    "role": "user",
+    "phone": "0900000007",
+    "address": "8 Đường Mẫu, Đà Nẵng",
+    "wishlist": [
+      {
+        "$oid": "6b25533cda5e77f20a09132c"
+      }
+    ],
+    "isBlocked": false,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25534fede2fe7a11a16071"
+    },
+    "createdAt": {
+      "$date": "2026-12-08T15:36:51.453Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-08T15:36:51.453Z"
+    },
+    "__v": 0
   }
 ]

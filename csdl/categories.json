@@ -54,5 +54,117 @@
     "updatedAt": {
       "$date": "2026-12-16T19:25:28.925Z"
     }
+  },
+  {
+    "name": "Áo polo",
+    "slug": "ao-polo",
+    "_id": {
+      "$oid": "6b255337da5e77f20a091301"
+    },
+    "createdAt": {
+      "$date": "2026-11-29T15:36:27Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-29T15:36:27Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Áo hoodie",
+    "slug": "ao-hoodie",
+    "_id": {
+      "$oid": "6b255339da5e77f20a091307"
+    },
+    "createdAt": {
+      "$date": "2026-11-30T15:36:29.031Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-30T15:36:29.031Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Áo blazer",
+    "slug": "ao-blazer",
+    "_id": {
+      "$oid": "6b255339da5e77f20a09130d"
+    },
+    "createdAt": {
+      "$date": "2026-12-01T15:36:29.727Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-01T15:36:29.727Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Áo bomber",
+    "slug": "ao-bomber",
+    "_id": {
+      "$oid": "6b25533ada5e77f20a091313"
+    },
+    "createdAt": {
+      "$date": "2026-12-02T15:36:30.480Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-02T15:36:30.480Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Áo dài tay",
+    "slug": "ao-dai-tay",
+    "_id": {
+      "$oid": "6b25533bda5e77f20a091319"
+    },
+    "createdAt": {
+      "$date": "2026-12-03T15:36:31.151Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-03T15:36:31.151Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Đồ denim",
+    "slug": "do-denim",
+    "_id": {
+      "$oid": "6b25533bda5e77f20a09131f"
+    },
+    "createdAt": {
+      "$date": "2026-12-04T15:36:31.767Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T15:36:31.767Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Quần baggy",
+    "slug": "quan-baggy",
+    "_id": {
+      "$oid": "6b25533cda5e77f20a091325"
+    },
+    "createdAt": {
+      "$date": "2026-12-05T15:36:32.357Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T15:36:32.357Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Áo khoác gió",
+    "slug": "ao-khoac-gio",
+    "_id": {
+      "$oid": "6b25533cda5e77f20a09132b"
+    },
+    "createdAt": {
+      "$date": "2026-12-06T15:36:32.867Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-06T15:36:32.867Z"
+    },
+    "__v": 0
   }
 ]

@@ -71,13 +71,24 @@ const AdminLayout: React.FC = () => {
     ADMIN_NAV_ITEMS.find((item) => location.pathname.startsWith(item.to)) ||
     ADMIN_NAV_ITEMS[0];
 
+  const navIndex = ADMIN_NAV_ITEMS.indexOf(currentNav);
+  const previousIndex = React.useRef(navIndex);
+  const panel = React.useRef<HTMLDivElement>(null);
+
+  React.useLayoutEffect(() => {
+    const offset = navIndex < previousIndex.current ? -14 : 14;
+    previousIndex.current = navIndex;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    panel.current?.style.setProperty("--admin-offset", offset + "px");
+  }, [navIndex]);
+
   const handleLogout = () => {
     logout();
     navigate("/admin/login", { replace: true });
   };
 
   const renderNavLinks = (isMobile = false) => (
-    <nav aria-label="Điều hướng quản trị" className="tw-flex tw-flex-col tw-gap-1">
+    <nav aria-label="Điều hướng quản trị" className="admin-nav tw-flex tw-flex-col tw-gap-1">
       {ADMIN_NAV_ITEMS.map(({ to, label, icon: Icon }) => {
         const linkEl = (
           <NavLink
@@ -112,7 +123,7 @@ const AdminLayout: React.FC = () => {
     <AdminThemeProvider>
       <div className="tw-flex tw-min-h-screen tw-bg-secondary">
         {/* Sidebar Desktop */}
-        <aside className="tw-hidden tw-w-64 tw-shrink-0 tw-flex-col tw-border-r tw-border-border tw-bg-background lg:tw-flex">
+        <aside className="tw-sticky tw-top-0 tw-hidden tw-h-dvh tw-w-64 tw-shrink-0 tw-overflow-y-auto tw-flex-col tw-border-r tw-border-border tw-bg-background lg:tw-flex">
           <div className="tw-border-b tw-border-border tw-px-6 tw-py-6">
             <Link
               to="/admin/dashboard"
@@ -142,7 +153,7 @@ const AdminLayout: React.FC = () => {
             <button
               type="button"
               onClick={handleLogout}
-              className="tw-flex tw-w-full tw-items-center tw-justify-center tw-gap-2 tw-rounded-md tw-border tw-border-border tw-bg-background tw-px-3 tw-py-2 tw-text-sm tw-text-foreground tw-transition-colors hover:tw-border-black hover:tw-bg-black hover:tw-text-white"
+              className="pressable tw-flex tw-w-full tw-items-center tw-justify-center tw-gap-2 tw-rounded-md tw-border tw-border-border tw-bg-background tw-px-3 tw-py-2 tw-text-sm tw-text-foreground tw-transition-colors hover:tw-border-black hover:tw-bg-black hover:tw-text-white"
             >
               <LogOut size={15} strokeWidth={1.6} aria-hidden="true" />
               <span>Đăng xuất</span>
@@ -182,7 +193,7 @@ const AdminLayout: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="tw-mt-6 tw-flex tw-w-full tw-items-center tw-justify-center tw-gap-2 tw-rounded-md tw-border tw-border-border tw-py-2.5 tw-text-sm hover:tw-bg-black hover:tw-text-white"
+                    className="pressable tw-mt-6 tw-flex tw-w-full tw-items-center tw-justify-center tw-gap-2 tw-rounded-md tw-border tw-border-border tw-py-2.5 tw-text-sm hover:tw-bg-black hover:tw-text-white"
                   >
                     <LogOut size={15} strokeWidth={1.6} />
                     <span>Đăng xuất</span>
@@ -190,7 +201,7 @@ const AdminLayout: React.FC = () => {
                 </SheetContent>
               </Sheet>
 
-              <div>
+              <div key={currentNav.to} className="page-enter">
                 <p className="store-label tw-mb-0 tw-text-muted-foreground">
                   {currentNav.eyebrow}
                 </p>
@@ -211,7 +222,7 @@ const AdminLayout: React.FC = () => {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="tw-inline-flex tw-items-center tw-gap-1.5 tw-rounded-md tw-border tw-border-border tw-px-3 tw-py-1.5 tw-text-xs tw-text-foreground tw-transition-colors hover:tw-border-black hover:tw-bg-black hover:tw-text-white lg:tw-hidden"
+                className="pressable tw-inline-flex tw-items-center tw-gap-1.5 tw-rounded-md tw-border tw-border-border tw-px-3 tw-py-1.5 tw-text-xs tw-text-foreground tw-transition-colors hover:tw-border-black hover:tw-bg-black hover:tw-text-white lg:tw-hidden"
               >
                 <LogOut size={14} strokeWidth={1.6} />
                 <span>Thoát</span>
@@ -220,7 +231,7 @@ const AdminLayout: React.FC = () => {
           </header>
 
           <main className="tw-flex-1 tw-p-4 sm:tw-p-8">
-            <div className="tw-mx-auto tw-max-w-7xl">
+            <div ref={panel} key={currentNav.to} className="admin-panel tw-mx-auto tw-max-w-7xl">
               <Outlet />
             </div>
           </main>

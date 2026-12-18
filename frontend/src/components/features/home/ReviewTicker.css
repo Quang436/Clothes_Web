@@ -1,0 +1,99 @@
+.review-board {
+  margin-top: clamp(2rem, 4vw, 4rem);
+  display: flex;
+  align-items: center;
+  padding: 1.1rem clamp(.75rem, 2.5vw, 3rem) 1.1rem 0;
+  color: #fff1d9;
+  background:
+    radial-gradient(circle, #edbf8020 .75px, transparent 1px) 0 0 / 5px 5px,
+    linear-gradient(105deg, #392419, #63402b 45%, #482c1d 85%, #372114);
+  box-shadow: inset 0 1px #2f1d14, inset 0 -1px #2f1d14;
+}
+
+.review-lines {
+  flex: 1;
+  min-width: 0;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.review-window {
+  overflow: hidden;
+  padding-block: .6rem;
+}
+
+.review-window + .review-window {
+  border-top: 1px solid #f2ca9533;
+}
+
+.review-track, .review-set, .review-entry {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.review-track {
+  animation: reviews-scroll linear infinite;
+}
+
+.review-window:nth-child(2) .review-track {
+  animation-direction: reverse;
+  animation-delay: -7s;
+}
+
+.review-board[data-paused="true"] .review-track {
+  animation-play-state: paused;
+}
+
+@keyframes reviews-scroll {
+  to { transform: translateX(-50%); }
+}
+
+.review-entry {
+  gap: .9rem;
+  font-size: clamp(.875rem, 1.1vw, 1.075rem);
+  text-shadow: 0 0 9px #ffc78040;
+}
+
+.review-stars {
+  color: #ffc075;
+  letter-spacing: .12em;
+  text-shadow: 0 0 8px #ffa33b77;
+}
+
+.review-author {
+  font-size: .77em;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #f2cfaa;
+}
+
+.review-entry::after {
+  content: "";
+  width: .32rem;
+  height: .32rem;
+  margin: 0 2rem 0 1.1rem;
+  background: #daa472;
+  transform: rotate(45deg);
+}
+
+.review-control {
+  width: 2.65rem;
+  height: 2.65rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #f9d2a680;
+  color: inherit;
+  background: transparent;
+}
+
+.review-control:hover { background: #ffffff1c; }
+
+@media (prefers-reduced-motion: reduce) {
+  .review-board { padding: 1rem; }
+  .review-lines { mask-image: none; }
+  .review-control, .review-set[aria-hidden="true"] { display: none; }
+  .review-window { overflow-x: auto; }
+  .review-track { animation: none; }
+}

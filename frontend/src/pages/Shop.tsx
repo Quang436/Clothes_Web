@@ -304,15 +304,17 @@ export default function Shop() {
             </div>
           </div>
           {result ? (
-            <ProductGrid products={result.products} />
+            <div className="product-results" aria-busy={Boolean(products.refreshing)}>
+              <ProductGrid products={result.products} />
+            </div>
           ) : <StoreQueryStatus query={products} label="sản phẩm" />}
           {result && (result.totalPages > 1 || page > 1) && (
             <nav aria-label="Phân trang" className="tw-mt-9 tw-flex tw-items-center tw-justify-center tw-gap-3 tw-text-sm">
-              <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => changePage(Math.min(page - 1, result.totalPages))}>
+              <Button variant="outline" size="sm" disabled={products.refreshing || page <= 1} onClick={() => changePage(Math.min(page - 1, result.totalPages))}>
                 Trang trước
               </Button>
               {page <= result.totalPages && <span>{page} / {result.totalPages}</span>}
-              <Button variant="outline" size="sm" disabled={page >= result.totalPages} onClick={() => changePage(page + 1)}>
+              <Button variant="outline" size="sm" disabled={products.refreshing || page >= result.totalPages} onClick={() => changePage(page + 1)}>
                 Trang sau
               </Button>
             </nav>

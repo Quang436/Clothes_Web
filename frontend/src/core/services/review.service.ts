@@ -9,7 +9,12 @@ export interface ReviewMutationResponse {
   numReviews: number;
 }
 
+export type RecentReview = Pick<Review, "_id" | "comment" | "rating"> & { author: string };
+
 export const reviewService = {
+  getRecent: (signal: AbortSignal) =>
+    api.get<{ reviews: RecentReview[] }>(API_ENDPOINTS.REVIEWS + "/recent", { signal }),
+
   getByProduct: (productId: string, signal?: AbortSignal) =>
     api.get<{ reviews: Review[] }>(
       `${API_ENDPOINTS.PRODUCTS}/${productId}/reviews`,

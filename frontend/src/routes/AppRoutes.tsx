@@ -1,5 +1,6 @@
 import React from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
+import AuthLayout from "../components/layouts/AuthLayout";
 import MainLayout from "../components/layouts/MainLayout";
 import AdminLayout from "../components/layouts/AdminLayout";
 import RoleBaseLayout from "../components/layouts/RoleBaseLayout";
@@ -34,8 +35,10 @@ const AppRoutes: React.FC = () => {
         <Route path="/shop" element={<Shop />} />
         <Route path="/product/:id" element={<ProductDetail />} />
         <Route path="/cart" element={<Cart />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<SignUp />} />
+        <Route element={<AuthLayout />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<SignUp />} />
+        </Route>
 
         {/* Route yêu cầu đăng nhập */}
         <Route element={<RoleBaseLayout allowedRoles={["user", "admin"]} redirectTo="/login" />}>

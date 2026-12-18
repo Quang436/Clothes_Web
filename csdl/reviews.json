@@ -118,5 +118,165 @@
     "updatedAt": {
       "$date": "2026-12-16T19:25:28.969Z"
     }
+  },
+  {
+    "user": {
+      "$oid": "6b25534cede2fe7a11a16055"
+    },
+    "product": {
+      "$oid": "6b255337da5e77f20a091302"
+    },
+    "rating": 5,
+    "comment": "Cổ áo đứng dáng, màu xanh rất đẹp.",
+    "_id": {
+      "$oid": "6b25534cede2fe7a11a16057"
+    },
+    "createdAt": {
+      "$date": "2026-12-11T15:36:48.359Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-11T15:36:48.359Z"
+    },
+    "__v": 0
+  },
+  {
+    "user": {
+      "$oid": "6b25534cede2fe7a11a16059"
+    },
+    "product": {
+      "$oid": "6b255339da5e77f20a091308"
+    },
+    "rating": 4,
+    "comment": "Nỉ ấm, khóa kéo trơn.",
+    "_id": {
+      "$oid": "6b25534cede2fe7a11a1605b"
+    },
+    "createdAt": {
+      "$date": "2026-12-12T15:36:48.772Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-12T15:36:48.772Z"
+    },
+    "__v": 0
+  },
+  {
+    "user": {
+      "$oid": "6b25534dede2fe7a11a1605d"
+    },
+    "product": {
+      "$oid": "6b255339da5e77f20a09130e"
+    },
+    "rating": 5,
+    "comment": "Vai áo vừa vặn, dễ phối đồ.",
+    "_id": {
+      "$oid": "6b25534dede2fe7a11a1605f"
+    },
+    "createdAt": {
+      "$date": "2026-12-13T15:36:49.205Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-13T15:36:49.205Z"
+    },
+    "__v": 0
+  },
+  {
+    "user": {
+      "$oid": "6b25534dede2fe7a11a16061"
+    },
+    "product": {
+      "$oid": "6b25533ada5e77f20a091314"
+    },
+    "rating": 5,
+    "comment": "Túi rộng, chất kaki chắc chắn.",
+    "_id": {
+      "$oid": "6b25534dede2fe7a11a16063"
+    },
+    "createdAt": {
+      "$date": "2026-12-14T15:36:49.726Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-14T15:36:49.726Z"
+    },
+    "__v": 0
+  },
+  {
+    "user": {
+      "$oid": "6b25534eede2fe7a11a16065"
+    },
+    "product": {
+      "$oid": "6b25533bda5e77f20a09131a"
+    },
+    "rating": 4,
+    "comment": "Tay áo hơi dài, vải mềm.",
+    "_id": {
+      "$oid": "6b25534eede2fe7a11a16067"
+    },
+    "createdAt": {
+      "$date": "2026-12-15T15:36:50.190Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-15T15:36:50.190Z"
+    },
+    "__v": 0
+  },
+  {
+    "user": {
+      "$oid": "6b25534eede2fe7a11a16069"
+    },
+    "product": {
+      "$oid": "6b25533bda5e77f20a091320"
+    },
+    "rating": 4,
+    "comment": "Đường may đẹp, đúng màu ảnh.",
+    "_id": {
+      "$oid": "6b25534eede2fe7a11a1606b"
+    },
+    "createdAt": {
+      "$date": "2026-12-16T15:36:50.630Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-16T15:36:50.630Z"
+    },
+    "__v": 0
+  },
+  {
+    "user": {
+      "$oid": "6b25534fede2fe7a11a1606d"
+    },
+    "product": {
+      "$oid": "6b25533cda5e77f20a091326"
+    },
+    "rating": 5,
+    "comment": "Ống rộng vừa ý, mặc thoải mái.",
+    "_id": {
+      "$oid": "6b25534fede2fe7a11a1606f"
+    },
+    "createdAt": {
+      "$date": "2026-12-17T15:36:51.021Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-17T15:36:51.021Z"
+    },
+    "__v": 0
+  },
+  {
+    "user": {
+      "$oid": "6b25534fede2fe7a11a16071"
+    },
+    "product": {
+      "$oid": "6b25533cda5e77f20a09132c"
+    },
+    "rating": 5,
+    "comment": "Áo nhẹ, gấp gọn để được trong balô.",
+    "_id": {
+      "$oid": "6b25534fede2fe7a11a16073"
+    },
+    "createdAt": {
+      "$date": "2026-12-18T15:36:51.458Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-18T15:36:51.458Z"
+    },
+    "__v": 0
   }
 ]

@@ -28,6 +28,25 @@ const recalculateProductRating = async (productId) => {
   return { averageRating, numReviews };
 };
 
+// GET /api/reviews/recent
+const getRecentReviews = async (req, res, next) => {
+  try {
+    const reviews = await Review.aggregate([
+      { $match: { comment: /\S/ } },
+      { $sort: { createdAt: -1, _id: -1 } },
+      { $lookup: { from: "products", localField: "product", foreignField: "_id", as: "item" } },
+      { $match: { "item.isDeleted": false } },
+      { $lookup: { from: "users", localField: "user", foreignField: "_id", as: "author" } },
+      { $match: { "author.isDeleted": false, "author.role": "user" } },
+      { $limit: 16 },
+      { $project: { comment: 1, rating: 1, author: { $first: "$author.name" } } },
+    ]);
+    res.json({ reviews });
+  } catch (error) {
+    next(error);
+  }
+};
+
 // GET /api/products/:id/reviews (Công khai)
 const getProductReviews = async (req, res, next) => {
   try {
@@ -140,6 +159,7 @@ const deleteReview = async (req, res, next) => {
 };
 
 module.exports = {
+  getRecentReviews,
   getProductReviews,
   createProductReview,
   deleteReview,

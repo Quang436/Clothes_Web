@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { LoaderCircle } from "lucide-react";
 import { Link, Navigate, useLocation } from "react-router-dom";
-import campaign from "@/assets/autumn-edit.webp";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/core/hooks/useAuth";
 import { userService } from "@/core/services/user.service";
@@ -79,81 +78,72 @@ export default function CustomerAuth({ mode }: { mode: "login" | "signup" }) {
   }
 
   return (
-    <section className="tw-grid tw-items-center md:tw-grid-cols-2 md:tw-gap-10 lg:tw-gap-16">
-      <div className="tw-relative tw-hidden tw-min-h-[clamp(34rem,68vh,45rem)] tw-self-stretch md:tw-block">
-        <img
-          src={campaign}
-          alt=""
-          className="tw-absolute tw-inset-0 tw-size-full tw-rounded-lg tw-object-cover tw-object-[79%_top] lg:tw-object-[83%_top] xl:tw-object-[86%_top]"
+    <div className="auth-form tw-py-4" data-mode={mode}>
+      <h1 className="store-heading">{isSignup ? "Tạo tài khoản" : title}</h1>
+      <form
+        noValidate
+        onSubmit={handleSubmit}
+        onChange={handleChange}
+        className="tw-mt-8 tw-grid tw-gap-5"
+      >
+        {isSignup && (
+          <AuthField
+            name="name"
+            label="Họ và tên"
+            autoComplete="name"
+            placeholder="Nhập họ và tên"
+            error={errors.name}
+          />
+        )}
+        <AuthField
+          name="email"
+          label="Email"
+          type="email"
+          autoComplete="email"
+          placeholder="ban@example.com"
+          error={errors.email}
         />
-      </div>
-      <div className="tw-mx-auto tw-w-full tw-max-w-[26rem] tw-py-4">
-        <h1 className="store-heading">{isSignup ? "Tạo tài khoản" : title}</h1>
-        <form
-          noValidate
-          onSubmit={handleSubmit}
-          onChange={handleChange}
-          className="tw-mt-8 tw-grid tw-gap-5"
-        >
-          {isSignup && (
-            <AuthField
-              name="name"
-              label="Họ và tên"
-              autoComplete="name"
-              placeholder="Nhập họ và tên"
-              error={errors.name}
-            />
-          )}
+        <AuthField
+          name="password"
+          label="Mật khẩu"
+          type="password"
+          autoComplete={isSignup ? "new-password" : "current-password"}
+          placeholder={isSignup ? "Ít nhất 6 ký tự" : "Nhập mật khẩu"}
+          error={errors.password}
+        />
+        {isSignup && (
           <AuthField
-            name="email"
-            label="Email"
-            type="email"
-            autoComplete="email"
-            placeholder="ban@example.com"
-            error={errors.email}
-          />
-          <AuthField
-            name="password"
-            label="Mật khẩu"
+            name="confirmPassword"
+            label="Xác nhận mật khẩu"
             type="password"
-            autoComplete={isSignup ? "new-password" : "current-password"}
-            placeholder={isSignup ? "Ít nhất 6 ký tự" : "Nhập mật khẩu"}
-            error={errors.password}
+            autoComplete="new-password"
+            placeholder="Nhập lại mật khẩu"
+            error={errors.confirmPassword}
           />
-          {isSignup && (
-            <AuthField
-              name="confirmPassword"
-              label="Xác nhận mật khẩu"
-              type="password"
-              autoComplete="new-password"
-              placeholder="Nhập lại mật khẩu"
-              error={errors.confirmPassword}
-            />
-          )}
-          {message && <p role="alert" className="tw-m-0 tw-text-sm tw-text-destructive">{message}</p>}
-          <Button
-            type="submit"
-            variant="store"
-            size="lg"
-            disabled={submitting}
-            className="tw-mt-2 tw-h-12 tw-text-base"
-          >
-            {submitting && <LoaderCircle aria-hidden="true" className="tw-animate-spin" />}
-            {submitting ? "Đang xử lý…" : title}
-          </Button>
-        </form>
-        <p className="tw-mb-0 tw-mt-7 tw-text-center tw-text-sm tw-text-muted-foreground">
-          {isSignup ? "Đã có tài khoản?" : "Chưa có tài khoản?"}{" "}
-          <Link
-            to={isSignup ? "/login" : "/signup"}
-            state={state}
-            replace
-            className="store-link tw-font-medium tw-underline"
-          >
-            {isSignup ? "Đăng nhập" : "Đăng ký"}
-          </Link>
-        </p>
-      </div>
-    </section>
+        )}
+        {message && <p role="alert" className="tw-m-0 tw-text-sm tw-text-destructive">{message}</p>}
+        <Button
+          type="submit"
+          variant="store"
+          size="lg"
+          disabled={submitting}
+          className="tw-mt-2 tw-h-12 tw-text-base"
+        >
+          {submitting && <LoaderCircle aria-hidden="true" className="tw-animate-spin" />}
+          {submitting ? "Đang xử lý…" : title}
+        </Button>
+      </form>
+      <p className="tw-mb-0 tw-mt-7 tw-text-center tw-text-sm tw-text-muted-foreground">
+        {isSignup ? "Đã có tài khoản?" : "Chưa có tài khoản?"}{" "}
+        <Link
+          to={isSignup ? "/login" : "/signup"}
+          state={state}
+          replace
+          className="store-link tw-font-medium tw-underline"
+        >
+          {isSignup ? "Đăng nhập" : "Đăng ký"}
+        </Link>
+      </p>
+    </div>
   );
 }

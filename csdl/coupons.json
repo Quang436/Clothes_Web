@@ -46,5 +46,197 @@
     "updatedAt": {
       "$date": "2026-12-16T19:25:28.992Z"
     }
+  },
+  {
+    "code": "POLO12",
+    "description": "Giảm 12% cho đơn từ 300.000 đ",
+    "discountType": "percent",
+    "discountValue": 12,
+    "minOrderAmount": 300000,
+    "maxDiscount": 120000,
+    "usageLimit": 25,
+    "usedCount": 0,
+    "expiresAt": {
+      "$date": "2027-12-31T16:59:59Z"
+    },
+    "isActive": true,
+    "_id": {
+      "$oid": "6b25534cede2fe7a11a16058"
+    },
+    "createdAt": {
+      "$date": "2026-12-02T15:36:48.363Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-02T15:36:48.363Z"
+    },
+    "__v": 0
+  },
+  {
+    "code": "THUDONG",
+    "description": "Giảm 15% cho đơn từ 300.000 đ",
+    "discountType": "percent",
+    "discountValue": 15,
+    "minOrderAmount": 300000,
+    "maxDiscount": 120000,
+    "usageLimit": 25,
+    "usedCount": 0,
+    "expiresAt": {
+      "$date": "2027-12-31T16:59:59Z"
+    },
+    "isActive": true,
+    "_id": {
+      "$oid": "6b25534cede2fe7a11a1605c"
+    },
+    "createdAt": {
+      "$date": "2026-12-03T15:36:48.774Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-03T15:36:48.774Z"
+    },
+    "__v": 0
+  },
+  {
+    "code": "CONGSO",
+    "description": "Giảm 75.000 đ cho đơn từ 300.000 đ",
+    "discountType": "fixed",
+    "discountValue": 75000,
+    "minOrderAmount": 300000,
+    "maxDiscount": 0,
+    "usageLimit": 25,
+    "usedCount": 0,
+    "expiresAt": {
+      "$date": "2027-12-31T16:59:59Z"
+    },
+    "isActive": true,
+    "_id": {
+      "$oid": "6b25534dede2fe7a11a16060"
+    },
+    "createdAt": {
+      "$date": "2026-12-04T15:36:49.294Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T15:36:49.294Z"
+    },
+    "__v": 0
+  },
+  {
+    "code": "BOMBER",
+    "description": "Giảm 50.000 đ cho đơn từ 300.000 đ",
+    "discountType": "fixed",
+    "discountValue": 50000,
+    "minOrderAmount": 300000,
+    "maxDiscount": 0,
+    "usageLimit": 25,
+    "usedCount": 0,
+    "expiresAt": {
+      "$date": "2027-12-31T16:59:59Z"
+    },
+    "isActive": true,
+    "_id": {
+      "$oid": "6b25534dede2fe7a11a16064"
+    },
+    "createdAt": {
+      "$date": "2026-12-05T15:36:49.727Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T15:36:49.727Z"
+    },
+    "__v": 0
+  },
+  {
+    "code": "MUAHE",
+    "description": "Giảm 8% cho đơn từ 300.000 đ",
+    "discountType": "percent",
+    "discountValue": 8,
+    "minOrderAmount": 300000,
+    "maxDiscount": 120000,
+    "usageLimit": 25,
+    "usedCount": 0,
+    "expiresAt": {
+      "$date": "2027-12-31T16:59:59Z"
+    },
+    "isActive": true,
+    "_id": {
+      "$oid": "6b25534eede2fe7a11a16068"
+    },
+    "createdAt": {
+      "$date": "2026-12-06T15:36:50.191Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-06T15:36:50.191Z"
+    },
+    "__v": 0
+  },
+  {
+    "code": "DENIM20",
+    "description": "Giảm 20% cho đơn từ 300.000 đ",
+    "discountType": "percent",
+    "discountValue": 20,
+    "minOrderAmount": 300000,
+    "maxDiscount": 120000,
+    "usageLimit": 25,
+    "usedCount": 0,
+    "expiresAt": {
+      "$date": "2027-12-31T16:59:59Z"
+    },
+    "isActive": true,
+    "_id": {
+      "$oid": "6b25534eede2fe7a11a1606c"
+    },
+    "createdAt": {
+      "$date": "2026-12-07T15:36:50.630Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-07T15:36:50.630Z"
+    },
+    "__v": 0
+  },
+  {
+    "code": "BAGGY",
+    "description": "Giảm 35.000 đ cho đơn từ 300.000 đ",
+    "discountType": "fixed",
+    "discountValue": 35000,
+    "minOrderAmount": 300000,
+    "maxDiscount": 0,
+    "usageLimit": 25,
+    "usedCount": 0,
+    "expiresAt": {
+      "$date": "2027-12-31T16:59:59Z"
+    },
+    "isActive": true,
+    "_id": {
+      "$oid": "6b25534fede2fe7a11a16070"
+    },
+    "createdAt": {
+      "$date": "2026-12-08T15:36:51.022Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-08T15:36:51.022Z"
+    },
+    "__v": 0
+  },
+  {
+    "code": "DICHOI",
+    "description": "Giảm 40.000 đ cho đơn từ 300.000 đ",
+    "discountType": "fixed",
+    "discountValue": 40000,
+    "minOrderAmount": 300000,
+    "maxDiscount": 0,
+    "usageLimit": 25,
+    "usedCount": 0,
+    "expiresAt": {
+      "$date": "2027-12-31T16:59:59Z"
+    },
+    "isActive": true,
+    "_id": {
+      "$oid": "6b25534fede2fe7a11a16074"
+    },
+    "createdAt": {
+      "$date": "2026-12-09T15:36:51.459Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-09T15:36:51.459Z"
+    },
+    "__v": 0
   }
 ]

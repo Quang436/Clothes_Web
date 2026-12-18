@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from "react-router-dom";
+import ReviewTicker from "@/components/features/home/ReviewTicker";
 import CollectionBanner from "@/components/features/home/CollectionBanner";
 import CategoryFilter from "@/components/features/product/CategoryFilter";
 import ProductGrid from "@/components/features/product/ProductGrid";
@@ -16,7 +17,8 @@ export default function Home() {
   return (
     <>
       <CollectionBanner />
-      <section className="store-container tw-py-12 lg:tw-py-20" aria-labelledby="arrivals">
+      <ReviewTicker />
+      <section className="store-container tw-py-10 lg:tw-py-14" aria-labelledby="arrivals">
         <h2 id="arrivals" className="store-heading tw-text-center">Sản phẩm mới</h2>
         <div className="tw-my-6 md:tw-my-10">
           {categories.data ? (

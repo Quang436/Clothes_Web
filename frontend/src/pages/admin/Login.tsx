@@ -74,7 +74,7 @@ const AdminLogin: React.FC = () => {
         </header>
 
         <main className="tw-flex tw-flex-1 tw-items-center tw-justify-center tw-px-4 tw-py-12">
-          <div className="tw-w-full tw-max-w-md tw-rounded-md tw-border tw-border-border tw-bg-background tw-p-8 sm:tw-p-10">
+          <div className="admin-login-panel tw-w-full tw-max-w-md tw-rounded-md tw-border tw-border-border tw-bg-background tw-p-8 sm:tw-p-10">
             <div className="tw-mb-8 tw-text-center">
               <div className="tw-mx-auto tw-mb-4 tw-inline-flex tw-size-11 tw-items-center tw-justify-center tw-rounded-full tw-border tw-border-border tw-bg-secondary tw-text-foreground">
                 <ShieldCheck size={20} strokeWidth={1.6} aria-hidden="true" />

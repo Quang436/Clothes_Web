@@ -632,5 +632,258 @@
     "updatedAt": {
       "$date": "2026-12-16T19:25:28.981Z"
     }
+  },
+  {
+    "name": "Polo Pique Hải Quân",
+    "brand": "Uniqlo",
+    "price": 329000,
+    "description": "Viền cổ gọn gàng, vải pique thoáng khí.",
+    "image": "/uploads/03-ao-thun-polo-pique-xanh-navy.jpg",
+    "category": {
+      "$oid": "6b255337da5e77f20a091301"
+    },
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "Xanh navy",
+    "ageGroup": "Trên 35",
+    "quantity": 17,
+    "averageRating": 5,
+    "numReviews": 1,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b255337da5e77f20a091302"
+    },
+    "createdAt": {
+      "$date": "2026-11-30T15:36:27.047Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-30T15:36:27.047Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Hoodie Khóa Kéo Xám Tro",
+    "brand": "Coolmate",
+    "price": 470000,
+    "description": "Nỉ mềm, có mũ và hai túi tiện dụng.",
+    "image": "/uploads/18-ao-khoac-hoodie-zip-ni-bong-xam.jpg",
+    "category": {
+      "$oid": "6b255339da5e77f20a091307"
+    },
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "Xám",
+    "ageGroup": "Dưới 18",
+    "quantity": 19,
+    "averageRating": 4,
+    "numReviews": 1,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b255339da5e77f20a091308"
+    },
+    "createdAt": {
+      "$date": "2026-12-01T15:36:29.033Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-01T15:36:29.033Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Blazer Công Sở Nâu Hạt Dẻ",
+    "brand": "Routine",
+    "price": 930000,
+    "description": "Phom suông thanh lịch cho ngày đi làm.",
+    "image": "/uploads/20-ao-khoac-blazer-casual-nau-tay.jpg",
+    "category": {
+      "$oid": "6b255339da5e77f20a09130d"
+    },
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "Nâu",
+    "ageGroup": "Trên 35",
+    "quantity": 23,
+    "averageRating": 5,
+    "numReviews": 1,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b255339da5e77f20a09130e"
+    },
+    "createdAt": {
+      "$date": "2026-12-02T15:36:29.727Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-02T15:36:29.727Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Bomber Kaki Xanh Olive",
+    "brand": "Zara",
+    "price": 770000,
+    "description": "Bo tay ôm nhẹ, thích hợp khi trời se lạnh.",
+    "image": "/uploads/16-ao-khoac-bomber-kaki-xanh-reu.jpg",
+    "category": {
+      "$oid": "6b25533ada5e77f20a091313"
+    },
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "Xanh rêu",
+    "ageGroup": "18 - 25",
+    "quantity": 25,
+    "averageRating": 5,
+    "numReviews": 1,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25533ada5e77f20a091314"
+    },
+    "createdAt": {
+      "$date": "2026-12-03T15:36:30.481Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-03T15:36:30.481Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Áo Dài Tay Dệt Tổ Ong Xám",
+    "brand": "Uniqlo",
+    "price": 300000,
+    "description": "Bề mặt dệt nổi, co giãn nhẹ.",
+    "image": "/uploads/05-ao-thun-tay-dai-waffle-xam.jpg",
+    "category": {
+      "$oid": "6b25533bda5e77f20a091319"
+    },
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "Xám",
+    "ageGroup": "26 - 35",
+    "quantity": 29,
+    "averageRating": 4,
+    "numReviews": 1,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25533bda5e77f20a09131a"
+    },
+    "createdAt": {
+      "$date": "2026-12-04T15:36:31.157Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T15:36:31.157Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Denim Trucker Xanh Indigo",
+    "brand": "Levi's",
+    "price": 870000,
+    "description": "Denim đứng phom với đường may nổi bật.",
+    "image": "/uploads/17-ao-khoac-denim-trucker-xanh-co-dien.jpg",
+    "category": {
+      "$oid": "6b25533bda5e77f20a09131f"
+    },
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "Xanh navy",
+    "ageGroup": "18 - 25",
+    "quantity": 31,
+    "averageRating": 4,
+    "numReviews": 1,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25533bda5e77f20a091320"
+    },
+    "createdAt": {
+      "$date": "2026-12-05T15:36:31.768Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T15:36:31.768Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Baggy Denim Xanh Bạc",
+    "brand": "Zara",
+    "price": 600000,
+    "description": "Ống rộng thoải mái, dễ phối giày thể thao.",
+    "image": "/uploads/12-quan-jeans-ong-suong-baggy-xanh-nhat.jpg",
+    "category": {
+      "$oid": "6b25533cda5e77f20a091325"
+    },
+    "sizes": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32"
+    ],
+    "color": "Xanh dương",
+    "ageGroup": "Dưới 18",
+    "quantity": 35,
+    "averageRating": 5,
+    "numReviews": 1,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25533cda5e77f20a091326"
+    },
+    "createdAt": {
+      "$date": "2026-12-06T15:36:32.360Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-06T15:36:32.360Z"
+    },
+    "__v": 0
+  },
+  {
+    "name": "Áo Gió Đen Gấp Gọn",
+    "brand": "Uniqlo",
+    "price": 570000,
+    "description": "Vải dù nhẹ cản gió, dễ mang theo khi đi xa.",
+    "image": "/uploads/19-ao-khoac-du-chong-nuoc-den.jpg",
+    "category": {
+      "$oid": "6b25533cda5e77f20a09132b"
+    },
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "Đen",
+    "ageGroup": "Trên 35",
+    "quantity": 37,
+    "averageRating": 5,
+    "numReviews": 1,
+    "isDeleted": false,
+    "_id": {
+      "$oid": "6b25533cda5e77f20a09132c"
+    },
+    "createdAt": {
+      "$date": "2026-12-07T15:36:32.868Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-07T15:36:32.868Z"
+    },
+    "__v": 0
   }
 ]
