@@ -126,40 +126,34 @@ const getProducts = async (req, res) => {
     const limitNum = Math.min(100, Math.max(1, parseInt(limit, 10) || 12));
     const skip = (pageNum - 1) * limitNum;
 
-    const trimmedName = typeof name === "string" ? name.trim() : "";
-
-    // Ưu tiên tìm kiếm bằng Text Index (name, brand, description), fallback sang regex tiếng Việt nếu không khớp trọn từ
-    if (trimmedName) {
-      const textFilter = { ...filter, $text: { $search: trimmedName } };
-      const textTotal = await Product.countDocuments(textFilter);
-
-      if (textTotal > 0) {
-        const useRelevanceSort = !req.query.sort;
-        const query = Product.find(
-          textFilter,
-          useRelevanceSort ? { score: { $meta: "textScore" } } : undefined
-        )
-          .populate("category", "name slug")
-          .sort(useRelevanceSort ? { score: { $meta: "textScore" }, createdAt: -1 } : sortOption)
-          .skip(skip)
-          .limit(limitNum);
-
-        const products = await query;
-        return res.json({
-          products,
-          total: textTotal,
-          page: pageNum,
-          limit: limitNum,
-          totalPages: Math.ceil(textTotal / limitNum),
-        });
+    const search = typeof name === "string" ? name.trim().replace(/\s+/g, " ") : "";
+    let projection;
+    if (search) {
+      const pattern = { $regex: productNamePattern(search), $options: "i" };
+      const phrase = search.includes(" ");
+      // Prefer a matching product name over incidental mentions in descriptions.
+      if (phrase && await Product.exists({ ...filter, name: pattern })) {
+        filter.name = pattern;
       }
 
-      // Fallback: hỗ trợ tìm từ khóa ngắn/chưa trọn từ hoặc tiếng Việt không dấu (đ -> d)
-      filter.name = { $regex: productNamePattern(trimmedName), $options: "i" };
+      const text = { $search: phrase ? '"' + search.replace(/"/g, " ") + '"' : search };
+      if (await Product.exists({ ...filter, $text: text })) {
+        filter.$text = text;
+        if (!req.query.sort) {
+          projection = { score: { $meta: "textScore" } };
+          sortOption = { score: { $meta: "textScore" }, createdAt: -1 };
+        }
+      } else if (!filter.name) {
+        // Partial words and Vietnamese spelling variants missing from the text index.
+        filter.$or = [{ name: pattern }, { brand: pattern }, { description: pattern }];
+      }
     }
 
+    // Keep pages stable when several products have the same score or price.
+    sortOption._id = -1;
+
     const [products, total] = await Promise.all([
-      Product.find(filter)
+      Product.find(filter, projection)
         .populate("category", "name slug")
         .sort(sortOption)
         .skip(skip)

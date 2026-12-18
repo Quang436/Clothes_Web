@@ -35,9 +35,9 @@ export default function Shop() {
   const minPrice = parseOptionalNumber(params.get("minPrice"));
   const maxPrice = parseOptionalNumber(params.get("maxPrice"));
   const rawSort = params.get("sort");
-  const sort: ProductSortOption = SORT_OPTIONS.some((o) => o.value === rawSort)
-    ? (rawSort as ProductSortOption)
-    : "newest";
+  const searching = Boolean(name.trim());
+  const defaultSort = searching ? undefined : "newest";
+  const sort = SORT_OPTIONS.find((o) => o.value === rawSort)?.value ?? defaultSort;
   const pageParam = Number(params.get("page"));
   const page = Number.isSafeInteger(pageParam) && pageParam > 0 ? pageParam : 1;
 
@@ -289,10 +289,11 @@ export default function Shop() {
                 <span className="tw-hidden sm:tw-inline">Sắp xếp:</span>
                 <select
                   aria-label="Sắp xếp sản phẩm"
-                  value={sort}
-                  onChange={(e) => setFilter("sort", e.target.value === "newest" ? "" : e.target.value)}
+                  value={sort ?? ""}
+                  onChange={(e) => setFilter("sort", e.target.value === defaultSort ? "" : e.target.value)}
                   className="tw-h-9 tw-rounded-sm tw-border tw-border-border tw-bg-background tw-px-3 tw-text-sm tw-text-foreground focus:tw-border-black focus:tw-outline-none"
                 >
+                  {searching && <option value="">Liên quan nhất</option>}
                   {SORT_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
                       {opt.label}
