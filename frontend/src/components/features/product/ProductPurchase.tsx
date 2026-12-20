@@ -1,7 +1,8 @@
 import {FitGuide} from "./Discovery";
 import { useState } from "react";
 import { Check, ShoppingBag } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "@/core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import QuantitySelector from "@/components/shared/QuantitySelector";
@@ -10,6 +11,8 @@ import type { Product } from "@/types";
 
 export default function ProductPurchase({ product }: { product: Product }) {
   const { addToCart, quantityFor } = useCart();
+  const { user, loading } = useAuth();
+  const location = useLocation();
   const navigate = useNavigate();
   const [size, setSize] = useState("");
   const [quantity, setQuantity] = useState(1);
@@ -20,6 +23,11 @@ export default function ProductPurchase({ product }: { product: Product }) {
   const canBuy = available > 0 && product.sizes.length > 0;
 
   function purchase(buyNow: boolean) {
+    if (loading) return;
+    if (!user) {
+      navigate("/login", { state: { from: location, requireCartLogin: true } });
+      return;
+    }
     if (!size) {
       setNeedsSize(true);
       return;
@@ -80,10 +88,10 @@ export default function ProductPurchase({ product }: { product: Product }) {
       )}
       <div className="tw-grid tw-gap-3">
         <Button variant="outline" size="lg" className="tw-h-12 tw-border-black/80 tw-text-black tw-shadow-none hover:tw-border-black/50 hover:tw-bg-black/5 hover:tw-backdrop-blur-sm"
-          disabled={!canBuy} onClick={() => purchase(false)}>
+          disabled={loading || !canBuy} onClick={() => purchase(false)}>
           <ShoppingBag /> Thêm vào giỏ hàng
         </Button>
-        <Button variant="store" size="lg" className="tw-h-12" disabled={!canBuy} onClick={() => purchase(true)}>
+        <Button variant="store" size="lg" className="tw-h-12" disabled={loading || !canBuy} onClick={() => purchase(true)}>
           Mua ngay
         </Button>
       </div>

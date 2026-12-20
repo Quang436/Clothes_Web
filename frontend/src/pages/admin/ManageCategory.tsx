@@ -229,6 +229,7 @@ const ManageCategory: React.FC = () => {
       <div className="tw-rounded-md tw-border tw-border-border tw-bg-background tw-p-5">
         <Table<Category>
           rowKey="_id"
+          scroll={{ x: 640 }}
           columns={columns}
           dataSource={categories}
           loading={loading}

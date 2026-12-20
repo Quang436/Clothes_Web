@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import {
   Button,
   Descriptions,
+  Grid,
   Input,
   Modal,
   Select,
@@ -53,6 +54,8 @@ const formatDateTime = (iso?: string) => {
 
 // Phụ trách: Quang (đồng bộ phong cách tối giản FASCO)
 const ManageInvoice: React.FC = () => {
+  const { md } = Grid.useBreakpoint();
+  const detailColumns = md ? 2 : 1;
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [loading, setLoading] = useState(false);
   const [statusFilter, setStatusFilter] = useState<InvoiceStatus | undefined>(
@@ -368,7 +371,13 @@ const ManageInvoice: React.FC = () => {
       >
         {selectedInvoice && (
           <div className="tw-mt-4 tw-space-y-4">
-            <Descriptions bordered size="small" column={2}>
+            <Descriptions
+              bordered
+              size="small"
+              column={detailColumns}
+              layout={md ? "horizontal" : "vertical"}
+              styles={{ content: { overflowWrap: "anywhere" } }}
+            >
               <Descriptions.Item label="Khách hàng">
                 {selectedInvoice.user?.name}
               </Descriptions.Item>
@@ -381,7 +390,7 @@ const ManageInvoice: React.FC = () => {
               <Descriptions.Item label="Phương thức">
                 {PAYMENT_METHOD_LABELS[selectedInvoice.paymentMethod]}
               </Descriptions.Item>
-              <Descriptions.Item label="Địa chỉ giao hàng" span={2}>
+              <Descriptions.Item label="Địa chỉ giao hàng" span={detailColumns}>
                 {selectedInvoice.address}
               </Descriptions.Item>
               <Descriptions.Item label="Trạng thái">
@@ -398,6 +407,7 @@ const ManageInvoice: React.FC = () => {
             <Table<InvoiceItem>
               rowKey={(item) => `${item.product.id}-${item.size}`}
               columns={itemColumns}
+              scroll={{ x: 600 }}
               dataSource={selectedInvoice.items}
               pagination={false}
               size="small"

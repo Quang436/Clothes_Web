@@ -81,6 +81,11 @@ export default function CustomerAuth({ mode }: { mode: "login" | "signup" }) {
   return (
     <div className="auth-form tw-py-4" data-mode={mode}>
       <h1 className="store-heading">{isSignup ? "Tạo tài khoản" : title}</h1>
+      {!isSignup && state?.requireCartLogin && (
+        <p role="status" className="tw-mt-3 tw-text-sm tw-text-muted-foreground">
+          Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng hoặc mua ngay.
+        </p>
+      )}
       <form
         noValidate
         onSubmit={handleSubmit}
