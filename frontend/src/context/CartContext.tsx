@@ -94,6 +94,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [productIds]);
 
   function addToCart(product: Product, size: string, quantity = 1) {
+    if (loading || !cartKey) return;
     if (product.isDeleted || !product.sizes.includes(size) || !Number.isSafeInteger(quantity) || quantity < 1) return;
     setItems((current) => {
       if (countProduct(current, product._id, product.sizeStock?size:undefined) + quantity > (product.sizeStock?.[size]??product.quantity)) return current;

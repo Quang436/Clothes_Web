@@ -17,19 +17,39 @@ export default function Notifications({ id }: { id: string }) {
   const [seen, setSeen] = useState(() => localStorage.getItem(key) || "");
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const abort = new AbortController();
-    let retry: number;
-    async function listen() {
+    const token = localStorage.getItem(TOKEN_STORAGE_KEY);
+    let active: AbortController | undefined;
+    let timer: number | undefined;
+
+    function stop() {
+      window.clearTimeout(timer);
+      active?.abort();
+      active = undefined;
+    }
+
+    function sync() {
+      if (document.hidden || !token || token !== localStorage.getItem(TOKEN_STORAGE_KEY)) {
+        stop();
+      } else if (!active) {
+        // Skip short-lived pages during rapid back/forward navigation.
+        const controller = new AbortController();
+        active = controller;
+        timer = window.setTimeout(() => listen(controller.signal), 350);
+      }
+    }
+
+    async function listen(signal: AbortSignal) {
       try {
         const res = await fetch(api.defaults.baseURL + "/store/notifications?stream=1", {
-          signal: abort.signal,
-          headers: { Authorization: "Bearer " + localStorage.getItem(TOKEN_STORAGE_KEY) },
+          signal,
+          headers: { Authorization: "Bearer " + token },
         });
         if (!res.ok || !res.body) throw Error();
         const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
         let buffer = "";
         while (true) {
           const { done, value } = await reader.read();
+          if (signal.aborted) return;
           if (done) break;
           const frames = (buffer + value).split("\n\n");
           buffer = frames.pop() || "";
@@ -42,12 +62,18 @@ export default function Notifications({ id }: { id: string }) {
       } catch {
         /* Retry after reconnecting. */
       }
-      if (!abort.signal.aborted) retry = window.setTimeout(listen, 5000);
+      if (!signal.aborted) timer = window.setTimeout(() => listen(signal), 5000);
     }
-    listen();
+    // Cached pages must release their HTTP connection until restored.
+    window.addEventListener("pagehide", stop);
+    window.addEventListener("pageshow", sync);
+    document.addEventListener("visibilitychange", sync);
+    sync();
     return () => {
-      abort.abort();
-      window.clearTimeout(retry);
+      window.removeEventListener("pagehide", stop);
+      window.removeEventListener("pageshow", sync);
+      document.removeEventListener("visibilitychange", sync);
+      stop();
     };
   }, [id]);
   useEffect(() => {

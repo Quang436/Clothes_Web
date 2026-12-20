@@ -7,6 +7,15 @@ import { low } from "./Tools";
 import type { Product } from "@/types";
 
 type Point = { name: string; value: number };
+const axisAmount = new Intl.NumberFormat("vi-VN", {
+  notation: "compact",
+  maximumFractionDigits: 2,
+});
+function periodLabel(period: string) {
+  const [year, month, day] = period.split("-");
+  if (day) return day + "/" + month;
+  return month ? month + "/" + year : year;
+}
 type Report = {
   total: number;
   current: number;
@@ -99,8 +108,14 @@ export default function ReportPanel({refresh}:{refresh: object}) {
           </p>
           <ResponsiveContainer height={220} width="100%">
             <BarChart data={data.series}>
-              <XAxis dataKey="name" fontSize={11} />
-              <YAxis width={72} tickFormatter={(n) => n.toLocaleString("vi-VN")} />
+              <XAxis
+                dataKey="name"
+                tick={{ fontSize: 12 }}
+                tickFormatter={periodLabel}
+                minTickGap={20}
+                interval="preserveStartEnd"
+              />
+              <YAxis width={72} tick={{ fontSize: 12 }} tickFormatter={axisAmount.format} />
               <Tooltip formatter={(n) => money(Number(n))} />
               <Bar name="Doanh thu" dataKey="value" fill="#81563b" radius={[4, 4, 0, 0]} />
             </BarChart>

@@ -20,14 +20,18 @@ export interface ProductQueryParams {
   sort?: ProductSortOption;
 }
 
+// Keep catalog reads responsive even when the database is reconnecting.
+const catalogTimeout = 5000;
+
 export const productService = {
   getAll: (params?: ProductQueryParams, signal?: AbortSignal) =>
-    api.get<ProductListResponse>(API_ENDPOINTS.PRODUCTS, { params, signal }),
+    api.get<ProductListResponse>(API_ENDPOINTS.PRODUCTS, { params, signal, timeout: catalogTimeout }),
 
   getById: (id: string, signal?: AbortSignal) =>
     api.get<Product>(`${API_ENDPOINTS.PRODUCTS}/${encodeURIComponent(id)}`, { signal }),
 
-  getOptions: (signal?: AbortSignal) => api.get<FilterOptions>(API_ENDPOINTS.OPTIONS, { signal }),
+  getOptions: (signal?: AbortSignal) =>
+    api.get<FilterOptions>(API_ENDPOINTS.OPTIONS, { signal, timeout: catalogTimeout }),
 
   create: (formData: FormData) =>
     api.post<Product>(API_ENDPOINTS.PRODUCTS, formData, {
